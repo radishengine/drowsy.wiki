@@ -20,7 +20,7 @@ _**note:** RLE Mode always applied after Quick Mode_
 * get b1
 * if b1 == 0:
  * get b8
- * output b8, append b8 to ring buffer, continue
+ * output b8, continue
 * else:
  * get b2, b8
- * output (b2 + 2) bytes from the ring buffer, (b8 + 1) bytes back
+ * output (b2 + 2) bytes from the ring buffer (b8 + 1) bytes back, continue
