@@ -1,14 +1,27 @@
 Reference Code: [xDMS](http://zakalwe.fi/~shd/foss/xdms/) (Andre Rodrigues de la Rocha & Heikki Orsila)
 
-### RLE
-* get B1
-* if B1 != 0x90:
-  * output B1, start again
-* get B2
-* if B2 = 0x00:
+### RLE Mode
+* get B(a)
+* if B(a) != 0x90:
+  * output B(a), start again
+* get B(b)
+* if B(b) = 0x00:
   * output 0x90, start again
-* else if B2 = 0xFF:
-  * get B4, B5
-  * output B3 repeated ((B4 << 8) | B5) times, start again
+* get B(c)
+* if B(b) = 0xFF:
+  * get U16BE
+  * output B(c) repeated U16BE times, start again
 * else:
-  * output B3 repeated B2 times, start again
+  * output B(c) repeated B(b) times, start again
+
+## Quick Mode
+_all output also written to 256-byte ring buffer, initial index: 251_
+_note: RLE Mode always applied after Quick Mode_
+* get b1
+* if b1 == 0:
+ * get b8
+ * output b8, append b8 to ring buffer, continue
+* else:
+ * get b2, b8
+ * output (b2 + 2) bytes from the ring buffer, (b8 + 1) bytes back
+_ring buffer moved forward 5 bytes at the end_
