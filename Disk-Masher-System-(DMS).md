@@ -38,4 +38,23 @@ _**note:** RLE Mode always applied after Medium Mode_
  * get b3..8 depending on value of b8
  * Y = 1..16384 depending on the value of b8 and b3..8
  * output X bytes from the ring buffer at negative offset Y, continue
- 
+
+### Deep Mode
+_all output also written to 16384-byte ring buffer, initial offset: 16324, moved forward 60 bytes at the end_  
+_**note:** RLE Mode always applied after Deep Mode_
+* node = root
+* repeat:
+ * get b1
+ * if b1 = 0:
+  * node = left child of node
+ * else:
+  * node = right child of node
+* ...until node is a leaf node
+* if node value < 256:
+ * output node value, continue
+* else:
+ * X = node value - 253
+ * get b8
+ * get b3..8 depending on the value of b8
+ * Y = 1..16384 depending on the value of b8 and b3..8
+ * output X bytes from the ring buffer at negative offset Y, continue
