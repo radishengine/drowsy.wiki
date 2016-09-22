@@ -46,9 +46,9 @@ _**note:** RLE Mode always applied after Deep Mode_
 * repeat:
  * get b1
  * if b1 = 0:
-  * node = left child of node
+   * node = left child of node
  * else:
-  * node = right child of node
+   * node = right child of node
 * ...until node is a leaf node
 * if node value < 256:
  * output node value, continue
