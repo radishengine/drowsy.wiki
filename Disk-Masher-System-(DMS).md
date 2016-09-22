@@ -6,7 +6,7 @@ Reference Code: [xDMS](http://zakalwe.fi/~shd/foss/xdms/) (Andre Rodrigues de la
   * output B1, start again
 * get B2
 * if B2 = 0x00:
-  * output B1, start again
+  * output 0x90, start again
 * else if B2 = 0xFF:
   * get B4, B5
   * output B3 repeated ((B4 << 8) | B5) times, start again
