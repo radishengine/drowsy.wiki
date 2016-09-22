@@ -15,7 +15,7 @@ Reference Code: [xDMS](http://zakalwe.fi/~shd/foss/xdms/) (Andre Rodrigues de la
   * output B(c) repeated B(b) times, start again
 
 ### Quick Mode
-_all output also written to 256-byte ring buffer, initial index: 251, moved forward 5 bytes at the end_  
+_all output also written to 256-byte ring buffer, initial offset: 251, moved forward 5 bytes at the end_  
 _**note:** RLE Mode always applied after Quick Mode_
 * get b1
 * if b1 == 0:
@@ -23,4 +23,19 @@ _**note:** RLE Mode always applied after Quick Mode_
  * output b8, continue
 * else:
  * get b2, b8
- * output (b2 + 2) bytes from the ring buffer (b8 + 1) bytes back, continue
+ * output (b2 + 2) bytes from the ring buffer at negative offset (b8 + 1), continue
+
+### Medium Mode
+_all output also written to 16384-byte ring buffer, initial offset: 16318, moved forward 66 bytes at the end_  
+_**note:** RLE Mode always applied after Medium Mode_
+* get b1
+* if b1 == 0:
+ * get b8
+ * output b8, continue
+* else:
+ * get b8
+ * X = 3..66 depending on the value of b8
+ * get b3..8 depending on value of b8
+ * Y = 1..16384 depending on the value of b8 and b3..8
+ * output X bytes from the ring buffer at negative offset Y, continue
+ 
