@@ -1,7 +1,7 @@
 Reference Code: [xDMS](http://zakalwe.fi/~shd/foss/xdms/) (Andre Rodrigues de la Rocha & Heikki Orsila)
 
-### RLE Mode
-loop:
+## RLE Mode
+### Loop
 * get B(a)
 * if B(a) != 0x90:
   * output B(a), start again
@@ -17,8 +17,8 @@ loop:
 
 ### Quick Mode
 _all output also written to 256-byte ring buffer, initial offset: 251, moved forward 5 bytes at the end_  
-_**note:** RLE Mode always applied after Quick Mode_  
-loop:
+_**note:** RLE Mode always applied after Quick Mode_
+### Loop
 * get b1
 * if b1 == 0:
  * get b8
@@ -27,10 +27,10 @@ loop:
  * get b2, b8
  * output (b2 + 2) bytes from the ring buffer at negative offset (b8 + 1), continue
 
-### Medium Mode
+## Medium Mode
 _all output also written to 16384-byte ring buffer, initial offset: 16318, moved forward 66 bytes at the end_  
-_**note:** RLE Mode always applied after Medium Mode_  
-loop:
+_**note:** RLE Mode always applied after Medium Mode_
+### Loop
 * get b1
 * if b1 == 0:
  * get b8
@@ -42,10 +42,10 @@ loop:
  * Y = 1..16384 depending on the value of b8 and b3..8
  * output X bytes from the ring buffer at negative offset Y, continue
 
-### Deep Mode
+## Deep Mode
 _all output also written to 16384-byte ring buffer, initial offset: 16324, moved forward 60 bytes at the end_  
-_**note:** RLE Mode always applied after Deep Mode_  
-loop:
+_**note:** RLE Mode always applied after Deep Mode_
+### Loop
 * node = root
 * repeat:
  * get b1
@@ -64,10 +64,10 @@ loop:
  * Y = 1..16384 depending on the value of b8 and b3..8
  * output X bytes from the ring buffer at negative offset Y, continue
 
-### Heavy Mode
+## Heavy Mode
 _all output also written to ring buffer of length 8192 bytes if flag 0x08 is set, otherwise 4096 bytes_  
-_**note:** RLE Mode only applied after Heavy Mode if flag 0x04 is set_  
-init:
+_**note:** RLE Mode only applied after Heavy Mode if flag 0x04 is set_
+### Init
 * if flag 0x02 is set:
  * get b9
  * if b9 > 0:
@@ -85,7 +85,7 @@ init:
  * else:
    * get b5
    * init PT table depending on the value of b5
-loop:
+### Loop
 * get b12
 * if b12 >= 510:
  * value = b12
