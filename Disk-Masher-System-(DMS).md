@@ -20,7 +20,7 @@ _all output also written to 256-byte ring buffer, initial offset: 251, moved for
 _**note:** RLE Mode always applied after Quick Mode_
 ### Loop
 * get b1
-* if b1 == 0:
+* if b1 = 0:
  * get b8
  * output b8, continue
 * else:
@@ -32,7 +32,7 @@ _all output also written to 16384-byte ring buffer, initial offset: 16318, moved
 _**note:** RLE Mode always applied after Medium Mode_
 ### Loop
 * get b1
-* if b1 == 0:
+* if b1 = 0:
  * get b8
  * output b8, continue
 * else:
