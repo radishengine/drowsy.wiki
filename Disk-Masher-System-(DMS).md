@@ -1,9 +1,11 @@
 Reference Code: [xDMS](http://zakalwe.fi/~shd/foss/xdms/) (Andre Rodrigues de la Rocha & Heikki Orsila)
 
 ### RLE
-* get B1, if B1 != 0x90:
+* get B1
+* if B1 != 0x90:
   * output B1, start again
-* get B2, if B2 = 0x00:
+* get B2
+* if B2 = 0x00:
   * output B1, start again
 * else if B2 = 0xFF:
   * get B4, B5
