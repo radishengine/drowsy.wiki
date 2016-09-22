@@ -15,7 +15,7 @@ Reference Code: [xDMS](http://zakalwe.fi/~shd/foss/xdms/) (Andre Rodrigues de la
 * else:
   * output B(c) repeated B(b) times, start again
 
-### Quick Mode
+## Quick Mode
 _all output also written to 256-byte ring buffer, initial offset: 251, moved forward 5 bytes at the end_  
 _**note:** RLE Mode always applied after Quick Mode_
 ### Loop
