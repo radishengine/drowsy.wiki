@@ -9,11 +9,11 @@ Reference Code: [xDMS](http://zakalwe.fi/~shd/foss/xdms/) (Andre Rodrigues de la
 * if B = 0x00:
   * output 0x90, start again
 * get B(b)
-* if B(b) = 0xFF:
+* if B = 0xFF:
   * get U16BE
-  * output B repeated U16BE times, start again
+  * output B(b) repeated U16BE times, start again
 * else:
-  * output B repeated B(b) times, start again
+  * output B(b) repeated B times, start again
 
 ## Quick Mode
 _all output also written to 256-byte ring buffer, initial offset: 251, moved forward 5 bytes at the end_  
