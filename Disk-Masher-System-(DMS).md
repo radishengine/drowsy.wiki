@@ -84,7 +84,7 @@ _**note:** RLE Mode only applied after Heavy Mode if flag 0x04 is set_
       * init PT table depending on the value of b5
  * else:
    * get b5
-   * init PT table depending on the value of b5
+   * init PT table depending on the value of b5  
 ### Loop
 * get b12
 * if b12 >= 510:
