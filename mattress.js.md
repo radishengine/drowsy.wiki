@@ -46,7 +46,7 @@ Like `.set()`, these variants return the new value in normalized form.
 
 ## Value Conversion and Casting
 
-You can get the string form of any boxed value by using `.toString([radix])` in the same way as a normal Number. The convention `(''+boxedValue)` will also work.
+You can get the string form of any boxed number value by using `.toString([radix])` in the usual way. The convention `(''+boxedValue)` will also work.
 
 The normalized form of a boxed value can be accessed directly by getting its `.normalized` property. As mentioned earlier, this can still be the boxed value itself, in the case of `BoxedInt64` and `BoxedUint64`.
 
@@ -63,3 +63,8 @@ This is equivalent to:
     var unboxedByte = boxedByte.normalized;
 
 If you just want to get a valid JavaScript number value out of a boxed type, even if it could potentially lose some precision for 64-bit integers, use the `.asFloat64` property.
+
+If a boxed value is JSON-encoded with `JSON.stringify()`, it will either be encoded as the normal Number or Boolean value, or in the case of a 64-bit integer that cannot be converted without loss of precision, a string containing a hex literal:
+
+    JSON.stringify([ (0).asBoxedInt32, (true).asBoxedBoolean, ('-0x1234567654321').asBoxedInt64 ]);
+    // [0, true, "-0x123456787654321"]
