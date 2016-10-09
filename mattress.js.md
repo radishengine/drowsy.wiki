@@ -5,7 +5,7 @@ _(Please keep in mind that the main goal of this module is to get the right logi
 # Value Hashing
 **mattress.js** adds a function `Object.getHashCode(value)` that returns a signed 32-bit integer hash code for the given value. All kinds of value should be supported<sup>[\[1\]](#footnote1)</sup>. The hash code for `null` and `undefined` is `0`.
 
-Non-extensible objects (i.e. where `Object.isExtensible(value)` returns `false`) will be hashed according to the result of their `.toString()` method. Extensible objects make use of a custom property added to the object at the key defined at key `obj[Object.HASH_PROP]`.
+Non-extensible objects (i.e. where `Object.isExtensible(value)` returns `false`) will be hashed according to the result of their `.toString()` method. Extensible objects make use of a custom property added at object key `obj[Object.HASH_PROP]`.
 
 <sub><sup><a name="footnote1">[1]</a></sup> _Should_ be. But who knows what might be lurking somewhere out there in the JS ecosystem?</sub>
 
