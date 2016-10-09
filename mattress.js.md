@@ -2,6 +2,11 @@
 
 _(Please keep in mind that the main goal of this module is to get the right logic/semantics, **not high performance!** Do not be surprised if code that uses these features is significantly slower than equivalent code that just uses plain JavaScript variables and operators. Bottom line: **It is recommended to avoid using this module unless you don't have much of a choice.**)_
 
+# Value Hashing
+**mattress.js** adds a function `Object.getHashCode(value)` that returns a signed 32-bit integer hash code for the given value, which may be anything including a string, number, boolean, etc.
+
+Non-extensible objects (i.e. where `Object.isExtensible(value)` returns `false`) will be hashed according to the result of their `.toString()` method. Extensible objects make use of a custom property added to the object at the key defined at `Object.HASH_PROP`.
+
 # "C-Style" 32-bit Integer Multiplication
 For most 32-bit integer arithmetic operations, you can use the conventions `(...) | 0` (for signed) and `(...) >>> 0` (for unsigned) to ensure that the result is semantically correct. For example, for signed int32 division:
 
