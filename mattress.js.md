@@ -6,7 +6,7 @@ The basic types involved are: `Int8`, `Int16`, `Int32`, `Int64`, `Uint8`, `Uint1
 
 # Boxed Value Objects
 
-You can create a boxed value object by using `.as<Type>` property of a number or boolean literal:
+You can create a boxed value object by using `.asBoxed<Type>` property of a number or boolean literal:
 
     var intX = (0).asBoxedInt32;
     var booleanY = (true).asBoxedBoolean;
@@ -50,7 +50,7 @@ You can get the string form of any boxed value by using `.toString([radix])` in 
 
 The normalized form of a boxed value can be accessed directly by getting its `.normalized` property. As mentioned earlier, this will still be the boxed value itself in the case of `BoxedInt64` and `BoxedUint64`.
 
-You can *cast* a boxed value to the normalized form of any of the other types, by using the `.as<Type>` property:
+You can *cast* a boxed value to the normalized form of any of the other types, by using the `.as<Type>` property (not to be confused with `.asBoxed<Type>`):
 
     var boxedInt = (0x12345).asBoxedInt32;
     var unboxedByte = boxedInt.asUint8; // truncated to 0x45
