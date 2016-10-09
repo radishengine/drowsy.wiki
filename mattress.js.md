@@ -91,7 +91,7 @@ This is equivalent to:
     var boxedByte = (unboxedInt).asBoxedUint8;
     var unboxedByte = boxedByte.normalized;
 
-If you just want to get a valid JavaScript number value out of a boxed type, even if it could potentially lose some precision for 64-bit integers, use the `.asFloat64` property.
+If you just want to get a normal JavaScript number value out of a boxed type, even if it could potentially lose some precision for 64-bit integers, use the `.asFloat64` property.
 
 If a boxed value is JSON-encoded with `JSON.stringify()`, it will be written out as either the contained value as a number or boolean, or in the case of a 64-bit integer that cannot be converted without loss of precision, a string containing the value as a hex literal:
 
