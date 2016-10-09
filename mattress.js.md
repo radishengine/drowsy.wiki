@@ -9,7 +9,7 @@ Non-extensible objects (i.e. where [`Object.isExtensible(value)`](https://develo
 
 A simplistic hashtable implementation based on these hashcodes is available with `new mattress.HashTable()`. It supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by replacing its `.testEquality(a, b)` method, which is by default [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
 
-_(Remember that this is only intended to help with supporting systems that really require hashcode-based logic. If you just want an object where the keys can be any type, and implementation details are unimportant, take a look at the [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) type, which has at least basic support in the major browsers.)_
+_(Remember that this is only intended to help with supporting systems that really require hashcode-based logic. If you just want a true associative array where the keys can be any type, and implementation details are unimportant, take a look at the [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) type, which has at least basic support in the major browsers.)_
 
 <sub><sup><a name="footnote1">[1]</a></sup> _Should_ be. But who knows what might be lurking somewhere out there in the JS ecosystem?</sub>
 
