@@ -2,7 +2,18 @@
 
 _(Please keep in mind that the main goal of this module is to get the right logic/semantics, **not high performance!** Do not be surprised if code that uses these features is significantly slower than equivalent code that just uses plain JavaScript variables and operators. Bottom line: **It is recommended to avoid using this module unless you don't have much of a choice.**)_
 
-The basic types involved are: `Int8`, `Int16`, `Int32`, `Int64`, `Uint8`, `Uint16`, `Uint32`, `Uint64`, `Float32`, `Float64`, `Boolean`
+# Semantically-Accurate 32-bit Integer Multiplication
+For most 32-bit integer arithmetic operations, you can use the conventions `(. . .) | 0` and `(. . .) >>> 0` to ensure that the result is semantically correct. For example, for signed int32 division:
+
+    var a_div_b = (a / b) | 0;
+
+...will get you correct results for any valid int32 values for a and b. This is also true for addition and subtraction.
+
+It's not always true for multiplication, though. For certain large values, the result will be outside of the precision range for integers in JavaScript, and the result will be different from what you could get if you multiplied the same values in C.
+
+For this reason, *mattress.js* adds two new methods to the basic Number type: `.i32_mul(factor)` and `.u32_mul(factor)` for signed int32 and unsigned int32 multiplication, respectively:
+
+    var a_mul_b = a.i32_mul(b);
 
 # Boxed Value Objects
 
@@ -10,6 +21,8 @@ You can create a boxed value object by using `.asBoxed<Type>` property of a numb
 
     var intX = (0).asBoxedInt32;
     var booleanY = (true).asBoxedBoolean;
+
+The basic types involved are: `Int8`, `Int16`, `Int32`, `Int64`, `Uint8`, `Uint16`, `Uint32`, `Uint64`, `Float32`, `Float64`, `Boolean`
 
 For 64-bit types, use a string-enclosed number literal (if using a -/+ sign symbol, remember to keep it _inside_ the string). Preferably make it hexadecimal, using the `0x` prefix, but decimal (and binary) will work as well:
 
@@ -71,3 +84,4 @@ If a boxed value is JSON-encoded with `JSON.stringify()`, it will be written out
     var longC = ('-0x1234567654321').asBoxedInt64;
     JSON.stringify([ intA, boolB, longC ]);
     // --> [0, true, "-0x123456787654321"]
+
