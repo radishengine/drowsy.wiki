@@ -7,11 +7,11 @@ _(Please keep in mind that the main goal of this module is good logic/semantics,
 
 Non-extensible objects (i.e. where [`Object.isExtensible(value)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/isExtensible) returns `false`) will be hashed according to the result of their `.toString()` method. Extensible objects make use of a custom property added at object key `obj[Object.HASH_PROP]`.
 
-A simplistic hashtable implementation based on these hashcodes is available with `new mattress.HashTable()`. It supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by replacing its `.testEquality(a, b)` method, which is by default [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
-
-_(Remember that this is only intended to help with hosting subsystems that really rely on hashcode-based logic. If you just want a true associative array where the keys can be any type, and implementation details are unimportant, take a look at the [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) type, which has at least basic support in the major browsers.)_
+A simple hashtable implementation based on these hashcodes is available<sup>[\[2\]](#footnote2)</sup> with `new mattress.HashTable()`. It supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by replacing its `.testEquality(a, b)` method, which is by default [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
 
 <sub><sup><a name="footnote1">[1]</a></sup> _Should_ be. But who knows what might be lurking somewhere out there in the JS ecosystem?</sub>
+
+<sub><sup><a name="footnote2">[2]</a></sup> Remember that this is only intended to help with hosting subsystems that really rely on hashcode-based logic. If you just want a true associative array where the keys can be any type, and implementation details are unimportant, take a look at the [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) type, which has at least basic support in the major browsers.</sub>
 
 # "C-Style" 32-bit Integer Multiplication
 For most 32-bit integer arithmetic operations, you can use the conventions `(...) | 0` (for signed) and `(...) >>> 0` (unsigned) to ensure that the result is semantically correct. For example, for signed int32 division:
