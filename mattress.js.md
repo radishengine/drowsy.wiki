@@ -4,9 +4,9 @@ _(Please keep in mind that the main goal of this module is to get the right logi
 
 The basic types involved are: `Int8`, `Int16`, `Int32`, `Int64`, `Uint8`, `Uint16`, `Uint32`, `Uint64`, `Float32`, `Float64`, `Boolean`
 
-# Boxed Types
+# Boxed Value Objects
 
-You can create a boxed type by using `.as<Type>` property of a number or boolean literal:
+You can create a boxed value object by using `.as<Type>` property of a number or boolean literal:
 
     var intX = (0).asBoxedInt32;
     var booleanY = (true).asBoxedBoolean;
@@ -15,13 +15,13 @@ For 64-bit types, use a string-enclosed number literal (if using a -/+ sign symb
 
     var ulongZ = ('0x8888888800000000').asBoxedUint64;
 
-Once you have a boxed type, you can use the `.set()` method to replace its value:
+Once you have a boxed value object, you can use the `.set()` method to replace its value:
 
     intX.set(10);
     booleanY.set(false);
     longY.set('0x4242424242424242');
 
-The `.set()` method will return the new value in *normalized* form. For `Int64` and `Uint64` values, this means the boxed value itself is returned, but for all other types this means the basic type (Number or Boolean) that it contains.
+The `.set()` method will return the new value in *normalized* form. Note that this form may not be exactly the same as the value you passed in to `.set()`, i.e. if the value needs to be truncated to fit into the right number of bits, or it got converted from a signed to an unsigned integer. For the `Int8`, `Int16`, `Int32`, `Uint8`, `Uint16`, `Uint32`, `Float32`, `Float64` and `Boolean` types, the normalized form will be a normal JavaScript Number or Boolean value. For `Int64` and `Uint64`, the normalized form will be a JavaScript Number **if the value can be converted without losing precision**, otherwise it will be the boxed value object.
 
 You can also mutate a boxed value by using a number of variants of the form `.set_<op>()`:
 
