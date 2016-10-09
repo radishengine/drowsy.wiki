@@ -62,4 +62,4 @@ This is equivalent to:
     var boxedByte = (unboxedInt).asBoxedUint8;
     var unboxedByte = boxedByte.normalized;
 
-If you just want to get a valid JavaScript number out of a boxed type, even if it could potentially lose some precision for very very large 64-bit integers, use `.asFloat64`.
+If you just want to get a valid JavaScript number value out of a boxed type, even if it could potentially lose some precision for 64-bit integers, use the `.asFloat64` property.
