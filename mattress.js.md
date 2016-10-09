@@ -43,3 +43,23 @@ Here is the full list of available mutate operations:
 * `set_arshift(count)`: right bit-shift, arithmetic
 
 Like `.set()`, these variants return the new value in normalized form.
+
+## Value Conversion and Casting
+
+You can get the string form of any boxed value by using `.toString([radix])` in the same way as a normal Number. The convention `(''+boxedValue)` will also work.
+
+The normalized form of a boxed value can be accessed directly by getting its `.normalized` property. As mentioned earlier, this will still be the boxed value itself in the case of `BoxedInt64` and `BoxedUint64`.
+
+You can *cast* a boxed value to the normalized form of any of the other types by using the `.as<Type>` property:
+
+    var boxedInt = (0x12345).asBoxedInt32;
+    var unboxedByte = boxedInt.asBoxedUint8; // truncated to 0x45
+
+This is equivalent to:
+
+    var boxedInt = (0x12345).asBoxedInt32;
+    var unboxedInt = boxedInt.normalized;
+    var boxedByte = (unboxedInt).asBoxedUint8;
+    var unboxedByte = boxedByte.normalized;
+
+If you just want to get a valid JavaScript number out of a boxed type, even if it could potentially lose some precision for very very large 64-bit integers, use `.asFloat64`.
