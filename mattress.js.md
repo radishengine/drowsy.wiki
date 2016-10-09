@@ -40,7 +40,7 @@ You can create a boxed value object by using `.asBoxed<Type>` property of a numb
 
 The basic types involved are: `Int8`, `Int16`, `Int32`, `Int64`, `Uint8`, `Uint16`, `Uint32`, `Uint64`, `Float32`, `Float64`, `Boolean`
 
-For 64-bit types, use a string-enclosed number literal (if using a -/+ sign symbol, remember to keep it _inside_ the string). Preferably make it hexadecimal, using the `0x` prefix, but decimal (and binary) will work as well:
+For 64-bit types, use a string-enclosed number literal (if using a -/+ sign symbol, remember to keep it _inside_ the string!). Preferably make it hexadecimal, using the `0x` prefix, but decimal (and binary) will work as well:
 
     var ulongZ = ('0x8888888800000000').asBoxedUint64;
 
