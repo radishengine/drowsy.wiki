@@ -7,7 +7,7 @@ _(Please keep in mind that the main goal of this module is to get the right logi
 
 Non-extensible objects (i.e. where `Object.isExtensible(value)` returns `false`) will be hashed according to the result of their `.toString()` method. Extensible objects make use of a custom property added at object key `obj[Object.HASH_PROP]`.
 
-You can create a simple example hashtable based on these hash codes with `new mattress.HashTable()`. This object supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by changing the hashtable's `.testEquality(a, b)` method, which by default is [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+You can create a simplistic example hashtable implementation that's based on these hashcodes with `new mattress.HashTable()`. This object supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by changing the hashtable's `.testEquality(a, b)` method, which by default is [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
 
 (This is only intended to help with supporting systems that really require hashcode-based logic. If you want an object where the keys can be any type, take a look at the [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) type, which has at least basic support in all major browsers.)
 
