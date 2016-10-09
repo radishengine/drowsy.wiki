@@ -3,7 +3,7 @@
 _(Please keep in mind that the main goal of this module is to get the right logic/semantics, **not high performance!** Do not be surprised if code that uses these features is significantly slower than equivalent code that just uses plain JavaScript variables and operators. Bottom line: **It is recommended to avoid using this module unless you don't have much of a choice.**)_
 
 # Semantically-Accurate 32-bit Integer Multiplication
-For most 32-bit integer arithmetic operations, you can use the conventions `(. . .) | 0` and `(. . .) >>> 0` to ensure that the result is semantically correct. For example, for signed int32 division:
+For most 32-bit integer arithmetic operations, you can use the conventions `(...) | 0` and `(...) >>> 0` to ensure that the result is semantically correct. For example, for signed int32 division:
 
     var a_div_b = (a / b) | 0;
 
