@@ -14,7 +14,7 @@ A simplistic hashtable implementation based on these hashcodes is available with
 <sub><sup><a name="footnote1">[1]</a></sup> _Should_ be. But who knows what might be lurking somewhere out there in the JS ecosystem?</sub>
 
 # "C-Style" 32-bit Integer Multiplication
-For most 32-bit integer arithmetic operations, you can use the conventions `(...) | 0` (for signed) and `(...) >>> 0` (for unsigned) to ensure that the result is semantically correct. For example, for signed int32 division:
+For most 32-bit integer arithmetic operations, you can use the conventions `(...) | 0` (for signed) and `(...) >>> 0` (unsigned) to ensure that the result is semantically correct. For example, for signed int32 division:
 
     var a_div_b = (a / b) | 0;
 
