@@ -11,7 +11,7 @@ For most 32-bit integer arithmetic operations, you can use the conventions `(...
 
 It's not always true for multiplication, though. For certain large values, the result will be outside of the precision range for integers in JavaScript, and the result will be different from what you could get if you multiplied the same values in C.
 
-For this reason, *mattress.js* adds two new methods to the basic Number type: `.i32_mul(factor)` and `.u32_mul(factor)` for signed int32 and unsigned int32 multiplication, respectively:
+For this reason, **mattress.js** provides two new methods to the basic Number type: `.i32_mul(factor)` and `.u32_mul(factor)` for signed int32 and unsigned int32 multiplication, respectively:
 
     var a_mul_b = a.i32_mul(b);
 
