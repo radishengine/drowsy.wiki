@@ -18,7 +18,7 @@ For most 32-bit integer arithmetic operations, you can use the conventions `(...
 
     var a_div_b = (a / b) | 0;
 
-...will get you correct results for any valid int32 values for a and b. This is also true for addition and subtraction.
+...will get you correct results for any valid int32 values for `a` and `b`. This is also true for addition and subtraction.
 
 It's not always true for multiplication, though. For certain large (or negatively large) values, where the result massively overflows (or underflows), the result will be outside of the precision range for integers in JavaScript, and the result can ultimately be (slightly) different from what you could get if you multiplied the same values in C.
 
