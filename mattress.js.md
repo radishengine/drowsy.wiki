@@ -98,5 +98,5 @@ If a boxed value is JSON-encoded with `JSON.stringify()`, it will be written out
     var intA = (0).asBoxedInt32;
     var boolB = (true).asBoxedBoolean;
     var longC = ('-0x1234567654321').asBoxedInt64;
-    JSON.stringify([ intA, boolB, longC ]);
+    var json = JSON.stringify([ intA, boolB, longC ]);
     // --> [0, true, "-0x123456787654321"]
