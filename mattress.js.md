@@ -16,8 +16,8 @@ For this reason, **mattress.js** provides two new methods to the basic Number ty
     var a_mul_b = a.i32_mul(b);
 
 Note that you do not need to use this if you can be sure that:
-+ *either* a or b is within the range of about +/-2,000,000, *or:*
-+ *both* a *and* b are within about +/-90,000,000, *or:*
++ *either* a or b is within the range of about +/-2,000,000, **or:**
++ *both* a *and* b are within about +/-90,000,000, **or**
 + you don't care about this pedantic edge-case
 
 # Boxed Value Objects
