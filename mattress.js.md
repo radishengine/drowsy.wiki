@@ -66,5 +66,8 @@ If you just want to get a valid JavaScript number value out of a boxed type, eve
 
 If a boxed value is JSON-encoded with `JSON.stringify()`, it will either be encoded as the normal Number or Boolean value, or in the case of a 64-bit integer that cannot be converted without loss of precision, a string containing a hex literal:
 
-    JSON.stringify([ (0).asBoxedInt32, (true).asBoxedBoolean, ('-0x1234567654321').asBoxedInt64 ]);
-    // [0, true, "-0x123456787654321"]
+    var intA = (0).asBoxedInt32;
+    var boolB = (true).asBoxedBoolean;
+    var longC = ('-0x1234567654321').asBoxedInt64;
+    JSON.stringify([ A, B, C ]);
+    // --> [0, true, "-0x123456787654321"]
