@@ -3,7 +3,7 @@
 _(Please keep in mind that the main goal of this module is to get the right logic/semantics, **not high performance!** Do not be surprised if code that uses these features is significantly slower than equivalent code that just uses plain JavaScript variables and operators. Bottom line: **It is recommended to avoid using this module unless you don't have much of a choice.**)_
 
 # Value Hashing
-**mattress.js** adds a function `Object.getHashCode(value)` that returns a signed 32-bit integer hash code for the given value. All kinds of value should be supported<sup>[1](#footnote1)</sup>. The hash code for `null` and `undefined` is `0`.
+**mattress.js** adds a function `Object.getHashCode(value)` that returns a signed 32-bit integer hash code for the given value. All kinds of value should be supported<sup>[[1]](#footnote1)</sup>. The hash code for `null` and `undefined` is `0`.
 
 Non-extensible objects (i.e. where `Object.isExtensible(value)` returns `false`) will be hashed according to the result of their `.toString()` method. Extensible objects make use of a custom property added to the object at the key defined at key `obj[Object.HASH_PROP]`.
 
