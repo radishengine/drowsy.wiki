@@ -79,7 +79,7 @@ You can get the string form of any boxed number value by using `.toString([radix
 
 The normalized form of a boxed value can be accessed directly by getting its `.normalized` property. As mentioned earlier, this can still be the boxed value itself, in the case of `BoxedInt64` and `BoxedUint64`.
 
-You can *cast* a boxed value to the normalized form of any of the other types, by using the `.as<Type>` property (not to be confused with `.asBoxed<Type>`):
+You can *cast* a boxed value to the normalized form of any of the other types, by using one of the `.as<Type>` properties (not to be confused with `.asBoxed<Type>`):
 
     var boxedInt = (0x12345).asBoxedInt32;
     var unboxedByte = boxedInt.asUint8; // truncated to 0x45
