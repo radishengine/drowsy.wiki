@@ -21,7 +21,7 @@ Once you have a boxed type, you can use the `.set()` method to replace its value
     booleanY.set(false);
     longY.set('0x4242424242424242');
 
-The `.set()` method will return the new value in *normalized* form. For `Int64` and `Uint64` values, this means the boxed value itself, but for all other types this means the basic type (Number or Boolean) is returned.
+The `.set()` method will return the new value in *normalized* form. For `Int64` and `Uint64` values, this means the boxed value itself is returned, but for all other types this means the basic type (Number or Boolean) that it contains.
 
 You can also mutate a boxed value by using a number of variants of the form `.set_<op>()`:
 
