@@ -5,7 +5,7 @@ _(Please keep in mind that the main goal of this module is to get the right logi
 # Value Hashing
 **mattress.js** adds a function `Object.getHashCode(value)` that returns a signed 32-bit integer hash code for the given value. All kinds of value should be supported<sup>[\[1\]](#footnote1)</sup>. The hash code for `null` and `undefined` is `0`.
 
-Non-extensible objects (i.e. where `Object.isExtensible(value)` returns `false`) will be hashed according to the result of their `.toString()` method. Extensible objects make use of a custom property added at object key `obj[Object.HASH_PROP]`.
+Non-extensible objects (i.e. where [`Object.isExtensible(value)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/isExtensible) returns `false`) will be hashed according to the result of their `.toString()` method. Extensible objects make use of a custom property added at object key `obj[Object.HASH_PROP]`.
 
 A simplistic hashtable implementation based on these hashcodes is available with `new mattress.HashTable()`. It supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by changing the hashtable's `.testEquality(a, b)` method, which by default is [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
 
