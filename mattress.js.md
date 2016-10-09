@@ -1,6 +1,6 @@
 **mattress.js** is a component of Drowsy intended to make it easier to deal with numerically-typed variables, particularly for interpreting code that expects certain common semantics that are not trivial to get right in common JavaScript.
 
-_(Please keep in mind that the main goal of this module is to good logic/semantics, **not high performance!** Do not be surprised if code that uses these features is significantly slower than equivalent code that just uses plain JavaScript variables and operators. Bottom line: **It is recommended to avoid using this module unless you don't have much of a choice.**)_
+_(Please keep in mind that the main goal of this module is good logic/semantics, **not high performance!** Do not be surprised if code that uses these features is significantly slower than equivalent code that just uses plain JavaScript variables and operators. Bottom line: **It is recommended to avoid using this module unless you don't have much of a choice.**)_
 
 # Hashcodes
 **mattress.js** adds a function `Object.getHashCode(value)` that returns a signed 32-bit integer hash code for the given value. All kinds of value should be supported<sup>[\[1\]](#footnote1)</sup>. The hash code for `null` and `undefined` is `0`.
