@@ -64,7 +64,7 @@ This is equivalent to:
 
 If you just want to get a valid JavaScript number value out of a boxed type, even if it could potentially lose some precision for 64-bit integers, use the `.asFloat64` property.
 
-If a boxed value is JSON-encoded with `JSON.stringify()`, it will either be encoded as the normal Number or Boolean value, or in the case of a 64-bit integer that cannot be converted without loss of precision, a string containing a hex literal:
+If a boxed value is JSON-encoded with `JSON.stringify()`, it will be written out as either the contained value as a number or boolean, or in the case of a 64-bit integer that cannot be converted without loss of precision, a string containing the value as a hex literal:
 
     var intA = (0).asBoxedInt32;
     var boolB = (true).asBoxedBoolean;
