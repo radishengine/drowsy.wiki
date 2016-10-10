@@ -37,12 +37,13 @@ Even if `minLength` is `0`, the byte array is guaranteed have a length of at lea
 
 `dataSegment.getArrayBuffer()` and `.getDataView()` take the same parameters as `.getBytes()` but the returned Promise resolves to an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)/[DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) instead.
 
-`dataSegment.getInt32(offset, littleEndian)` is a helper function equivalent to:
+`dataSegment.getInt32(offset, littleEndian).then(...)` is equivalent to:
 
     dataSegment.getDataView(offset, 4, 4)
     .then(function(dataView) {
       return dataView.getInt32(0, littleEndian);
     })
+    .then(...)
 
 There are similar parallels for [the other `DataView.get<Type>()` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView#Methods), and also `.getInt64()` and `.getUint64()` which will attempt to read a 64-bit integer as either a JavaScript number (if it can be represented this way without loss of precision) or a string containing the integer encoded as a hexadecimal literal (with the `0x` prefix, and `-` before that for negative numbers).
 
