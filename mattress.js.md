@@ -7,6 +7,8 @@ _(Please keep in mind that the main goal of this module is good logic/semantics,
 
 `mattress.hashValue(value)` returns a hashcode for the given value. All kinds of value should be supported<sup>[\[1\]](#footnote1)</sup>. A basic value type like `number` or `boolean` will be converted to a string and then hashed using `.hashString()`. An object can specify its own hash by defining the property `obj[mattress.HASH_PROP]`, otherwise one will be automatically generated and retained in a [WeakMap](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/WeakMap). The hashcode for `null` and `undefined` is `0`.
 
+<sub><sup><a name="footnote1">[1]</a></sup> _Should_ be. But who knows what lurks in some corner of the JS ecosystem?</sub>
+
 ## Hashing Multiple Values
 
 `mattress.hashList(values [, inAnyOrder] [, initialHash])` returns a hashcode for the given list of values, which should be an array (or array-like object).
@@ -39,8 +41,6 @@ A simple hashtable implementation based on these hashcodes<sup>[\[2\]](#footnote
 
 It supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by replacing its `.testEquality(a, b)` method, which is by default [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
 
-<sub><sup><a name="footnote1">[1]</a></sup> _Should_ be. But who knows what lurks in some corner of the JS ecosystem?</sub>
-
 <sub><sup><a name="footnote2">[2]</a></sup> Remember that this is only intended to help with hosting subsystems that really rely on hashcode-based logic. If you're looking for a true associative array where the keys can be any type (and implementation details are unimportant) take a look at [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), which has at least basic support in the major browsers.</sub>
 
 # "C-Style" 32-bit Integer Multiplication
@@ -48,7 +48,7 @@ For most 32-bit integer arithmetic operations, you can use the conventions `(...
 
     var a_div_b = (a / b) | 0;
 
-...has correct results for any given valid int32 values for `a` and `b`. This is also true for addition and subtraction.
+...has universally consistent results for any given valid int32 values for `a` and `b`. This is also true for addition and subtraction.
 
 It's not always true for multiplication, though. For certain large (or negatively large) values, where the result massively overflows (or underflows), the result may be outside of the precision range for integers in JavaScript, and ultimately become (slightly) different from what you could get if did the same integer multiplication in C.
 
