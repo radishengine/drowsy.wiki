@@ -1,4 +1,4 @@
-A *Volume* is a kind of container object intended to provide a sort of simplified "file system"-like interface, where there are objects (usually DataSegments) stored at "paths", and optionally associated with metadata.
+A **Volume** is a kind of container object intended to provide a sort of simplified "file system"-like interface, where there are objects (usually DataSegments) stored at "paths", and optionally associated with metadata.
 
 # Paths
 All Volumes use the same kind of normalized path strings internally. This form is percent-encoded strings separated by forward slashes `/`. So, you can create a normalized path string from an array of strings this way:
