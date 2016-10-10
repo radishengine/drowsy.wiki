@@ -21,7 +21,7 @@ A path-part cannot be zero-length. It is not valid for a normalized path to star
 
 ## Localized Paths
 
-As well as *normalized* paths, Volumes have a concept of *localized* paths. The default localized path form is similar to the normalized form, except the parts are *not* percent-encoded, and the parts cannot contain a `/`.
+As well as *normalized* paths, which are a universal format across all Volumes, there is also a concept of *localized* paths which vary depending on the kind of Volume it is. The default localized path form is similar to the normalized form, except the parts are *not* percent-encoded, and the parts cannot contain a `/`.
 
 Each Volume has these properties and methods that specify how its localized paths work:
 + `volume.splitLocalizedPath(path)`: returns `path.split(this.localizedPathSeparator).map(this.decodeLocalizedPathPart)`
