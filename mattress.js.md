@@ -7,7 +7,30 @@ _(Please keep in mind that the main goal of this module is good logic/semantics,
 
 `mattress.hashValue(value)` returns a hashcode for the given value. All kinds of value should be supported<sup>[\[1\]](#footnote1)</sup>. A basic value type like `number` or `boolean` will be converted to a string and then hashed using `.hashString()`. An object can specify its own hash by defining the property `obj[mattress.HASH_PROP]`, otherwise one will be automatically generated and retained in a [WeakMap](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/WeakMap). The hashcode for `null` and `undefined` is `0`.
 
-`mattress.hashSequence(array)` and `mattress.hashSet(array)` both return a hashcode for the given list of values. The difference is `.hashSet()` doesn't care which order the values come in, and `.hashSequence()` does. For example, `.hashSet([1, 2]) === .hashSet([2, 1])` but `.hashSequence([1, 2]) !== .hashSequence([2, 1])`. `hashSet()` also effectively ignores any `null` or `undefined` elements in the list, while `.hashSequence()` does not.
+## Hashing Multiple Values
+
+`mattress.hashList(values [, inAnyOrder [, initialHash]])` returns a hashcode for the given list of values, which should be an array (or array-like object).
+
+If `inAnyOrder` is `true`, then the order that values come in the list does not affect the hashcode. For example, if `a` and `b` are different values:
+
+    mattress.hashList([a, b], true) === mattress.hashList([b, a], true)
+
+...is guaranteed to be true, while
+
+    mattress.hashList([a, b]) === mattress.hashList([b, a])
+
+...is extremely likely to be false.
+
+`inAnyOrder` mode also effectively ignores any `null` or `undefined` elements in the list, and it has the quirk that if the same value appears more than once it will either be like the value only appeared once (if it appears an odd number of times), or never appeared at all (if it appears an even number of times).
+
+The `initialHash` parameter allows the hash to be built up cumulatively, i.e.:
+
+    var oneShot = mattress.hashList([1, 2, 3, 4, 5, 6], false);
+    var cumulative = mattress.hashList([1, 2, 3], false);
+    cumulative = mattress.hashList([4, 5, 6], false, cumulative);
+    // oneShot === cumulative
+
+## HashTable
 
 A simple hashtable implementation based on these hashcodes<sup>[\[2\]](#footnote2)</sup> is available:
 
