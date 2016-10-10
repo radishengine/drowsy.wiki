@@ -64,6 +64,13 @@ The equivalent function `DataSegment.joinType(typeParts)` joins these parts toge
 
 If you pass an array object instead of a string as the `type` parameter in `DataSegment.from()` or `dataSegment.getSegment()`, it will be encoded by `DataSegment.joinType()` first.
 
+You can retrieve individual parts of a DataSegment's type using the following properties and methods:
++ `dataSegment.typeName`: `'category/subtype'`
++ `dataSegment.typeCategory`: `'category'`
++ `dataSegment.subtype`': `'subtype'`
++ `dataSegment.getTypeParameters()`: `{paramName:'paramValue', ...}
++ `dataSegment.getTypeParameter('paramName')`: `'paramValue'`
+
 # Ensuring Uniqueness
 
 Sometimes a DataSegment gets re-used. For example, if you do this:
