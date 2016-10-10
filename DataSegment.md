@@ -1,0 +1,20 @@
+The **DataSegment** interface is a way to deal with binary data sources. It can seem like an extended version of [Blob](https://developer.mozilla.org/en/docs/Web/API/Blob), and indeed in many cases it *is* a thin wrapper around a Blob, but it can also represent other data sources, like a remote URL download. Like Blob, it has a `type` string field which is intended to be used as a MIME-style type descriptor. Unlike Blob, it does not necessarily have a fixed, known size. Many of its methods return [Promises](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise) instead of immediate values.
+
+# Creating a DataSegment
+The `DataSegment.from(source [,type])` function takes a `source` that can be:
++ another DataSegment
++ a [Blob](https://developer.mozilla.org/en/docs/Web/API/Blob)
++ an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), or an object where `ArrayBuffer.isView(obj)` is true (like [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array), [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) etc.)
++ an array of these, to be concatenated together
+
+The optional `type` string parameter will be used for the new DataSegment's `type` field. If it is not specified, then:
++ if `source` is a Blob, and `source.type` is not the empty string, the type is taken from here. Otherwise:
++ `'application/octet-stream'` is used.
+
+You can also create a DataSegment as a slice of an existing DataSegment by using `dataSegment.getSegment(type [, offset [, minLength [, maxLength]]])`.
++ `offset` is usually specified as a non-negative integer, but it can also be `'suffix'`, meaning that the segment is to be read "backwards" from the end of available data
++ if `offset` is not specified, it is assumed to be `0`
++ `minLength` and `maxLength` are also usually specified as non-negative integers, but they can also be `'all'`, which means every available byte from `offset`
++ if both `minLength` and `maxLength` are unspecified, they are assumed to be `0` and `'all'` respectively
++ if `minLength` is specified but `maxLength` is not, `maxLength` is assumed to be the same as `minLength`
++ `minLength` must be less than or equal to `maxLength` (where `'all'` is equivalent to `+Infinity`)
