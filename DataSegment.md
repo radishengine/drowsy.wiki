@@ -43,7 +43,7 @@ Even if `minLength` is `0`, the byte array must have a length of at least 1 unle
       return dataView.getInt32(0, littleEndian);
     })
 
-There are similar parallels for [the other DataView `get<Type>()` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView#Methods).
+There are similar parallels for [the other `DataView.get<Type>()` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView#Methods).
 
 There are also `.getInt64()` and `.getUint64()` which will attempt to read a 64-bit integer as either a JavaScript number (if it can be represented this way without loss of precision) or a string containing the integer encoded as a hexadecimal literal (with the `0x` prefix, and `-` before that for negative numbers).
 
