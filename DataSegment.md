@@ -68,7 +68,7 @@ The equivalent function `DataSegment.joinType(typeParts)` joins these parts toge
 If you pass an array object instead of a string as the `type` parameter in `DataSegment.from()` or `dataSegment.getSegment()`, it will be encoded by `DataSegment.joinType()` first. If you pass in `null` or `''`, the type will be `'application/octet-stream'`.
 
 You can retrieve individual parts of a DataSegment's type using the following properties and methods:
-+ `dataSegment.typeName`: `'category/subtype'`
++ `dataSegment.typeName`: `'category/subtype'` _(i.e. parameters are removed, if any)_
 + `dataSegment.typeCategory`: `'category'`
 + `dataSegment.subtype`': `'subtype'`
 + `dataSegment.typeParameters`: `{paramName:'paramValue', ...}`
