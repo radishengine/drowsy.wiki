@@ -18,7 +18,7 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 + if `minLength, maxLength` are both unspecified, they are taken to be `0, 'all'`
 + if `minLength` is specified but `maxLength` is not, `maxLength` is taken to be the same as `minLength`
 + `minLength` must be less than or equal to `maxLength`, where `'all'` is equivalent to `+Infinity`
-+ if `minLength` is less than `dataSegment.maxLength`, a RangeError is thrown
++ if `minLength` bytes from `offset` is greater than `dataSegment.maxLength`, a RangeError is thrown
 
 `dataSegment.getSegment(type)` and `DataSegment.from(dataSegment, type)` are equivalent.
 
