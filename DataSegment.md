@@ -72,3 +72,5 @@ You can also use the `.unique()` helper method. What this does is:
 To be used like this:
 
     var newSegment = dataSegment.getSegment(dataSegment.type, offset).unique();
+    newSegment.blabla = 'this';
+    dataSegment.blabla = 'that';
