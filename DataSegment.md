@@ -68,3 +68,7 @@ You can also use the `.unique()` helper method. What this does is:
 + if `.isUnique` is `false`:
  + set `.isUnique` to `true`
  + return `this`
+
+To be used like this:
+
+    var newSegment = dataSegment.getSegment(dataSegment.type, offset).unique();
