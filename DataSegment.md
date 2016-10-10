@@ -17,7 +17,7 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 + `minLength` and `maxLength` are also usually specified as non-negative integers, but they can also be `'all'`, which means every available byte from `offset`
 + if both `minLength` and `maxLength` are unspecified, they are assumed to be `0` and `'all'` respectively
 + if `minLength` is specified but `maxLength` is not, `maxLength` is assumed to be the same as `minLength`
-+ `minLength` must be less than or equal to `maxLength` (where `'all'` is equivalent to `+Infinity`)
++ `minLength` must be less than or equal to `maxLength`, where `'all'` is equivalent to `+Infinity`
 
 `dataSegment.getSegment(type)` and `DataSegment.from(dataSegment, type)` are equivalent.
 
