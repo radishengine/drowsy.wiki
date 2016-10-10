@@ -69,8 +69,10 @@ You can also use the `.unique()` helper method. What this does is:
  + set `.isUnique` to `true`
  + return `this`
 
-To be used like this:
+To be used like this, before assigning any custom fields:
 
     var newSegment = dataSegment.getSegment(dataSegment.type, offset).unique();
     newSegment.blabla = 'this';
-    dataSegment.blabla = 'that';
+    // ...
+    dataSegment = dataSegment.unique();
+    dataSegment.blabla = 'that'; // does not clobber newSegment.blabla
