@@ -30,4 +30,5 @@ Each Volume has these properties and methods that specify how its localized path
 + `volume.decodeLocalizedPathPart(part)`: returns `part` unchanged
 + `volume.encodeLocalizedPathPart(part)`: throws an Error if `!this.localizedPathPartPattern.match(part)`, otherwise returns `part` unchanged
 + `volume.localizedPathPartPattern`: `/^[^\/]+$/`
+
 You only need to replace `.splitLocalizedPath()` and `.joinLocalizedPath()` to fully define it. The rest of the properties and methods are used only by the default implementation of these methods.
