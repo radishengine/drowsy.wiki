@@ -52,14 +52,14 @@ For most 32-bit integer arithmetic operations, you can use the conventions `(...
 
 It's not always true for multiplication, though. For certain large (or negatively large) values, where the result massively overflows (or underflows), the result may be outside of the precision range for integers in JavaScript, and ultimately become (slightly) different from what you could get if you did the same integer multiplication in C.
 
-For this reason, **mattress.js** provides two new methods to the basic Number type: `.i32_mul(factor)` and `.u32_mul(factor)` for signed int32 and unsigned int32 multiplication, respectively:
+`mattress.i32_mul(a, b)` and `mattress.u32_mul(a, b)` provide "pedantic" multiplication for signed and unsigned int32s, respectively:
 
-    var a_mul_b = a.i32_mul(b);
+    var a_mul_b = mattress.i32_mul(a, b);
 
 Note that you do not need to use this, and can use `(a * b) | 0` as normal, if you can be sure that:
 + ...*either* `a` or `b` is within the range of about +/-2,000,000, ***or:***
 + ...*both* `a` and `b` are within about +/-90,000,000, ***or:***
-+ ...*you don't care* about this pedantic overflow/underflow edge-case.
++ ...*you don't care* about this overflow/underflow edge-case.
 
 # Boxed Value Objects
 
