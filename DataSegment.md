@@ -69,7 +69,7 @@ You can also use the `.unique()` helper method. What this does is:
  + set `.isUnique` to `true`
  + return `this`
 
-To be used like this, before using any custom fields:
+To be used like this, before using any custom fields (or adding the object into a context where it may later be given custom fields):
 
     var newSegment = dataSegment.getSegment(dataSegment.type, offset).unique();
     newSegment.blabla = 'this';
