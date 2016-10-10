@@ -58,7 +58,7 @@ Sometimes a DataSegment gets re-used. For example, if you do this:
 
 If `offset` happens to be zero, `newSegment` is likely to end up the same object as `dataSegment` here. This will not be what you want if you are planning to add custom fields/methods to both `dataSegment` and `newSegment` that might interfere with each other.
 
-To combat this, you can use the `.isUnique` field. This field is `false` by default, but if you set it to true, `.getSegment()` and any other method that might be tempted to return the exact same object will instead return an equivalent clone.
+To combat this, you can use the `.isUnique` field. This field is `false` by default, but if you set it to true, `.getSegment()` will instead return an equivalent clone, and so should any other method that might be tempted to return the exact same object.
 
 You can also use the `.unique()` helper method. What this does is:
 + if `.isUnique` is `true`:
