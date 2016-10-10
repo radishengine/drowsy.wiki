@@ -19,6 +19,8 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 + if `minLength` is specified but `maxLength` is not, `maxLength` is assumed to be the same as `minLength`
 + `minLength` must be less than or equal to `maxLength` (where `'all'` is equivalent to `+Infinity`)
 
+dataSegment.getSegment(type)` and `DataSegment.from(dataSegment, type)` are equivalent.
+
 # Blob Construction
 `dataSegment.getBlob()` returns a Promise that resolves to a Blob that contains the segment data and has the same `.type` as `dataSegment`.
 
