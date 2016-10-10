@@ -15,8 +15,8 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 + `offset` is usually specified as a non-negative integer, but it can also be `'suffix'`, meaning that the segment is to be read "backwards" from the end of available data
 + if `offset` is not specified, it is assumed to be `0`
 + `minLength` and `maxLength` are also usually specified as non-negative integers, but they can also be `'all'`, which means every available byte from `offset`
-+ if both `minLength` and `maxLength` are unspecified, they are assumed to be `0` and `'all'` respectively
-+ if `minLength` is specified but `maxLength` is not, `maxLength` is assumed to be the same as `minLength`
++ if `minLength, maxLength` are both unspecified, they are taken to be `0, 'all'`
++ if `minLength` is specified but `maxLength` is not, `maxLength` is taken to be the same as `minLength`
 + `minLength` must be less than or equal to `maxLength`, where `'all'` is equivalent to `+Infinity`
 
 `dataSegment.getSegment(type)` and `DataSegment.from(dataSegment, type)` are equivalent.
