@@ -9,7 +9,7 @@ _(Please keep in mind that the main goal of this module is good logic/semantics,
 
 ## Hashing Multiple Values
 
-`mattress.hashList(values [, inAnyOrder [, initialHash]])` returns a hashcode for the given list of values, which should be an array (or array-like object).
+`mattress.hashList(values [, inAnyOrder] [, initialHash])` returns a hashcode for the given list of values, which should be an array (or array-like object).
 
 If `inAnyOrder` is `true`, then the order that values come in the list does not affect the hashcode. For example, if `a` and `b` are different values:
 
@@ -25,9 +25,9 @@ If `inAnyOrder` is `true`, then the order that values come in the list does not 
 
 The `initialHash` parameter allows the hash to be built up cumulatively, i.e.:
 
-    var oneShot = mattress.hashList([1, 2, 3, 4, 5, 6], false);
-    var cumulative = mattress.hashList([1, 2, 3], false);
-    cumulative = mattress.hashList([4, 5, 6], false, cumulative);
+    var oneShot = mattress.hashList([1, 2, 3, 4, 5, 6]);
+    var cumulative = mattress.hashList([1, 2, 3]);
+    cumulative = mattress.hashList([4, 5, 6], cumulative);
     // oneShot === cumulative
 
 ## HashTable
