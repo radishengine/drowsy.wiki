@@ -51,7 +51,7 @@ There are similar parallels for [the other `DataView.get<Type>()` methods](https
 `dataSegment.asBlobParameter` will either be `null` or, if possible, contains the segment data in one of the types that [the `new Blob()` constructor](https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob) accepts as elements of its `array` parameter.
 
 # Types
-Like Blob, DataSegment does not require that its `.type` be [one of the actual official IANA-registered media types](http://www.iana.org/assignments/media-types/media-types.xhtml). By convention, if the type category (the part up to `/`) is one of the official ones like `application/` and `image/`, and the subtype is non-official, the subtype should begin with the `x-` prefix. If the top-level type is non-official, the convention is not to prefix the subtype.
+Like Blob, DataSegment does not require that its `.type` be [one of the actual official IANA-registered media types](http://www.iana.org/assignments/media-types/media-types.xhtml). By convention, if the type category (the part up to `/`) is one of the official ones like `application/` and `image/`, and the subtype is non-official, the subtype should begin with the `x-` prefix. If the top-level type is non-official, the convention is not to prefix the subtype in this way.
 
 To maintain compatibility with the Blob `.type` property, DataSegment's `.type` is also 7-bit ASCII, with only lower-case letters. In order to preserve upper-case and extended characters in the type parameters, the convention is to percent-encode those characters.
 
