@@ -71,7 +71,7 @@ You can retrieve individual parts of a DataSegment's type using the following pr
 + `dataSegment.typeName`: `'category/subtype'`
 + `dataSegment.typeCategory`: `'category'`
 + `dataSegment.subtype`': `'subtype'`
-+ `dataSegment.getTypeParameters()`: `{paramName:'paramValue', ...}
++ `dataSegment.typeParameters`: `{paramName:'paramValue', ...}`
 + `dataSegment.getTypeParameter('paramName')`: `'paramValue'`
 
 # Blob Construction
