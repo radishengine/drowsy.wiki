@@ -2,10 +2,12 @@
 
 _(Please keep in mind that the main goal of this module is good logic/semantics, **not high performance!** Do not be surprised if code that uses these features is significantly slower than equivalent code that just uses plain JavaScript variables and operators. Bottom line: **It is recommended to avoid using this module unless you don't have much of a choice.**)_
 
-# Hashcodes
-**mattress.js** adds a function `Object.getHashCode(value)` that returns a signed 32-bit integer hash code for the given value. All kinds of value should be supported<sup>[\[1\]](#footnote1)</sup>. The hash code for `null` and `undefined` is `0`.
+# Signed 32-bit Integer Hashcodes
+`mattress.hashString(str)` returns a hashcode for the given string.
 
-Non-extensible objects (i.e. where [`Object.isExtensible(value)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/isExtensible) returns `false`) will be hashed according to the result of their `.toString()` method. Extensible objects make use of a custom property added at object key `obj[Object.HASH_PROP]`.
+`mattress.getHashCode(value)` returns a hashcode for the given value. All kinds of value should be supported<sup>[\[1\]](#footnote1)</sup>. A basic value type like `number` or `boolean` will be converted to a string and then hashed using `.hashString()`. An object can specify its own hash by defining the property `obj[mattress.HASH_PROP]`, otherwise one will be automatically generated and retained in a [WeakMap](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/WeakMap). The hashcode for `null` and `undefined` is `0`.
+
+`mattress.hashSequence(array)` and `mattress.hashSet(array)` both return a hashcode for the given list of values. The difference is `.hashSet()` doesn't care which order the values come in, and `.hashSequence()` does. For example, `.hashSet([1, 2]) === .hashSet([2, 1])` but `.hashSequence([1, 2]) !== .hashSequence([2, 1])`. `hashSet()` also effectively ignores any `null` or `undefined` elements in the list, while `.hashSequence()` does not.
 
 A simple hashtable implementation based on these hashcodes<sup>[\[2\]](#footnote2)</sup> is available with `new mattress.HashTable()`. It supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by replacing its `.testEquality(a, b)` method, which is by default [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
 
