@@ -48,5 +48,5 @@ There are similar parallels for [the other DataView `get<Type>()` methods](https
 # Blob Construction
 `dataSegment.getBlob()` returns a Promise that resolves to a Blob that contains the segment data and has the same `.type` as `dataSegment`.
 
-`dataSegment.asBlobParameter` will either be `null`, or if possible, contains the segment data in one of the types that [the Blob() constructor](https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob) accepts as elements of its `array` parameter.
+`dataSegment.asBlobParameter` will either be `null`, or if possible, contains the segment data in one of the types that [the `new Blob()` constructor](https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob) accepts as elements of its `array` parameter.
 
