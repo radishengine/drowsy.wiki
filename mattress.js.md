@@ -1,4 +1,4 @@
-**mattress.js** is a component of Drowsy intended to make it easier to deal with numerically-typed variables, particularly for interpreting code that expects certain common semantics that are not trivial to get right in common JavaScript.
+**mattress.js** is intended to help out with hosting a custom runtime, particularly when interpreting code that expects certain semantics that are not trivial to get right with standard JavaScript primitives.
 
 _(Please keep in mind that the main goal of this module is good logic/semantics, **not high performance!** Do not be surprised if code that uses these features is significantly slower than equivalent code that just uses plain JavaScript variables and operators. Bottom line: **It is recommended to avoid using this module unless you don't have much of a choice.**)_
 
