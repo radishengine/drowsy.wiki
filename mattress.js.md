@@ -44,7 +44,7 @@ It supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(
 <sub><sup><a name="footnote2">[2]</a></sup> Remember that this is only intended to help with hosting subsystems that really rely on hashcode-based logic. If you're looking for a true associative array where the keys can be any type (and implementation details are unimportant) take a look at [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), which has at least basic support in the major browsers.</sub>
 
 # "C-Style" 32-bit Integer Multiplication
-For most 32-bit integer arithmetic operations, you can use the conventions `(...) | 0` (for signed) and `(...) >>> 0` (unsigned) to ensure that the result is semantically correct. For example, a signed int32 division like this:
+For most 32-bit integer arithmetic operations, you can use the conventions `(...) | 0` (for signed) and `(...) >>> 0` (unsigned) to ensure that the result is the same as it would be anywhere. For example, a signed int32 division like this:
 
     var a_div_b = (a / b) | 0;
 
