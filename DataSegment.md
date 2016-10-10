@@ -4,7 +4,7 @@ The **DataSegment** interface is a way to deal with binary data sources. It can 
 The `DataSegment.from(source [,type])` function takes a `source` that can be:
 + another DataSegment
 + a [Blob](https://developer.mozilla.org/en/docs/Web/API/Blob)
-+ an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), or an object where `ArrayBuffer.isView(obj)` is true (like [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array), [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) etc.)
++ an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), or an [ArrayBufferView](https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView) (like [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array), [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) etc.)
 + an array of these, to be concatenated together
 
 The optional `type` string parameter will be used for the new DataSegment's `type` field. If it is not specified, then:
@@ -18,3 +18,9 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 + if both `minLength` and `maxLength` are unspecified, they are assumed to be `0` and `'all'` respectively
 + if `minLength` is specified but `maxLength` is not, `maxLength` is assumed to be the same as `minLength`
 + `minLength` must be less than or equal to `maxLength` (where `'all'` is equivalent to `+Infinity`)
+
+# Blob Construction
+`dataSegment.getBlob()` returns a Promise that resolves to a Blob that contains the segment data and has the same `.type` as `dataSegment`.
+
+`dataSegment.asBlobParameter` will either be `null`, or if possible, contains the segment data in one of the types that [the Blob() constructor](https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob) accepts as elements of its `array` parameter.
+
