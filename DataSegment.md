@@ -72,7 +72,8 @@ You can retrieve individual parts of a DataSegment's type using the following pr
 + `dataSegment.typeCategory`: `'category'`
 + `dataSegment.subtype`': `'subtype'`
 + `dataSegment.typeParameters`: `{paramName:'paramValue', ...}`
-These are all to be considered read-only. To change any part of the type, use `.getSegment()` with a new type definition.
+
+These are all **read-only**. To change any part of the type, use `.getSegment()` with a new type definition.
 
 # Blob Construction
 `dataSegment.getBlob()` returns a Promise that resolves to a Blob that contains the segment data and has the same `.type` as `dataSegment`.
