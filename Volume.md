@@ -19,7 +19,7 @@ Note that since they get percent-encoded, the parts of a path can contain any ch
 
 A path-part cannot be zero-length. It is not valid for a normalized path to start with `/`, end with `/`, or have two or more `/` in a row. You can use the regular expression `Volume.normalizedPathPattern` to test a string is a valid normalized path pattern.
 
-## Localized Paths
+# Localized Paths
 
 As well as *normalized* paths, which are a universal format across all Volumes, there is also a concept of *localized* paths which vary depending on the kind of Volume it is. The default localized path form is similar to the normalized form, except the parts are *not* percent-encoded, and the parts cannot contain a `/`.
 
