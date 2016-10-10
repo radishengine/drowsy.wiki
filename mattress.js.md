@@ -5,7 +5,7 @@ _(Please keep in mind that the main goal of this module is good logic/semantics,
 # Signed 32-bit Integer Hashcodes
 `mattress.hashString(str)` returns a hashcode for the given string.
 
-`mattress.getHashCode(value)` returns a hashcode for the given value. All kinds of value should be supported<sup>[\[1\]](#footnote1)</sup>. A basic value type like `number` or `boolean` will be converted to a string and then hashed using `.hashString()`. An object can specify its own hash by defining the property `obj[mattress.HASH_PROP]`, otherwise one will be automatically generated and retained in a [WeakMap](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/WeakMap). The hashcode for `null` and `undefined` is `0`.
+`mattress.hashValue(value)` returns a hashcode for the given value. All kinds of value should be supported<sup>[\[1\]](#footnote1)</sup>. A basic value type like `number` or `boolean` will be converted to a string and then hashed using `.hashString()`. An object can specify its own hash by defining the property `obj[mattress.HASH_PROP]`, otherwise one will be automatically generated and retained in a [WeakMap](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/WeakMap). The hashcode for `null` and `undefined` is `0`.
 
 `mattress.hashSequence(array)` and `mattress.hashSet(array)` both return a hashcode for the given list of values. The difference is `.hashSet()` doesn't care which order the values come in, and `.hashSequence()` does. For example, `.hashSet([1, 2]) === .hashSet([2, 1])` but `.hashSequence([1, 2]) !== .hashSequence([2, 1])`. `hashSet()` also effectively ignores any `null` or `undefined` elements in the list, while `.hashSequence()` does not.
 
