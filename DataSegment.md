@@ -50,3 +50,21 @@ There are similar parallels for [the other DataView `get<Type>()` methods](https
 
 `dataSegment.asBlobParameter` will either be `null`, or if possible, contains the segment data in one of the types that [the `new Blob()` constructor](https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob) accepts as elements of its `array` parameter.
 
+# Ensuring Uniqueness
+
+Sometimes a DataSegment gets re-used. For example, if you do this:
+
+    var newSegment = dataSegment.getSegment(dataSegment.type, offset);
+
+If `offset` happens to be zero, `newSegment` is likely to end up the same object as `dataSegment` here. This will not be what you want if you are planning to add custom fields/methods to both `dataSegment` and `newSegment` that might interfere with each other.
+
+To combat this, you can use the `.isUnique` field. This field is `false` by default, but if you set it to true, `.getSegment()` and any other method that might be tempted to return the exact same object will instead return an equivalent clone.
+
+You can also use the `.unique()` helper method. What this does is:
++ if `.isUnique` is `true`:
+ + call `.getSegment(this.type)` to create a new clone
+ + set `clone.isUnique` to `true`
+ + return `clone`
++ if `.isUnique` is `false`:
+ + set `.isUnique` to `true`
+ + return `this`
