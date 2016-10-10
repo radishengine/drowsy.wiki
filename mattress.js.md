@@ -9,7 +9,12 @@ _(Please keep in mind that the main goal of this module is good logic/semantics,
 
 `mattress.hashSequence(array)` and `mattress.hashSet(array)` both return a hashcode for the given list of values. The difference is `.hashSet()` doesn't care which order the values come in, and `.hashSequence()` does. For example, `.hashSet([1, 2]) === .hashSet([2, 1])` but `.hashSequence([1, 2]) !== .hashSequence([2, 1])`. `hashSet()` also effectively ignores any `null` or `undefined` elements in the list, while `.hashSequence()` does not.
 
-A simple hashtable implementation based on these hashcodes<sup>[\[2\]](#footnote2)</sup> is available with `new mattress.HashTable()`. It supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by replacing its `.testEquality(a, b)` method, which is by default [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+A simple hashtable implementation based on these hashcodes<sup>[\[2\]](#footnote2)</sup> is available:
+
+    var hashTable = new mattress.HashTable();
+    hashTable.set(hashTable, "that's me!");
+
+It supports methods `.set(key, value)`, `.get(key [,defaultValue])`, `.contains(key)`, `.remove(key)`, and `.keys()`. You can also override the way the hashtable tests for equality between two (non-string) keys by replacing its `.testEquality(a, b)` method, which is by default [Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
 
 <sub><sup><a name="footnote1">[1]</a></sup> _Should_ be. But who knows what lurks in some corner of the JS ecosystem?</sub>
 
