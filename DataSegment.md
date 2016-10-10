@@ -7,7 +7,7 @@ The `DataSegment.from(source [,type])` function takes a `source` that can be:
 + an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), or an [ArrayBufferView](https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView) (like [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array), [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) etc.)
 + an array of these, to be concatenated together
 
-The optional `type` string parameter will be used for the new DataSegment's `type` field. If it is not specified, then:
+The optional `type` parameter will be used for the new DataSegment's `type` field. If it is not specified, then:
 + if `source` is a Blob, and `source.type` is not the empty string, the type is taken from here.
 + otherwise, `'application/octet-stream'` is used.
 
