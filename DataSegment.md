@@ -23,7 +23,7 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 `dataSegment.getSegment(type)` and `DataSegment.from(dataSegment, type)` are equivalent.
 
 # Reading Data
-`dataSegment.getBytes([offset [, minLength [, maxLength]]])` returns a Promise that resolves to a [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) containing the data that was read. `offset`, `minLength` and `maxLength` have the same semantics as in `.getSegment()` except that if `minLength` is not specified, it is taken as `'all'` instead of `0`. If at least `minLength` bytes cannot be read from the data source, the Promise is rejected.
+`dataSegment.getBytes([offset [, minLength [, maxLength]]])` returns a Promise that resolves to a [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) containing the data that was read. `offset`, `minLength` and `maxLength` have the same semantics as in `.getSegment()` except that if `minLength` is not specified, it is taken as `'all'` instead of `0`. If at least `minLength` bytes cannot be read from the data source, the Promise fails.
 
     dataSegment.getBytes(15, 10)
     .then(function(bytes) {
