@@ -32,7 +32,7 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
       console.log('less than 25 bytes available!');
     });
 
-Even if `minLength` is `0`, the byte array must have a length of at least 1 unless there are genuinely no bytes to be read from the data source.
+Even if `minLength` is `0`, the byte array is guaranteed have a length of at least 1 unless there are genuinely no bytes to be read from the data source.
 
 `dataSegment.getArrayBuffer()` and `.getDataView()` take the same parameters as `.getBytes()` but the returned Promise resolves to an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)/[DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) instead.
 
