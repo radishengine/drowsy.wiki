@@ -18,6 +18,7 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 + if `minLength, maxLength` are both unspecified, they are taken to be `0, 'all'`
 + if `minLength` is specified but `maxLength` is not, `maxLength` is taken to be the same as `minLength`
 + `minLength` must be less than or equal to `maxLength`, where `'all'` is equivalent to `+Infinity`
++ if `minLength` is less than `dataSegment.maxLength`, a RangeError is thrown
 
 `dataSegment.getSegment(type)` and `DataSegment.from(dataSegment, type)` are equivalent.
 
@@ -45,12 +46,14 @@ Even if `minLength` is `0`, the byte array is guaranteed have a length of at lea
 
 There are similar parallels for [the other `DataView.get<Type>()` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView#Methods), and also `.getInt64()` and `.getUint64()` which will attempt to read a 64-bit integer as either a JavaScript number (if it can be represented this way without loss of precision) or a string containing the integer encoded as a hexadecimal literal (with the `0x` prefix, and `-` before that for negative numbers).
 
-# Blob Construction
-`dataSegment.getBlob()` returns a Promise that resolves to a Blob that contains the segment data and has the same `.type` as `dataSegment`.
+# Segment Data Length
+The `.minLength` and `.maxLength` fields hold values equivalent to the parameters passed in to `.getSegment()`. Note that they may be normalized according to the context, and not the literal values passed in.
 
-`dataSegment.asBlobParameter` will either be `null` or, if possible, contains the segment data in one of the types that [the `new Blob()` constructor](https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob) accepts as elements of its `array` parameter.
+If `.minLength` and `.maxLength` are the same value, and that value is not `'all'`, then `.hasFixedLength` will be `true` and `.fixedLength` will be the same value again. Otherwise, `.hasFixedLength` will be `false` and `.fixedLength` will be `NaN`.
 
-# Types
+Calling `.withFixedLength()` will return a Promise. If `.hasFixedLength` is true, the Promise will resolve to the same segment (or an equivalent clone, if `.isUnique` is true). Otherwise, it will resolve to a new DataSegment where `.hasFixedLength` is true, and `.fixedLength` can be used.
+
+# Segment Data Type
 Like Blob, DataSegment does not require that its `.type` be [one of the actual official IANA-registered media types](http://www.iana.org/assignments/media-types/media-types.xhtml). By convention, if the type category (the part up to `/`) is one of the official ones like `application/` and `image/`, and the subtype is non-official, the subtype should begin with the `x-` prefix. If the top-level type is non-official, the convention is not to prefix the subtype in this way.
 
 To maintain compatibility with the Blob `.type` property, DataSegment's `.type` is also 7-bit ASCII, with only lower-case letters. In order to preserve upper-case and extended characters in the type parameters, the convention is to percent-encode those characters.
@@ -62,7 +65,7 @@ The helper function `DataSegment.splitType(typeString)` returns an array of the 
 
 The equivalent function `DataSegment.joinType(typeParts)` joins these parts together again. It will work with `['category/subtype', {...}]` as well as `['category', 'subtype', {...}]`.
 
-If you pass an array object instead of a string as the `type` parameter in `DataSegment.from()` or `dataSegment.getSegment()`, it will be encoded by `DataSegment.joinType()` first.
+If you pass an array object instead of a string as the `type` parameter in `DataSegment.from()` or `dataSegment.getSegment()`, it will be encoded by `DataSegment.joinType()` first. If you pass in `null` or `''`, the type will be `'application/octet-stream'`.
 
 You can retrieve individual parts of a DataSegment's type using the following properties and methods:
 + `dataSegment.typeName`: `'category/subtype'`
@@ -70,6 +73,11 @@ You can retrieve individual parts of a DataSegment's type using the following pr
 + `dataSegment.subtype`': `'subtype'`
 + `dataSegment.getTypeParameters()`: `{paramName:'paramValue', ...}
 + `dataSegment.getTypeParameter('paramName')`: `'paramValue'`
+
+# Blob Construction
+`dataSegment.getBlob()` returns a Promise that resolves to a Blob that contains the segment data and has the same `.type` as `dataSegment`.
+
+`dataSegment.asBlobParameter` will either be `null` or, if possible, contains the segment data in one of the types that [the `new Blob()` constructor](https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob) accepts as elements of its `array` parameter.
 
 # Ensuring Uniqueness
 
