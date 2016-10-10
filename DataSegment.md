@@ -21,6 +21,28 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 
 `dataSegment.getSegment(type)` and `DataSegment.from(dataSegment, type)` are equivalent.
 
+# Reading Data
+`dataSegment.getBytes( [offset[, minLength[, maxLength]]] )` returns a Promise that resolves to a [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) containing the data that was read. `offset`, `minLength` and `maxLength` have the same semantics as in `.getSegment()` except that if `minLength` is not specified, it is `'all'` instead of `0`. If at least `minLength` bytes cannot be read from the data source, the Promise is rejected.
+
+    dataSegment.getBytes(15, 10)
+    .then(function(bytes) {
+      console.log('10 bytes read at offset 15:', bytes);
+    })
+    .else(function() {
+      console.log('less than 25 bytes available!');
+    });
+
+`dataSegment.getArrayBuffer()` and `dataSegment.getDataView()` take the same parameters as `.getBytes()` but the returned Promise resolves to an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)/[DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) instead.
+
+`dataSegment.getInt32(offset, littleEndian)` is a helper function equivalent to:
+
+    dataSegment.getDataView(offset, 4, 4)
+    .then(function(dataView) {
+      return dataView.getInt32(0, littleEndian);
+    })
+
+There are similar parallels for [the other DataView `get<Type>()` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView#Methods).
+
 # Blob Construction
 `dataSegment.getBlob()` returns a Promise that resolves to a Blob that contains the segment data and has the same `.type` as `dataSegment`.
 
