@@ -50,6 +50,20 @@ There are similar parallels for [the other `DataView.get<Type>()` methods](https
 
 `dataSegment.asBlobParameter` will either be `null` or, if possible, contains the segment data in one of the types that [the `new Blob()` constructor](https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob) accepts as elements of its `array` parameter.
 
+# Types
+Like Blob, DataSegment does not require that its `.type` be [one of the actual official IANA-registered media types](http://www.iana.org/assignments/media-types/media-types.xhtml). By convention, if the type category (the part up to `/`) is one of the official ones like `application/` and `image/`, and the subtype is non-official, the subtype should begin with the `x-` prefix. If the top-level type is non-official, the convention is not to prefix the subtype.
+
+To maintain compatibility with the Blob `.type` property, DataSegment's `.type` is also 7-bit ASCII, with only lower-case letters. In order to preserve upper-case and extended characters in the type parameters, the convention is to percent-encode those characters.
+
+The helper function `DataSegment.splitType(typeString)` returns an array of the type category, the subtype, and an object of parameters that have been percent-decoded.
+
+    var parts = DataSegment.splitType('category/subtype; param=%48ello%3b');
+    // --> ['category', 'subtype', {param:'Hello;'}]
+
+The equivalent function `DataSegment.joinType(typeParts)` joins these parts together again. It will work with `['category/subtype', {...}]` as well as `['category', 'subtype', {...}]`.
+
+If you pass an array object instead of a string as the `type` parameter in `DataSegment.from()` or `dataSegment.getSegment()`, it will be encoded by `DataSegment.joinType()` first.
+
 # Ensuring Uniqueness
 
 Sometimes a DataSegment gets re-used. For example, if you do this:
