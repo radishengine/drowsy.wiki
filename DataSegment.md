@@ -8,8 +8,8 @@ The `DataSegment.from(source [,type])` function takes a `source` that can be:
 + an array of these, to be concatenated together
 
 The optional `type` string parameter will be used for the new DataSegment's `type` field. If it is not specified, then:
-+ if `source` is a Blob, and `source.type` is not the empty string, the type is taken from here. Otherwise:
-+ `'application/octet-stream'` is used.
++ if `source` is a Blob, and `source.type` is not the empty string, the type is taken from here.
++ otherwise, `'application/octet-stream'` is used.
 
 You can also create a DataSegment as a slice of an existing DataSegment by using `dataSegment.getSegment(type [, offset [, minLength [, maxLength]]])`.
 + `offset` is usually specified as a non-negative integer, but it can also be `'suffix'`, meaning that the segment is to be read "backwards" from the end of available data
