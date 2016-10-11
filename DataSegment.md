@@ -12,7 +12,7 @@ _(usually in the order given, but not always -- see [["Advanced Joining"|DataSeg
 
 The optional `type` parameter will be used for the new DataSegment's `type` field. If it is not specified, then:
 + ...if `source` is a Blob, and `source.type` is not the empty string, the type is taken from here.
-+ ...if `source` is an array of DataSegments and/or Blobs with the type name `'application/x-joinable'` and they specify the data type that they all join together to, this type is used.  
++ ...if `source` is an array of DataSegments and/or Blobs with the type name `'application/x-joinable'`, and they specify the data type that they all join together to, this type is used.  
 _(see [["Advanced Joining"|DataSegment#advanced-joining]] below)_
 + ...otherwise, `'application/octet-stream'` is used.
 
