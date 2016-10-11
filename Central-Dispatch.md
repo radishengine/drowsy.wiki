@@ -34,12 +34,6 @@
 + `zip` [[➜|ZIP]] `application/zip`
 
 # By FOURCC Chunk
-+ `AIFF/COMM` [[➜|AIFF#chunk-header]] `chunk/aiff; which=header`
-+ `AIFF/INST` [[➜|AIFF#chunk-instrument]] `chunk/aiff; which=instrument`
-+ `AIFF/MARK` [[➜|AIFF#chunk-marker]] `chunk/aiff; which=marker`
-+ `AIFF/SSND` [[➜|AIFF#chunk-samples]] `chunk/aiff; which=samples`
-+ `AIFF/MIDI` [[➜|AIFF#chunk-midi]] `chunk/aiff; which=midi`
-+ `AIFF/COMT` [[➜|AIFF#chunk-comment]] `chunk/aiff; which=comment`
 + `8SVX/(c) ` [[➜|Text]] `text/plain; charset=iso-8859-1`
 + `8SVX/ANNO` [[➜|Text]] `text/plain; charset=iso-8859-1`
 + `8SVX/ATAK` [[➜|8SVX#chunk-attack]] `chunk/8svx; which=attack`
@@ -52,6 +46,12 @@
 + `8SVX/PAN ` [[➜|8SVX#chunk-pan]] `chunk/8svx; which=pan`
 + `8SVX/SEQN` [[➜|8SVX#chunk-sequence]] `chunk/8svx; which=sequence`
 + `8SVX/VHDR` [[➜|8SVX#chunk-header]] `chunk/8svx; which=header`
++ `AIFF/COMM` [[➜|AIFF#chunk-header]] `chunk/aiff; which=header`
++ `AIFF/INST` [[➜|AIFF#chunk-instrument]] `chunk/aiff; which=instrument`
++ `AIFF/MARK` [[➜|AIFF#chunk-marker]] `chunk/aiff; which=marker`
++ `AIFF/SSND` [[➜|AIFF#chunk-samples]] `chunk/aiff; which=samples`
++ `AIFF/MIDI` [[➜|AIFF#chunk-midi]] `chunk/aiff; which=midi`
++ `AIFF/COMT` [[➜|AIFF#chunk-comment]] `chunk/aiff; which=comment`
 + `ILBM/3DCM` [[➜|ILBM#chunk-3dcm]] `chunk/ilbm; which=3dcm`
 + `ILBM/3DPA` [[➜|ILBM#chunk-3dpa]] `chunk/ilbm; which=3dpa`
 + `ILBM/ASDG` [[➜|ILBM#chunk-asdg]] `chunk/ilbm; which=asdg`
