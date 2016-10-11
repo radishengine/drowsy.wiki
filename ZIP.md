@@ -52,7 +52,7 @@ If this is a compressed/encrypted record, **one** of the following (very likely 
 * [[IBM Terse]] (`application/x-ibm-terse; variant=new` ❌)
 + [[lz77]] (`application/x-lz77' ❌)
 + [[wavpack]] (`audio/x-wavpack` ❌)
-+ [[ppmd]] ('application/x-ppmd; version=i; rev=1' ❌)
-* [[AES]] ('application/x-aes' ❌)
++ [[ppmd]] ('application/x-ppmd; version=i; rev=1` ❌)
+* [[AES]] ('application/x-aes` ❌)
 
 ...with an additional type parameter `from`, a type name (percent-encoded if necessary) that is looked up from [[Central Dispatch|Central Dispatch#by-extension]] by file extension (`application/octet-stream` or no value if the extension is not listed).
