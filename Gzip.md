@@ -1,7 +1,7 @@
 <http://fileformats.archiveteam.org/wiki/Gzip>
 
 ### Type Parameters
-+ `from` ❌: The type name of the compressed data. It should be percent-decoded.
++ `from` ❌: The type name of the compressed data, percent-encoded if necessary.
 
 ### Splits to
 One [[Gzip Header|Gzip#Chunks]] (`chunk/gzip_header` ❌), followed by one DataSegment representing the uncompressed content of the file. The data type here will either be:
