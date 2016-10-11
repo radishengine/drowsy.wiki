@@ -55,4 +55,4 @@ If this is a compressed/encrypted record, **one** of the following (very likely 
 + [[ppmd]] (`application/x-ppmd; version=i; rev=1` ❌)
 * [[AES]] (`application/x-aes` ❌)
 
-...with an additional type parameter `from`, a type name (percent-encoded if necessary) that is looked up from [[Central Dispatch|Central Dispatch#by-extension]] by file extension (`application/octet-stream` or no value if the extension is not listed).
+...with an additional type parameter: `from`, which will be set to a type name (percent-encoded if necessary) looked up from [[Central Dispatch|Central Dispatch#by-extension]] by file extension. If the extension is not listed, `from` will either be set to `application/octet-stream`, or not be set at all.
