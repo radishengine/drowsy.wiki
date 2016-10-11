@@ -1,7 +1,9 @@
-**[[Home]]** (Dependencies)
+**[[Home]]**  
+Dependencies
 
 **Objects:** [[DataSegment]], [[Volume]]
 
 **Libraries:** [[mattress.js]]
 
-**File Formats:** [[DMS|Disk Masher System (DMS)]], [[LHA]]
+**File Formats:**  
+Amiga: [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[LHA]]
