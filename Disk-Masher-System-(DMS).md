@@ -1,3 +1,5 @@
+<http://fileformats.archiveteam.org/wiki/Disk_Masher_System>
+
 Reference Code: [xDMS](http://zakalwe.fi/~shd/foss/xdms/) (Andre Rodrigues de la Rocha & Heikki Orsila)
 
 ## RLE Mode
