@@ -6,6 +6,10 @@
 + `hlp` [[➜|WinHelp (HLP)]] `application/x-winhelp`
 + `img` [[➜|Ambiguous Disk]] `volume/disk`
 + `iso` [[➜|Ambiguous Optical Media]] `volume/optical-media`
++ `jif` [[➜|JPEG]] `image/jpeg`
++ `jpe` [[➜|JPEG]] `image/jpeg`
++ `jpeg` [[➜|JPEG]] `image/jpeg`
++ `jpg` [[➜|JPEG]] `image/jpeg`
 + `oga` [[➜|Ogg]] `application/oga`
 + `ogg` [[➜|Ogg]] `application/ogg`
 + `ogv` [[➜|Ogg]] `application/ogg`
