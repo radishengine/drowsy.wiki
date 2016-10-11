@@ -42,6 +42,10 @@ Returns `true` or `false` for whether the filter accepts the specified type.
 
 ## Examples
 
+For any known audio format except WAV:
+
     TypeFilter.where('audio/*').except('audio/wav')
+
+If you are only interested in the "header" chunk, not any other chunks:
 
     TypeFilter.where('chunk/*, {which: 'header'});
