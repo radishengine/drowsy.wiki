@@ -23,7 +23,7 @@ For example, if the list contains an `'application/x-joinable; order=2'` followe
 For example, a 100-byte `'application/x-joinable; to=some/type`' and a 250-byte `'application/x-joinable; to=some/type`' will have a default combined type of `'some/type; x-join-parts=100,250'`
 
 You can also create a DataSegment as a slice of an existing DataSegment by using `dataSegment.getSegment(type [, offset [, minLength [, maxLength]]])`.
-+ `offset` is usually specified as a non-negative integer, but it can also be `'suffix'`, meaning that the segment is to be read "backwards" from the end of available data
++ `offset` is usually specified as a non-negative integer, but it can also be `'suffix'`, meaning that the segment is to be sliced from the end of available data
 + if `offset` is not specified, it is assumed to be `0`
 + `minLength` and `maxLength` are also usually specified as non-negative integers, but they can also be `'all'`, which means every available byte from `offset`
 + if `minLength, maxLength` are both unspecified, they are taken to be `0, 'all'`
@@ -68,7 +68,7 @@ Calling `.withFixedLength()` will return a Promise. If `.hasFixedLength` is true
 # Segment Data Type
 Like Blob, DataSegment does not require that its `.type` be [one of the actual official IANA-registered media types](http://www.iana.org/assignments/media-types/media-types.xhtml). By convention, if the type category (the part up to `/`) is one of the official ones like `application/` and `image/`, and the subtype is non-official, the subtype should begin with the `x-` prefix. If the top-level type is non-official, the convention is not to prefix the subtype in this way.
 
-To maintain compatibility with the Blob `.type` property, DataSegment's `.type` is also 7-bit ASCII, with only lower-case letters. In order to preserve upper-case and extended characters in the type parameters, the convention is to percent-encode those characters.
+To maintain compatibility with the Blob `.type` property, DataSegment's `.type` is also 7-bit ASCII, with only lower-case letters. In order to preserve upper-case and extended characters in the type parameters (and also to allow for the `;` semicolon character to appear in a type parameter value), the convention is to percent-encode those characters.
 
 The helper function `DataSegment.splitType(typeString)` returns an array of the type category, the subtype, and an object of parameters that have been percent-decoded.
 
