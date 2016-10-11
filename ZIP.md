@@ -1,12 +1,12 @@
 <http://fileformats.archiveteam.org/wiki/ZIP>
 
-`application/zip` [&#x2713;](http://www.iana.org/assignments/media-types/application/zip)
+Main Type: `application/zip` [&#x2713;](http://www.iana.org/assignments/media-types/application/zip)
 
 Splits to:
 + [[ZIP Chunks|ZIP#Chunks]] (`chunk/zip` ❌)
 
 # Chunks
-`chunk/zip` ❌
+Chunk Type: `chunk/zip` ❌
 
 Use the `which` parameter to determine the chunk subtype:
 
