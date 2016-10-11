@@ -40,7 +40,7 @@ If this is an uncompressed/unencrypted record, **one** of the following:
 If this is a compressed/encrypted record, **one** of the following (very likely to be "Deflated"):
 + [[Deflated|Deflate]] (`application/x-deflated` ❌)
 + [[Deflate64'd|Deflate]] (`application/x-deflated; variant=deflate64` ❌)
-+ [[LZW Shrunk|LZW]] ('application/x-lzw; variant=shrink` ❌)
++ [[LZW Shrunk|LZW]] (`application/x-lzw; variant=shrink` ❌)
 + [[Reduced, Factor 1|Reduce]] (`application/x-reduced; factor=1` ❌)
 + [[Reduced, Factor 2|Reduce]] (`application/x-reduced; factor=2` ❌)
 + [[Reduced, Factor 3|Reduce]] (`application/x-reduced; factor=3` ❌)
