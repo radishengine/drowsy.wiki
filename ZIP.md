@@ -30,3 +30,26 @@ Use the `which` parameter to determine the chunk subtype:
 ## Chunk: `central`
 
 ## Chunk: `local`
+
+### Splits to:
+If this is an uncompressed/unencrypted record:
+* ...data type is looked up in the [[Central Dispatch|Central Dispatch#by-extension]] by the file name extension
+
+If this is a compressed/encrypted record, one of the following:
++ [[LZW Shrunk|LZW]] ('application/x-lzw; variant=shrink' ❌)
++ [[Reduced, Factor 1|Reduce]] (`application/x-reduced; factor=1` ❌)
++ [[Reduced, Factor 2|Reduce]] (`application/x-reduced; factor=2` ❌)
++ [[Reduced, Factor 3|Reduce]] (`application/x-reduced; factor=3` ❌)
++ [[Reduced, Factor 4|Reduce]] (`application/x-reduced; factor=4` ❌)
++ [[Imploded (IBM Terse)|IBM Terse]] (`application/x-ibm-terse; variant=implode` ❌)
++ [[Deflated|Deflate]] (`application/x-deflated` ❌)
++ [[Deflate64'd|Deflate]] (`application/x-deflated; variant=deflate64` ❌)
++ [[DCL Imploded (IBM Terse)|IBM Terse]] (`application/x-ibm-terse; variable=dcl-implode` ❌)
++ [[bzip2]] (`application/x-bzip2` ❌)
++ [[lzma]] (`application/x-lzma` ❌)
+* [[IBM Terse]] (`application/x-ibm-terse; variant=new` ❌)
++ [[lz77]] (`application/x-lz77' ❌)
++ [[JPEG]] (`image/jpeg` [&#x2713;](https://tools.ietf.org/html/rfc2046))
++ [[wavpack]] (`audio/x-wavpack` ❌)
++ [[ppmd]] ('application/x-ppmd; version=i; rev=1' ❌)
+* [[AES]] ('application/x-aes' ❌)
