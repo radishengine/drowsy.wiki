@@ -4,7 +4,7 @@ Main Type: `volume/mac-partitioned` ❌
 * [[Optical Media|Ambiguous Optical Media]]
 
 ### Splits to
-* [[Partition Map Chunks|Mac Partitioned Volume#Chunks]]
+* [[Partition Map Chunks|Mac Partitioned Volume#Chunks]] (see below)
 * [[Ambiguous Disk]]
 
 # Chunks
