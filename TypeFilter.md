@@ -2,7 +2,7 @@ Require Path: `'TypeFilter'`
 
 TypeFilters can be created using any of the following:
 + `TypeFilter.where([string] [, object])`  
-The string is taken as a type name, and the object is interpreted as a [[type parameters filter object|TypeFilter#parameters-object]]. Any parameters included in the string are added too.  
+The string is taken as a type name, and the object is interpreted as a [[type parameters filter object|TypeFilter#parameters-object]]. Any parameters included in the string get added to this, too.  
 If the category or subtype is `*` this means match any.  
 If the string is not specified, this is the same as `'*/*'`.
 + `TypeFilter.where(string, string [, object])`  
