@@ -151,6 +151,6 @@ The **split** operation is to turn one DataSegment into a stream of component Da
 
 As well as the optional callback, there is an optional `filter` parameter that allows you to specify which data types you are interested in. The split operation has access to this filter and may decide to change the way it works depending on which types the filter specifies, like skipping over whole parts of the file if it knows that there's nothing the filter will accept there.
 
-If `filter` is a string, regular expression or object, this is passed as a single parameter to [[TypeFilter.where()]]. If it is an array, the elements of the array are passed as parameters to [[TypeFilter.where()]]. Otherwise, it should be an already-existing [[TypeFilter]] object.
+If `filter` is a string, regular expression or object, this is passed as a single parameter to [[TypeFilter.where()|TypeFilter]]. If it is an array, the elements of the array are passed as parameters to [[TypeFilter.where()|TypeFilter]]. Otherwise, it should be an already-existing [[TypeFilter]] object.
 
 If the DataSegment's data is invalid in some way, the Promise returned by `.split()` will only fail on the most basic verification errors, like a sudden unexpected end-of-file when there's supposed to be more data, or the wrong "magic number" set in a header. Bottom line: ***Do not assume that a file is completely valid just because `.split()` did not fail.***
