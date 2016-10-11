@@ -17,5 +17,6 @@
 + `z00` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=0`
 + `z01` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=1`
 + _(...)_
++ `z98` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=98`
 + `z99` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=99`
 + `zip` [[➜|ZIP]] `application/zip`
