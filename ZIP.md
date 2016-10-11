@@ -8,7 +8,7 @@ Parameters:
 
 Splits to:
 + [[ZIP Chunks|ZIP#Chunks]] (`chunk/zip` ❌)
-+ `application/x-joinable; to=application/zip; order=last` _(if the last part of a multi-part archive)_
++ `application/x-joinable; to=application/zip; order=last` ❌ _(if this is the last part of a multi-part archive, this will be the only thing split from it)_
 
 ### Join Extensions
 + `.z00`: `application/x-joinable; to=application/zip; order=0`
