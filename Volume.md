@@ -1,3 +1,5 @@
+Require Path: `'runtime/Volume'`
+
 A **Volume** is a kind of container object intended to provide a sort of simplified "file system"-like interface, where there are objects (usually DataSegments) stored at "paths", and optionally associated with metadata.
 
 # Normalized Paths
