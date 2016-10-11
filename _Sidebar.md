@@ -6,4 +6,4 @@ Dependencies
 **Libraries:** [[mattress.js]]
 
 **File Formats:**  
-Amiga: [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[LHA]]
+_Amiga:_ [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[LHA]]
