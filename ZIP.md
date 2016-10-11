@@ -1,6 +1,6 @@
 <http://fileformats.archiveteam.org/wiki/ZIP>
 
-Main Type: `application/zip`
+Main Type: `application/zip` _([http://www.iana.org/assignments/media-types/application/zip](IANA reg.))_
 
 # Chunks
 
