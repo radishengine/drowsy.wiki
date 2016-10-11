@@ -1,5 +1,7 @@
 <http://fileformats.archiveteam.org/wiki/Gzip>
 
+Main Type: `application/gzip` [✓](http://www.iana.org/assignments/media-types/application/gzip)
+
 ### Type Parameters
 + `from` ❌: The type name of the compressed data, percent-encoded if necessary.
 
