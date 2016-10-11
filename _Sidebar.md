@@ -1,4 +1,4 @@
-**Objects:** [[`DataSegment`|DataSegment]], [[`Volume`|Volume]]
+**Objects:** `[[DataSegment]]`, `[[Volume]]`
 
 **Libraries:** [[mattress.js]]
 
