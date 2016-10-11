@@ -128,7 +128,7 @@ The **split** operation is to turn one DataSegment into a stream of component Da
 + disambiguate a file or piece of data that could be one of a number of things  
 (Or even several of them, at once: you might get multiple "overlapping" DataSegments that cover the same raw data, interpreted in different ways.)
 
-`dataSegment.split( [filter,] [func] )` always returns a Promise. What the Promise ultimately resolves to depends on whether you passed a callback function or not:
+`dataSegment.split( [filter,] [func] )` always returns a Promise. What the Promise ultimately resolves to depends on whether you passed a callback function for `func` or not:
 
     /* way #1 */
     dataSegment.split()
