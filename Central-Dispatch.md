@@ -1,4 +1,5 @@
 # By Extension
++ `8svx` [[➜|8-Bit Sampled Voice]] `multipart/x-fourcc; expect=8svx`
 + `aif` [[➜|AIFF]] `multipart/x-fourcc; expect=aiff`
 + `aiff` [[➜|AIFF]] `multipart/x-fourcc; expect=aiff`
 + `anim` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
