@@ -25,8 +25,8 @@ Chunk Type: `chunk/zip` ❌
 
 Use the `which` parameter to determine the chunk subtype:
 
-### Chunk: `trailer`
+## Chunk: `trailer`
 
-### Chunk: `central`
+## Chunk: `central`
 
-### Chunk: `local`
+## Chunk: `local`
