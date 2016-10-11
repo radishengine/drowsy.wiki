@@ -5,8 +5,8 @@ TypeFilters can be created using any of the following:
 The string is taken as a type name, and the object is interpreted as a [[type parameters filter object|TypeFilter#parameters-object]]. Any parameters included in the string get added to this, too.  
 If the category or subtype is `*` this means match any.  
 If the string is not specified, this is the same as `'*/*'`.
-+ `TypeFilter.where(string, string [, object])`  
-The strings are concatenated with a `/` between them, otherwise the same as `(string [, object])`
++ `TypeFilter.where(string1, string2 [, object])`  
+Same as `TypeFilter.where(string1+'/'+string2, object)`.
 + `TypeFilter.where(RegExp [, RegExp] [, object])`: similar to `(string, string [, object])` except using regular expressions to match the category and subtype  
 **Note:** unlike with strings, even when there is a single regular expression, it is only used the match the `'category/subtype'` part, **not** the type parameters -- an object must be specified for those
 + `TypeFilter.where(string, RegExp [, object])`, `TypeFilter.where(RegExp, string [, object])`  
