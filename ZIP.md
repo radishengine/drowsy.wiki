@@ -50,7 +50,7 @@ If this is a compressed/encrypted record, **one** of the following (very likely 
 + [[bzip2]] (`application/x-bzip2` ❌)
 + [[lzma]] (`application/x-lzma` ❌)
 * [[IBM Terse]] (`application/x-ibm-terse; variant=new` ❌)
-+ [[lz77]] (`application/x-lz77' ❌)
++ [[lz77]] (`application/x-lz77` ❌)
 + [[wavpack]] (`audio/x-wavpack` ❌)
 + [[ppmd]] (`application/x-ppmd; version=i; rev=1` ❌)
 * [[AES]] (`application/x-aes` ❌)
