@@ -7,8 +7,9 @@ If the category or subtype is `*` this means match any.
 If the string is not specified, this is the same as `'*/*'`.
 + `TypeFilter.where(string1, string2 [, object])`  
 Same as `TypeFilter.where(string1+'/'+string2, object)`.
-+ `TypeFilter.where(RegExp [, RegExp] [, object])`: similar to `(string, string [, object])` except using regular expressions to match the category and subtype  
-**Note:** unlike with strings, even when there is a single regular expression, it is only used the match the `'category/subtype'` part, **not** the type parameters -- an object must be specified for those
++ `TypeFilter.where(RegExp [, RegExp] [, object])`  
+Similar to `(string, string [, object])` except using regular expressions to match the category and subtype  
+**Note:** unlike with strings, even when there is a single regular expression, it is only used the match the `'category/subtype'` part, **not** the type parameters -- the [[object|TypeFilter#parameters-object]] must be specified for those
 + `TypeFilter.where(string, RegExp [, object])`, `TypeFilter.where(RegExp, string [, object])`  
 Same as `(RegExp, RegExp [, object])` with the strings representing an exact match (or `'*'` for "any").
 + `TypeFilter.where(true)`  
