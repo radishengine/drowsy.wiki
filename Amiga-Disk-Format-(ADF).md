@@ -1,0 +1,1 @@
+<http://fileformats.archiveteam.org/wiki/ADF_(Amiga)>
