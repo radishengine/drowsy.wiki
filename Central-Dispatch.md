@@ -58,6 +58,8 @@
 + `AIFF/MIDI` [[➜|AIFF#chunk-midi]] `chunk/aiff; which=midi`
 + `AIFF/COMT` [[➜|AIFF#chunk-comment]] `chunk/aiff; which=comment`
 + `ANIM/FORM` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=ilbm`
++ `CDVR/ANNO` [[➜|DreamWeaver#chunk-annotation]] `text/plain; charset=iso-8859-1`
++ `CDVR/VARS` [[➜|DreamWeaver#chunk-variables]] `chunk/dreamweaver; which=variables`
 + `ILBM/3DCM` [[➜|ILBM#chunk-3dcm]] `chunk/ilbm; which=3dcm`
 + `ILBM/3DPA` [[➜|ILBM#chunk-3dpa]] `chunk/ilbm; which=3dpa`
 + `ILBM/ANHD` [[➜|ILBM#chunk-animation-header]] `chunk/ilbm; which=animation-header`
