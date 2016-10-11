@@ -150,4 +150,4 @@ The **split** operation on a DataSegment is to turn one DataSegment into a strea
 
 There is an optional `filter` parameter that allows you to specify which data types you are interested in. The split operation has access to this filter and may decide to change the way it works depending on which types the filter specifies, like skipping over parts of the file if it knows there is nothing you want to get from there.
 
-If `filter` is a string, regular expression or array, this is used as the constructor parameter of a [TypeFilter] object. Otherwise, it should be a [TypeFilter] object.
+If `filter` is a string, regular expression or array, this is used as the constructor parameter of a [[TypeFilter]] object. Otherwise, it should be a [[TypeFilter]] object.
