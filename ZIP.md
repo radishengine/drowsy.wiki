@@ -3,7 +3,7 @@
 Main Type: `application/zip` [&#x2713;](http://www.iana.org/assignments/media-types/application/zip)  
 Extension: `.zip`  
 
-### Parameters
+### Type Parameters
 + `x-join-parts`❌ _(optional)_: If this is a multi-part archive that has been joined together, this will be a comma-separated list of byte lengths for each part of the file, in order.
 
 ### Splits to
