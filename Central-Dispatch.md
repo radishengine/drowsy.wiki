@@ -1,10 +1,14 @@
 # By Extension
 + `aif` [[➜|AIFF]] `multipart/x-fourcc; expect=aiff`
 + `aiff` [[➜|AIFF]] `multipart/x-fourcc; expect=aiff`
++ `anim` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
++ `animbrush` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
++ `anmb` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
 + `brush` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `doc` [[➜|Ambiguous DOC]] `application/x-whats-up-doc`
 + `dsk` [[➜|Ambiguous Disk]] `volume/disk`
 + `exe` [[➜|Ambiguous EXE]] `application/x-exe-ambiguous`
++ `guide` [[➜|AmigaGuide]] `text/x-amigaguide`
 + `gz` [[➜|Gzip]] `application/gzip`
 + `gzip` [[➜|Gzip]] `application/gzip`
 + `hlp` [[➜|WinHelp (HLP)]] `application/x-winhelp`
