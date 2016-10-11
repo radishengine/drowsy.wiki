@@ -1,6 +1,6 @@
 Require Path: `'DataSegment'`
 
-The **DataSegment** interface is a way to deal with binary data sources. Much of the time a DataSegment is a thin wrapper around a [Blob](https://developer.mozilla.org/en/docs/Web/API/Blob), but it can also represent other data sources, like a remote URL download. Like Blob, it has a `.type` string property which is intended to be used as a MIME-style type descriptor. Unlike Blob, it does not necessarily have a fixed, known size. Many of its methods return [Promises](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise) instead of immediate values.
+The **DataSegment** interface is a way to deal with binary data sources. Much of the time a DataSegment is a thin wrapper around a [Blob](https://developer.mozilla.org/en/docs/Web/API/Blob), but it can also represent other data sources, like a remote URL download. Like Blob, it has a `.type` string property which is intended to be used as a MIME-style type descriptor. Unlike Blob, it does not necessarily have a fixed, known size. Many of its methods return [Promises](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise) instead of immediate values (and as opposed to using the FileReader interface to read data from a Blob).
 
 # Creating a DataSegment
 The `DataSegment.from(source [,type])` function takes a `source` that can be:
