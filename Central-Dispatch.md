@@ -4,6 +4,7 @@
 + `anim` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
 + `animbrush` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
 + `anmb` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
++ `avi` [[➜|AVI]] `multipart/x-fourcc; expect=avi`
 + `brush` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `class` [[➜|Compiled Java Class]] `application/x-java-class`
 + `doc` [[➜|Ambiguous DOC]] `application/x-whats-up-doc`
@@ -59,6 +60,11 @@
 + `AIFF/SSND` [[➜|AIFF#chunk-samples]] `chunk/aiff; which=samples`
 + `AIFF/MIDI` [[➜|AIFF#chunk-midi]] `chunk/aiff; which=midi`
 + `AIFF/COMT` [[➜|AIFF#chunk-comment]] `chunk/aiff; which=comment`
++ `AVI /avih` [[➜|AVI#chunk-header]] `chunk/avi; which=header`
++ `AVI /indx` [[➜|AVI#chunk-stream-index]] `chunk/avi; which=stream-index`
++ `AVI /strf` [[➜|AVI#chunk-stream-format]] `chunk/avi; which=stream-format`
++ `AVI /strh` [[➜|AVI#chunk-stream-header]] `chunk/avi; which=stream-header`
++ `AVI /strn` [[➜|AVI#chunk-stream-name]] `chunk/avi; which=stream-name`
 + `ANIM/FORM` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=ilbm`
 + `CDVR/ANNO` [[➜|DreamWeaver#chunk-annotation]] `text/plain; charset=iso-8859-1`
 + `CDVR/VARS` [[➜|DreamWeaver#chunk-variables]] `chunk/dreamweaver; which=variables`
