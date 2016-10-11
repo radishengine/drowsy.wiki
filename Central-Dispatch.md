@@ -23,10 +23,12 @@
 + `jpe` [[➜|JPEG]] `image/jpeg`
 + `jpeg` [[➜|JPEG]] `image/jpeg`
 + `jpg` [[➜|JPEG]] `image/jpeg`
++ `lbm` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `oga` [[➜|Ogg]] `application/ogg`
 + `ogg` [[➜|Ogg]] `application/ogg`
 + `ogv` [[➜|Ogg]] `application/ogg`
 + `ogx` [[➜|Ogg]] `application/ogg`
++ `pic` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `rsrc` [[➜|Mac Resource Fork]] `application/x-mac-resource-fork`
 + `tar` [[➜|Tape Archive (TAR)]] `application/x-tar`
 + `tgz` [[➜|Gzip]] `application/gzip; from=application/x-tar` [[➜|Tape Archive (TAR)]] `application/x-tar`
