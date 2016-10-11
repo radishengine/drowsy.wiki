@@ -5,6 +5,7 @@
 + `animbrush` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
 + `anmb` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
 + `brush` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
++ `class` [[➜|Compiled Java Class]] `application/x-java-class`
 + `doc` [[➜|Ambiguous DOC]] `application/x-whats-up-doc`
 + `dsk` [[➜|Ambiguous Disk]] `volume/disk`
 + `exe` [[➜|Ambiguous EXE]] `application/x-exe-ambiguous`
