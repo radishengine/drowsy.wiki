@@ -1,7 +1,7 @@
 **[[Home]]** _([[Dependencies|Home#dependencies]])_
 
 **File/Data Formats:** [[Gzip]], [[Ogg]], [[ZIP]]  
-_PC_: [[WinHelp]]  
+_Windows_: [[WinHelp]], [[WRI|Microsoft Write (WRI)]]  
 _Mac_: [[Resource Fork|Mac Resource Fork]]  
 _Amiga:_ [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[LHA]]  
 _Ambiguous_: [[DOC|Ambiguous DOC]], [[EXE|Ambiguous EXE]]  
