@@ -2,9 +2,9 @@ It's nighttime on the Int[e](http://pft.libsyn.com/episode_1_)rnet.
 
 # Dependencies
 
-At this time, the following libraries and advanced JavaScript features are assumed to be present and available:
+All code in this project is written on the assumption that the following libraries and advanced JavaScript features are available:
 + [ECMAScript 5](http://caniuse.com/#feat=es5)
-+ [requirejs](http://requirejs.org/)
++ [requirejs](http://requirejs.org/) (included)
 + [Promise](http://caniuse.com/#feat=promises)
 + [Symbol](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
 
