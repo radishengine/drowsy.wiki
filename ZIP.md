@@ -3,10 +3,10 @@
 Main Type: `application/zip` [&#x2713;](http://www.iana.org/assignments/media-types/application/zip)  
 Extension: `.zip`  
 
-Parameters:
-+ `parts`❌: If this is a multi-part archive that has been joined together, this is comma-separated list of offsets for each parts of the file, in order. There must be the same number of offsets as parts.
+### Parameters
++ `x-join-parts`❌ _(optional)_: If this is a multi-part archive that has been joined together, this will be a comma-separated list of offsets for each parts of the file, in order. There must be the same number of offsets as parts.
 
-Splits to:
+### Splits to
 + [[ZIP Chunks|ZIP#Chunks]] (`chunk/zip` ❌)
 + `application/x-joinable; to=application/zip; order=last` ❌ _(if this is the last part of a multi-part archive, this will be the only thing split from it)_
 
