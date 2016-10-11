@@ -118,3 +118,36 @@ To be used like this, before using any custom fields (or putting the object in s
     // ...
     dataSegment = dataSegment.unique();
     dataSegment.blabla = 'that'; // does not clobber newSegment.blabla
+
+# Split
+
+The **split** operation on a DataSegment is to turn one DataSegment into a stream of component DataSegments. This is a multi-purpose function intended to:
++ retrieve each chunk in a "chunk stream"-based format
++ get a DataSegment representing the original data from a compressed, encrypted or otherwise encoded DataSegment  
+_(Note: The actual decoding operation may not have completed by the time you get the DataSegment object. That's why it is said to be a DataSegment **representing** the original data, not necessarily **containing** the original data -- yet!)_
++ disambiguate a file or piece of data that could be one of several things (or could even several of them at once)
+
+`dataSegment.split( [filter,] [func] )` always returns a Promise. There are two basic ways to use `.split()`:
+
+    /* way #1 */
+    dataSegment.split()
+    .then(function(components) {
+      // wait until all components have been found,
+      // then get an array of them
+    });
+
+    /* way #2 */
+    dataSegment.split(function(component) {
+      // deal with each component immediately
+      // as it is discovered
+    })
+    .then(function() {
+      // do something once it's been confirmed
+      // there are no more components to come
+      // (no "components" list is passed here,
+      //  unlike in way #1)
+    });
+
+There is an optional `filter` parameter that allows you to specify which data types you are interested in. The split operation has access to this filter and may decide to change the way it works depending on which types the filter specifies, like skipping over parts of the file if it knows there is nothing you want to get from there.
+
+If `filter` is a string, regular expression or array, this is used as the constructor parameter of a [TypeFilter] object. Otherwise, it should be a [TypeFilter] object.
