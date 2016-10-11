@@ -18,6 +18,7 @@ _(...where_ `[number]` _will be the total number of parts in the archive, minus 
 + `.z00`: `application/x-joinable; to=application/zip; order=0`
 + `.z01`: `application/x-joinable; to=application/zip; order=1`
 + _(...)_
++ `.z98`: `application/x-joinable; to=application/zip; order=98`
 + `.z99`: `application/x-joinable; to=application/zip; order=99`
 
 # Chunks
