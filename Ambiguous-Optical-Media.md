@@ -1,3 +1,4 @@
+Main Type: `volume/optical-media` ❌  
 Extensions: `.iso`, `.toast`
 
 Splits to:
