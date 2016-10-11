@@ -1,5 +1,4 @@
-**[[Home]]**  
-_(Dependencies)_
+**[[Home]]** ([[Dependencies|Home#dependencies]])
 
 **File/Data Formats:** [[Gzip]], [[Ogg]], [[ZIP]]  
 _PC_: [[WinHelp]]  
