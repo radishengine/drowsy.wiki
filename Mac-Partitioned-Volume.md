@@ -5,4 +5,4 @@ Main Type: `volume/mac-partitioned` ❌
 * [[Ambiguous Disk]]
 
 # Chunks
-Type: `chunk/mac-partition-map`
+Chunk Type: `chunk/mac-partition-map` ❌
