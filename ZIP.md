@@ -4,7 +4,7 @@ Main Type: `application/zip` [&#x2713;](http://www.iana.org/assignments/media-ty
 Extension: `.zip`  
 
 ### Parameters
-+ `x-join-parts`❌ _(optional)_: If this is a multi-part archive that has been joined together, this will be a comma-separated list of offsets for each parts of the file, in order. There must be the same number of offsets as parts.
++ `x-join-parts`❌ _(optional)_: If this is a multi-part archive that has been joined together, this will be a comma-separated list of byte lengths for each part of the file, in order.
 
 ### Splits to
 + [[ZIP Chunks|ZIP#Chunks]] (`chunk/zip` ❌)
