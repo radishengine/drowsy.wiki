@@ -7,8 +7,11 @@ Extension: `.zip`
 + `x-join-parts`❌ _(optional)_: If this is a multi-part archive that has been joined together, this will be a comma-separated list of byte lengths for each part of the file, in order.
 
 ### Splits to
+If this is a single-part archive:
 + [[ZIP Chunks|ZIP#Chunks]] (`chunk/zip` ❌)
-+ `application/x-joinable; to=application/zip; order=last` ❌ _(if this is the last part of a multi-part archive, this will be the only thing split from it)_
+
+If this is the final part of a multi-part archive:
++ `application/x-joinable; to=application/zip; order=last` ❌
 
 ### Join Extensions
 + `.z00`: `application/x-joinable; to=application/zip; order=0`
