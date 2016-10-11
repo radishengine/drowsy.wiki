@@ -124,7 +124,7 @@ To be used like this, before using any custom fields (or putting the object in s
 The **split** operation on a DataSegment is to turn one DataSegment into a stream of component DataSegments. This is a multi-purpose function intended to:
 + retrieve each chunk in a "chunk stream"-based format
 + get a DataSegment representing the original data from a compressed, encrypted or otherwise encoded DataSegment  
-_(Note: The actual decoding operation may not have completed by the time you get the DataSegment object. That's why it is said to be a DataSegment **representing** the original data, not necessarily **containing** the original data -- yet!)_
+**Note:** The actual decoding operation may not have completed, or even started. That's why it is said to be a DataSegment **representing**, not **containing**, the original data
 + disambiguate a file or piece of data that could be one of several things (or could even several of them at once)
 
 `dataSegment.split( [filter,] [func] )` always returns a Promise. There are two basic ways to use `.split()`:
