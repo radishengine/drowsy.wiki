@@ -12,7 +12,7 @@ If this is a single-part archive:
 
 If this is the final part of a multi-part archive:
 + `application/x-joinable; to=application/zip; order=[number]; final=true` ❌  
-...where `[number]` will be the total number of parts in the archive, minus 1.
+_(...where_ `[number]` _will be the total number of parts in the archive, minus 1.)_
 
 ### Join Extensions
 + `.z00`: `application/x-joinable; to=application/zip; order=0`
