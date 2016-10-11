@@ -4,7 +4,7 @@ Extension: `.exe`
 
 Splits to:
 + [[MS-DOS EXE]]: `application/x-exe-msdos` &#x274C;
-+ [[Windows EXE]]
++ [[Windows EXE]]:
  + `application/x-exe-win16` &#x274C;
  + `application/x-exe-win32` &#x274C;
  + `application/x-exe-win64` &#x274C;
