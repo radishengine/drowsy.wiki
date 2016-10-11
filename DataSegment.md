@@ -8,19 +8,12 @@ The `DataSegment.from(source [,type])` function takes a `source` that can be:
 + ...a [Blob](https://developer.mozilla.org/en/docs/Web/API/Blob)
 + ...an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), or an [ArrayBufferView](https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView) (like [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array), [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) etc.)
 + ...an array of these, to be concatenated together  
-This will usually be in the order given, unless every element is a DataSegment or Blob with the type name `'application/x-joinable'` (see below)
+This will usually be in the order given, unless every element is a DataSegment or Blob with the type name `'application/x-joinable'` (see [["Advanced Joining"|DataSegment#advanced-joining]] below)
 
 The optional `type` parameter will be used for the new DataSegment's `type` field. If it is not specified, then:
 + ...if `source` is a Blob, and `source.type` is not the empty string, the type is taken from here.
-+ ...if `source` is an array of DataSegments and/or Blobs with the type name `'application/x-joinable'`, and they all have the same `to` type parameter, the type is taken from this, plus an additional `x-join-parts` parameter (see below)
++ ...if `source` is an array of DataSegments and/or Blobs with the type name `'application/x-joinable'`, and they all have the same `to` type parameter, the type is taken from this value plus an additional parameter (see [["Advanced Joining"|DataSegment#advanced-joining]] below)
 + ...otherwise, `'application/octet-stream'` is used.
-
-If the source is an array of `'application/x-joinable'` DataSegments/Blobs:
-+ ...the list may be rearranged according to the `order` type parameter  
-For example, if the list contains an `'application/x-joinable; order=2'` followed by an `'application/x-joinable; order=1'`, the two elements will be swapped around
-+ ...an error will be thrown if there is more than one with type parameter `last=true`, or if there is one with a higher `order` than the one that has `last=true`. (It's not required for _any_ part to have `last=true`, though.)
-+ ...if every element has the same `to` type parameter, the default type (that is, the type that will be used if the second parameter of `DataSegment.from()` is not specified) will be the common value of `to`, concatenated with `'; x-join-parts='`, followed by the lengths of each of the parts, each separated by a `,` comma  
-For example, a 100-byte `'application/x-joinable; to=some/type`' and a 250-byte `'application/x-joinable; to=some/type`' will have a default combined type of `'some/type; x-join-parts=100,250'`
 
 You can also create a DataSegment as a slice of an existing DataSegment by using `dataSegment.getSegment(type [, offset [, minLength [, maxLength]]])`.
 + `offset` is usually specified as a non-negative integer, but it can also be `'suffix'`, meaning that the segment is to be sliced from the end of available data
@@ -32,6 +25,15 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 + if `minLength` bytes from `offset` is greater than `dataSegment.maxLength`, a RangeError is thrown
 
 `dataSegment.getSegment(type)` and `DataSegment.from(dataSegment, type)` are equivalent.
+
+## Advanced Joining
+
+If the source is an array of `'application/x-joinable'` DataSegments/Blobs:
++ ...the list may be rearranged according to the `order` type parameter  
+For example, if the list contains an `'application/x-joinable; order=2'` followed by an `'application/x-joinable; order=1'`, the two elements will be swapped around
++ ...an error will be thrown if there is more than one with type parameter `last=true`, or if there is one with a higher `order` than the one that has `last=true`. (It's not required for _any_ part to have `last=true`, though.)
++ ...if every element has the same `to` type parameter, the default type (that is, the type that will be used if the second parameter of `DataSegment.from()` is not specified) will be the common value of `to`, concatenated with `'; x-join-parts='`, followed by the lengths of each of the parts, each separated by a `,` comma  
+For example, a 100-byte `'application/x-joinable; to=some/type`' and a 250-byte `'application/x-joinable; to=some/type`' will have a default combined type of `'some/type; x-join-parts=100,250'`
 
 # Reading Data
 `dataSegment.getBytes([offset [, minLength [, maxLength]]])` returns a Promise that resolves to a [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) containing the data that was read. `offset`, `minLength` and `maxLength` have the same semantics as in `.getSegment()` except that if `minLength` is not specified, it is taken as `'all'` instead of `0`. If at least `minLength` bytes cannot be read from the data source, the Promise fails.
