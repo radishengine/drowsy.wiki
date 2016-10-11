@@ -128,24 +128,24 @@ The **split** operation is to turn one DataSegment into a stream of component Da
 + disambiguate a file or piece of data that could be one of a number of things  
 (Or even several of them, at once: you might get multiple "overlapping" DataSegments that cover the same raw data, interpreted in different ways.)
 
-`dataSegment.split( [filter,] [func] )` always returns a Promise. There are two basic ways to call, depending on whether you pass a callback function or not:
+`dataSegment.split( [filter,] [func] )` always returns a Promise. What the Promise ultimately resolves to depends on whether you passed a callback function or not:
 
     /* way #1 */
     dataSegment.split()
-    .then(function(components) {
+    .then(function(componentSegments) {
       // wait until all components have been found,
-      // then get an array of them
+      // then get an array of DataSegments
     });
 
     /* way #2 */
-    dataSegment.split(function(component) {
+    dataSegment.split(function(componentSegment) {
       // deal with each component immediately
       // as it is discovered
     })
     .then(function() {
       // do something once it's been confirmed
       // there are no more components to come
-      // (no "components" list is passed here,
+      // (no "components" parameter is passed here,
       //  unlike in way #1)
     });
 
