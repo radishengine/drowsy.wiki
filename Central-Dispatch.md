@@ -6,6 +6,7 @@
 + `animbrush` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
 + `anmb` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=anim`
 + `avi` [[➜|AVI]] `multipart/x-fourcc; expect=avi`
++ `bmp` [[➜|BMP]] `image/bmp`
 + `brush` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `class` [[➜|Compiled Java Class]] `application/x-java-class`
 + `doc` [[➜|Ambiguous DOC]] `application/x-whats-up-doc`
