@@ -52,8 +52,10 @@
 + `AIFF/SSND` [[➜|AIFF#chunk-samples]] `chunk/aiff; which=samples`
 + `AIFF/MIDI` [[➜|AIFF#chunk-midi]] `chunk/aiff; which=midi`
 + `AIFF/COMT` [[➜|AIFF#chunk-comment]] `chunk/aiff; which=comment`
++ `ANIM/FORM` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=ilbm`
 + `ILBM/3DCM` [[➜|ILBM#chunk-3dcm]] `chunk/ilbm; which=3dcm`
 + `ILBM/3DPA` [[➜|ILBM#chunk-3dpa]] `chunk/ilbm; which=3dpa`
++ `ILBM/ANHD` [[➜|ILBM#chunk-animation-header]] `chunk/ilbm; which=animation-header`
 + `ILBM/ASDG` [[➜|ILBM#chunk-asdg]] `chunk/ilbm; which=asdg`
 + `ILBM/BHBA` [[➜|ILBM#chunk-photon-paint-brush]] `chunk/ilbm; which=photon-paint-brush`
 + `ILBM/BHCP` [[➜|ILBM#chunk-photon-paint-screen]] `chunk/ilbm; which=photon-paint-screen`
@@ -72,7 +74,7 @@
 + `ILBM/DCTV` [[➜|ILBM#chunk-dctv]] `chunk/ilbm; which=dctv`
 + `ILBM/DEST` [[➜|ILBM#chunk-destination-image-info]] `chunk/ilbm; which=destination-image-info`
 + `ILBM/DGVW` [[➜|ILBM#chunk-newtek-digiview]] `chunk/ilbm; which=newtek-digiview`
-+ `ILBM/DLTA` [[➜|ILBM#chunk-dlta]] `chunk/ilbm; which=dlta`
++ `ILBM/DLTA` [[➜|ILBM#chunk-animation-delta]] `chunk/ilbm; which=animation-delta`
 + `ILBM/DPI ` [[➜|ILBM#chunk-dpi]] `chunk/ilbm; which=dpi`
 + `ILBM/DPPV` [[➜|ILBM#chunk-dpaint-perspective]] `chunk/ilbm; which=dpaint-perspective`
 + `ILBM/DRNG` [[➜|ILBM#chunk-dpaint-iv-enhanced-color-cycling]] `chunk/ilbm; which=dpaint-iv-enhanced-color-cycling`
