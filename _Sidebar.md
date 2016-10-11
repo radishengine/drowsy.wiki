@@ -1,5 +1,5 @@
-**Objects:** [`DataSegment`], [`Volume`]
+**Objects:** [[`DataSegment`|DataSegment]], [[`Volume`|Volume]]
 
-**Libraries:** [mattress.js]
+**Libraries:** [[mattress.js]]
 
-**File/Data Formats:** [Disk Masher System (DMS)]
+**File Formats:** [[DMS|Disk Masher System (DMS)]]
