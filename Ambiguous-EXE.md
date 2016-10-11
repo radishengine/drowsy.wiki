@@ -1,5 +1,5 @@
 Main Type: `application/x-exe-ambiguous` &#x274C;  
-Redirect Type: `application/vnd.microsoft.portable-executable` [&#x2714;](http://www.iana.org/assignments/media-types/application/vnd.microsoft.portable-executable)
+Redirect Type: `application/vnd.microsoft.portable-executable` [&#x2714;](http://www.iana.org/assignments/media-types/application/vnd.microsoft.portable-executable)  
 Extension: `.exe`  
 
 Splits to:
