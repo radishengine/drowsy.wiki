@@ -8,12 +8,12 @@ The `DataSegment.from(source [,type])` function takes a `source` that can be:
 + ...a [Blob](https://developer.mozilla.org/en/docs/Web/API/Blob)
 + ...an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), or an [ArrayBufferView](https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView) (like [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array), [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) etc.)
 + ...an array of these, to be concatenated together  
-_(usually in the order given, but not always -- see [["Advanced Joining"|DataSegment#advanced-joining]] below)_
+_(usually in the order given, but not always -- see [["Advanced Concatenation"|DataSegment#advanced-concatenation]] below)_
 
 The optional `type` parameter will be used for the new DataSegment's `.type`. If it is not specified, then:
 + ...if `source` is a Blob, and `source.type` is not the empty string, the type is taken from here.
 + ...if `source` is an array of DataSegments and/or Blobs where the type name is `'application/x-joinable'`, and they specify the data type that they all join together to, this type is used.  
-_(see [["Advanced Joining"|DataSegment#advanced-joining]] below)_
+_(see [["Advanced Concatenation"|DataSegment#advanced-concatenation]] below)_
 + ...otherwise, `'application/octet-stream'` is used.
 
 You can also create a DataSegment as a slice of an existing DataSegment by using `dataSegment.getSegment(type [, offset [, minLength [, maxLength]]])`.
@@ -27,7 +27,7 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 
 `dataSegment.getSegment(type)` and `DataSegment.from(dataSegment, type)` are equivalent.
 
-## Advanced Joining
+## Advanced Concatenation
 
 If the `source` parameter of `DataSegment.from()` is an array of `'application/x-joinable'`-type DataSegments/Blobs:
 + ...the list may be rearranged according to the `order` type parameter  
