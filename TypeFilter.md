@@ -33,9 +33,12 @@ A TypeFilter parameters object has ordinary string keys for parameter names (the
 Any parameters not named explicitly in the parameters object are ignored by the filter.
 
 ## Methods
-+ `.or()`: the parameter(s) are passed to `TypeFilter.where()` to create another TypeFilter, which is then combined with this current filter, to create a third filter which passes if *either* this or the other one passes. The third filter is returned.
-+ `.where()`: the parameter(s) are passed to TypeFilter.where() to create another TypeFilter, which is then combined with this current filter, to create a third filter which passes if *both* this and the other one passes. The third filter is returned.
-+ `.except()`: the parameter(s) are passed to TypeFilter.where() to create another TypeFilter, which is then combined with this current filter, to create a third filter which passes if this filter does pass but the other one does not. The third filter is returned.
++ `.or(...)`: the parameter(s) are passed to `TypeFilter.where()` to create another TypeFilter, which is then combined with this current filter, to create a third filter which passes if *either* this or the other one passes. The third filter is returned.
++ `.where(...)`: the parameter(s) are passed to TypeFilter.where() to create another TypeFilter, which is then combined with this current filter, to create a third filter which passes if *both* this and the other one passes. The third filter is returned.
++ `.except(...)`: the parameter(s) are passed to TypeFilter.where() to create another TypeFilter, which is then combined with this current filter, to create a third filter which passes if this filter does pass but the other one does not. The third filter is returned.
++ `.accepts(typeString [, parameters])`  
+`.accepts(category, subtype [, parameters])`  
+Returns `true` or `false` for whether the filter accepts the specified type.
 
 ## Examples
 
