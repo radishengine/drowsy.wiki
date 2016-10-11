@@ -121,7 +121,7 @@ To be used like this, before using any custom fields (or putting the object in s
 
 # Split
 
-The **split** operation is to turn one DataSegment into a stream of component DataSegments, in whichever way seems appropriate for its assigned data type. This is a **multi-purpose** operation, that covers several distinct use-cases:
+The **DataSegment split** operation is to turn one DataSegment into a stream of component DataSegments, in whichever way seems appropriate for its assigned data type. This is a **multi-purpose** operation, that covers several distinct use-cases:
 + retrieve each chunk, in turn, of a "chunk stream"-based format
 + get a DataSegment representing the original data from a compressed, encrypted or otherwise encoded DataSegment  
 **Note:** At the time that you receive a decoded DataSegment object, the actual decoding process may not have completed (or even started) yet. That's why it is said to be a DataSegment *representing* (and not *containing*) the original data. If you want to get something that definitely *contains* the entire original data, decoded as quickly as possible, the best way is probably to use `.getBlob().then(...)`
