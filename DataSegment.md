@@ -34,8 +34,14 @@ If the `source` parameter of `DataSegment.from()` is an array of `'application/x
 For example, if the list contains an `'application/x-joinable; order=2'` followed by an `'application/x-joinable; order=1'`, the two elements will be swapped around
 + ...an error will be thrown if there is more than one with type parameter `last=true`, or if there is one with a higher `order` than the one that has `last=true`.  
 (It's not required for _any_ part to have `last=true`, though.)
-+ ...if every element has the same `to` type parameter, the default type (that is, the type that will be used if the second parameter of `DataSegment.from()` is not specified) will be the common value of `to`, concatenated with `'; x-join-parts='`, followed by the lengths of each of the parts, each separated by a `,` comma  
-For example, a 100-byte `'application/x-joinable; to=some/type`' and a 250-byte `'application/x-joinable; to=some/type`' will have a default combined type of `'some/type; x-join-parts=100,250'`
++ ...if every element has the same `to` type parameter, the default type (that is, the type that will be used if the second parameter of `DataSegment.from()` is not specified) will be the common value of `to`, concatenated with `'; x-join-parts='`, followed by the lengths of each of the parts, each separated by a `,` comma
+
+For example, if you concatenate:
+  + a 100-byte `'application/x-joinable; to=some/type`'
+  + a 250-byte `'application/x-joinable; to=some/type`'
+
+...the result will have a default combined type of:  
+`'some/type; x-join-parts=100,250'`
 
 # Reading Data
 `dataSegment.getBytes([offset [, minLength [, maxLength]]])` returns a Promise that resolves to a [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) containing the data that was read. `offset`, `minLength` and `maxLength` have the same semantics as in `.getSegment()` except that if `minLength` is not specified, it is taken as `'all'` instead of `0`. If at least `minLength` bytes cannot be read from the data source, the Promise fails.
