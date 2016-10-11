@@ -8,5 +8,5 @@ All JavaScript code in this project is written on the assumption that the follow
 + [Promise](http://caniuse.com/#feat=promises)
 + [Symbol](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
 
-In addition, the following features will be used if they are available, but if not, a fallback method is used:
+In addition, the following features will be used if they are available, but if not, an equivalent fallback is used:
 + _(none yet)_
