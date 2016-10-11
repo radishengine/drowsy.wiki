@@ -20,7 +20,7 @@
 + `wri` [[➜|Microsoft Write (WRI)]] `application/x-mswrite`
 + `z00` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=0`
 + `z01` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=1`
-+ _(...)_
++ _[[(...)|ZIP#join-extensions]]_
 + `z98` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=98`
 + `z99` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=99`
 + `zip` [[➜|ZIP]] `application/zip`
