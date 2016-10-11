@@ -9,7 +9,7 @@ _Ambiguous_: [[DSK|Ambiguous Disk]], [[DOC|Ambiguous DOC]], [[EXE|Ambiguous EXE]
 
 **[[Central Dispatch]]**: by [[Extension|Central Dispatch#by-extension]]
 
-**Objects:** [[DataSegment]], [[Volume]]
+**Objects:** [[DataSegment]], [[TypeFilter]], [[Volume]]
 
 **Libraries:** [[mattress.js]]
 
