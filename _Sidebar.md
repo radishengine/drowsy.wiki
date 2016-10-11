@@ -3,7 +3,7 @@
 **File/Data Formats:** [[GZ|Gzip]], [[OGG|Ogg]], [[ZIP]]  
 _Windows_: [[HLP|WinHelp (HLP)]], [[WRI|Microsoft Write (WRI)]]  
 _Mac_: [[RSRC|Mac Resource Fork]]  
-_Amiga:_ [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[LHA]]  
+_Amiga:_ [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[INFO|Amiga Workbench Icon (INFO)]] [[LHA]]  
 _Unix:_ [[TAR|Tape Archive (TAR)]]  
 _Ambiguous_: [[DSK|Ambiguous Disk]], [[DOC|Ambiguous DOC]], [[EXE|Ambiguous EXE]], [[ISO|Ambiguous Optical Media]]  
 
