@@ -35,7 +35,7 @@ Use the `which` parameter to determine the chunk subtype:
 ### Splits to:
 If this is an uncompressed/unencrypted record, **one** of the following:
 * [[JPEG]] (`image/jpeg` [&#x2713;](https://tools.ietf.org/html/rfc2046))
-* ...a DataSegment with a type will be looked up from [[Central Dispatch|Central Dispatch#by-extension]] by file extension ('application/octet-stream` if the extension is not listed)
+* ...a data type looked up from [[Central Dispatch|Central Dispatch#by-extension]] by file extension ('application/octet-stream` if the extension is not listed)
 
 If this is a compressed/encrypted record, **one** of the following (very likely to be "Deflated"):
 + [[Deflated|Deflate]] (`application/x-deflated` ❌)
