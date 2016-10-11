@@ -3,7 +3,7 @@ Require Path: `'TypeFilter'`
 # Creating a TypeFilter
 + `TypeFilter.where([string] [, object])`  
 The string is taken as a type name, and the object is interpreted as a [[type parameters filter object|TypeFilter#parameters-object]]. Any parameters included in the string get added to this, too.  
-If the category or subtype is `*` this means match any.  
+If the category or subtype is `*`, this means match any.  
 If the string is not specified, this is the same as `'*/*'`.
 + `TypeFilter.where(string1, string2 [, object])`  
 Equivalent to `TypeFilter.where(string1 + '/' + string2 [, object])`.
@@ -29,6 +29,8 @@ A TypeFilter parameters object has ordinary string keys for parameter names (the
 + a regular expression: parameter value must match this, using `.test()`
 + `true`: parameter must be present
 + `false`: parameter must not be present
+
+Any parameters not named explicitly in the parameters object are ignored by the filter.
 
 ## Methods
 + `.or()`: the parameter(s) are passed to `TypeFilter.where()` to create another TypeFilter, which is then combined with this current filter, to create a third filter which passes if *either* this or the other one passes. The third filter is returned.
