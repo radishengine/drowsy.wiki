@@ -4,4 +4,4 @@
 
 **Libraries:** [[mattress.js]]
 
-**File Formats:** [[DMS|Disk Masher System (DMS)]]
+**File Formats:** [[DMS|Disk Masher System (DMS)]], [[LHA]]
