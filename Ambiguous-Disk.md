@@ -1,2 +1,2 @@
-Main Type: `volume/disk` ❌
+Main Type: `volume/disk` ❌  
 Extensions: `.dsk`, `.img`
