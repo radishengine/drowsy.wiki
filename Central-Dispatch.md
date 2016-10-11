@@ -52,6 +52,7 @@
 + `8SVX/PAN ` [[➜|8SVX#chunk-pan]] `chunk/8svx; which=pan`
 + `8SVX/SEQN` [[➜|8SVX#chunk-sequence]] `chunk/8svx; which=sequence`
 + `8SVX/VHDR` [[➜|8SVX#chunk-header]] `chunk/8svx; which=header`
++ `AIFF/APPL` [[➜|AIFF#chunk-application-id]] `chunk/aiff; which=application-id`
 + `AIFF/COMM` [[➜|AIFF#chunk-header]] `chunk/aiff; which=header`
 + `AIFF/INST` [[➜|AIFF#chunk-instrument]] `chunk/aiff; which=instrument`
 + `AIFF/MARK` [[➜|AIFF#chunk-marker]] `chunk/aiff; which=marker`
