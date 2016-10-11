@@ -1,7 +1,7 @@
 **[[Home]]** _([[Dependencies|Home#dependencies]])_
 
 **File/Data Formats:** [[GZ|Gzip]], [[OGG|Ogg]], [[ZIP]]  
-_Windows_: [[HLP|WinHelp (HLP)]], [[WRI|Microsoft Write (WRI)]]  
+_Windows_: [[BMP]], [[HLP|WinHelp (HLP)]], [[WRI|Microsoft Write (WRI)]]  
 _Mac_: [[RSRC|Mac Resource Fork]]  
 _Amiga:_ [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[INFO|Amiga Workbench Icon (INFO)]] [[LHA]]  
 _Unix:_ [[TAR|Tape Archive (TAR)]]  
