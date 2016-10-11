@@ -1,13 +1,15 @@
 # By Extension
-+ `brush` [[➜|RIFF]] `application/x-riff; expect=ILBM`
++ `aif` [[➜|AIFF]] `multipart/x-fourcc; expect=aiff`
++ `aiff` [[➜|AIFF]] `multipart/x-fourcc; expect=aiff`
++ `brush` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `doc` [[➜|Ambiguous DOC]] `application/x-whats-up-doc`
 + `dsk` [[➜|Ambiguous Disk]] `volume/disk`
 + `exe` [[➜|Ambiguous EXE]] `application/x-exe-ambiguous`
 + `gz` [[➜|Gzip]] `application/gzip`
 + `gzip` [[➜|Gzip]] `application/gzip`
 + `hlp` [[➜|WinHelp (HLP)]] `application/x-winhelp`
-+ `iff` [[➜|RIFF]] `application/x-riff; expect=ILBM`
-+ `ilbm` [[➜|RIFF]] `application/x-riff; expect=ILBM` 
++ `iff` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
++ `ilbm` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `img` [[➜|Ambiguous Disk]] `volume/disk`
 + `iso` [[➜|Ambiguous Optical Media]] `volume/optical-media`
 + `jif` [[➜|JPEG]] `image/jpeg`
@@ -22,7 +24,7 @@
 + `tar` [[➜|Tape Archive (TAR)]] `application/x-tar`
 + `tgz` [[➜|Gzip]] `application/gzip; from=application/x-tar` [[➜|Tape Archive (TAR)]] `application/x-tar`
 + `toast` [[➜|Ambiguous Optical Media]] `volume/optical-media`
-+ `wav` [[➜|RIFF]] `application/x-riff; expect=WAVE`
++ `wav` [[➜|RIFF]] `application/x-fourcc-chunks; expect=wave`
 + `wri` [[➜|Microsoft Write (WRI)]] `application/x-mswrite`
 + `z00` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=0`
 + `z01` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=1`
@@ -32,6 +34,12 @@
 + `zip` [[➜|ZIP]] `application/zip`
 
 # By FOURCC Chunk
++ `AIFF/COMM` [[➜|AIFF#chunk-header]] `chunk/aiff; which=header`
++ `AIFF/INST` [[➜|AIFF#chunk-instrument]] `chunk/aiff; which=instrument`
++ `AIFF/MARK` [[➜|AIFF#chunk-marker]] `chunk/aiff; which=marker`
++ `AIFF/SSND` [[➜|AIFF#chunk-samples]] `chunk/aiff; which=samples`
++ `AIFF/MIDI` [[➜|AIFF#chunk-midi]] `chunk/aiff; which=midi`
++ `AIFF/COMT` [[➜|AIFF#chunk-comment]] `chunk/aiff; which=comment`
 + `8SVX/(c) ` [[➜|Text]] `text/plain; charset=iso-8859-1`
 + `8SVX/ANNO` [[➜|Text]] `text/plain; charset=iso-8859-1`
 + `8SVX/ATAK` [[➜|8SVX#chunk-attack]] `chunk/8svx; which=attack`
