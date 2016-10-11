@@ -12,14 +12,14 @@ Same as `'*/*'`, or no parameters at all).
 This may be useful if you want a starting point to build up a filter iteratively using the `.or()` method.
 + `(TypeFilter)`: an existing TypeFilter object just gets returned as itself.
 
+`TypeFilter.except(...)` is the same as `TypeFilter.where(true).except(...)`
+
 ## Parameters Object
 A TypeFilter parameters object has ordinary string keys for parameter names (these should *not* be percent-encoded) and the value one of:
 + a string: parameter must have this exact value
 + a regular expression: parameter value must match this, using `.test()`
 + `true`: parameter must be present
 + `false`: parameter must not be present
-
-`TypeFilter.except(...)` is the same as `TypeFilter.where(true).except(...)`
 
 ## Methods
 + `.or()`: the parameter(s) are passed to `TypeFilter.where()` to create another TypeFilter, which is then combined with this current filter, to create a third filter which passes if *either* this or the other one passes. The third filter is returned.
