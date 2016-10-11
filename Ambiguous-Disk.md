@@ -2,7 +2,7 @@ Main Type: `volume/disk` ❌
 Extensions: `.dsk`, `.img`
 
 ### Split from
-+ [[Mac Partitioned Volume]]
++ [[Mac Partitioned Volume]] (`volume/mac-partitioned` ❌)
 
 ### Splits to
 + [[MFS]]
