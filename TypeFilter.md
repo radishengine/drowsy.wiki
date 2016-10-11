@@ -1,7 +1,9 @@
 Require Path: `'TypeFilter'`
 
 `TypeFilter.where()` can be called using any of the following parameter patterns:
-+ `([string] [, object])`: the string is taken as a type name, and the object is interpreted as a [[parameters object|TypeFilter#parameters-object]]. Any parameters included in the string are added too. If the category or subtype is `*` this means match any. If the string is not specified, this is the same as `'*/*'`.
++ `([string] [, object])`: the string is taken as a type name, and the object is interpreted as a [[parameters object|TypeFilter#parameters-object]]. Any parameters included in the string are added too.  
+If the category or subtype is `*` this means match any.  
+If the string is not specified, this is the same as `'*/*'`.
 + `(string, string [, object])`: the strings are concatenated with a `/` between them, otherwise the same as `(string [, object])`
 + `(RegExp [, RegExp] [, object])`: similar to `(string, string [, object])` except using regular expressions to match the category and subtype  
 **Note:** unlike with strings, even when there is a single regular expression, it is only used the match the `'category/subtype'` part, **not** the type parameters -- an object must be specified for those
