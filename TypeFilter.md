@@ -43,3 +43,5 @@ Returns `true` or `false` for whether the filter accepts the specified type.
 ## Examples
 
     TypeFilter.where('audio/*').except('audio/wav')
+
+    TypeFilter.where('chunk/*, {which: 'header'});
