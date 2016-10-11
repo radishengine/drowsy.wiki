@@ -1,6 +1,6 @@
 **[[Home]]** _([[Dependencies|Home#dependencies]])_
 
-**File/Data Formats:** [[Gzip]], [[Ogg]], [[ZIP]]  
+**File/Data Formats:** [[Gzip]], [[Ogg]], [[ISO|ISO 9660]], [[ZIP]]  
 _Windows_: [[WinHelp]], [[WRI|Microsoft Write (WRI)]]  
 _Mac_: [[Resource Fork|Mac Resource Fork]]  
 _Amiga:_ [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[LHA]]  
