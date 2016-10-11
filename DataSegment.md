@@ -121,8 +121,8 @@ To be used like this, before using any custom fields (or putting the object in s
 
 # Split
 
-The **split** operation on a DataSegment is to turn one DataSegment into a stream of component DataSegments. This is a multi-purpose function intended to:
-+ retrieve each chunk in a "chunk stream"-based format
+The **split** operation is to turn one DataSegment into a stream of component DataSegments. This is a multi-purpose operation intended to:
++ retrieve each chunk of a "chunk stream"-based format, in turn
 + get a DataSegment representing the original data from a compressed, encrypted or otherwise encoded DataSegment  
 **Note:** The actual decoding operation may not have completed, or even started. That's why it is said to be a DataSegment **representing**, not **containing**, the original data
 + disambiguate a file or piece of data that could be one of a number of things (or even several of them, at once)
