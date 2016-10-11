@@ -125,7 +125,8 @@ The **split** operation is to turn one DataSegment into a stream of component Da
 + retrieve each chunk, in turn, of a "chunk stream"-based format
 + get a DataSegment representing the original data from a compressed, encrypted or otherwise encoded DataSegment  
 **Note:** At the time that you receive a decoded DataSegment object, the actual decoding process may not have completed (or even started) yet. That's why it is said to be a DataSegment *representing* (not *containing*) the original data.
-+ disambiguate a file or piece of data that could be one of a number of things (or even several of them, at once -- you may get several "overlapping" DataSegments representing the exact same set of bytes, but assigned different types and therefore interpreted with different meanings)
++ disambiguate a file or piece of data that could be one of a number of things  
+(Or even several of them, at once: you might get multiple "overlapping" DataSegments that cover the same raw data, interpreted in different ways.)
 
 `dataSegment.split( [filter,] [func] )` always returns a Promise. There are two basic ways to use `.split()`:
 
