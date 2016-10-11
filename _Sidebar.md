@@ -7,7 +7,7 @@ _Amiga:_ [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[LH
 _Unix:_ [[tar|Tape Archive (TAR)]]  
 _Ambiguous_: [[DOC|Ambiguous DOC]], [[EXE|Ambiguous EXE]], [[Optical Media|Ambiguous Optical Media]]  
 
-**[[Central Dispatch]]**: [[By Extension|Central Dispatch#by-extension]]
+**[[Central Dispatch]]**: [[by Extension|Central Dispatch#by-extension]]
 
 **Objects:** [[DataSegment]], [[Volume]]
 
