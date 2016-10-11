@@ -1,0 +1,19 @@
+# By Extension
++ `doc` [[➜|Ambiguous DOC]] `application/x-whats-up-doc`
++ `exe` [[➜|Ambiguous EXE]] `application/x-exe-ambiguous`
++ `gz` [[➜|Gzip]] `application/x-gzip`
++ `hlp` [[➜|WinHelp (HLP)]] `application/x-winhelp`
++ `iso` [[➜|Ambiguous Optical Media]] `volume/optical-media`
++ `oga` [[➜|Ogg]] `application/oga`
++ `ogg` [[➜|Ogg]] `application/ogg`
++ `ogv` [[➜|Ogg]] `application/ogg`
++ `ogx` [[➜|Ogg]] `application/ogg`
++ `rsrc` [[➜|Mac Resource Fork]] `application/x-mac-resource-fork`
++ `tar` [[➜|Tape Archive (TAR)]] `application/x-tar`
++ `toast` [[➜|Ambiguous Optical Media]] `volume/optical-media`
++ `wri` [[➜|Microsoft Write (WRI)]] `application/x-mswrite`
++ `z00` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=0`
++ `z01` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=1`
++ _(...)_
++ `z99` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=99`
++ `zip` [[➜|ZIP]] `application/zip`
