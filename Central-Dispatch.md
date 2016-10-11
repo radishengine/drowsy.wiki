@@ -1,8 +1,10 @@
 # By Extension
 + `doc` [[➜|Ambiguous DOC]] `application/x-whats-up-doc`
++ `dsk` [[➜|Ambiguous Disk]] `volume/disk`
 + `exe` [[➜|Ambiguous EXE]] `application/x-exe-ambiguous`
 + `gz` [[➜|Gzip]] `application/x-gzip`
 + `hlp` [[➜|WinHelp (HLP)]] `application/x-winhelp`
++ `img` [[➜|Ambiguous Disk]] `volume/disk`
 + `iso` [[➜|Ambiguous Optical Media]] `volume/optical-media`
 + `oga` [[➜|Ogg]] `application/oga`
 + `ogg` [[➜|Ogg]] `application/ogg`
