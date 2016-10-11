@@ -16,6 +16,7 @@
 + `ogx` [[➜|Ogg]] `application/ogg`
 + `rsrc` [[➜|Mac Resource Fork]] `application/x-mac-resource-fork`
 + `tar` [[➜|Tape Archive (TAR)]] `application/x-tar`
++ `tgz` [[➜|Gzip]] `application/gzip; from=application/x-tar` [[➜|Tape Archive (TAR)]] `application/x-tar`
 + `toast` [[➜|Ambiguous Optical Media]] `volume/optical-media`
 + `wri` [[➜|Microsoft Write (WRI)]] `application/x-mswrite`
 + `z00` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=0`
