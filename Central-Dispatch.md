@@ -16,7 +16,7 @@
 + `iff` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `ilbm` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `img` [[➜|Ambiguous Disk]] `volume/disk`
-+ `info` [[➜|Amiga Workbench Icon]] `image/x-amiga-icon`
++ `info` [[➜|Amiga Workbench Icon (INFO)]] `image/x-amiga-icon`
 + `iso` [[➜|Ambiguous Optical Media]] `volume/optical-media`
 + `jif` [[➜|JPEG]] `image/jpeg`
 + `jpe` [[➜|JPEG]] `image/jpeg`
