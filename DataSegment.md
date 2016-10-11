@@ -153,5 +153,5 @@ As well as the optional callback, there is an optional `filter` parameter that a
 
 If `filter` is a string, regular expression or object, this is passed as a single parameter to [[TypeFilter.where()|TypeFilter]]. If it is an array, the elements of the array are passed as parameters to [[TypeFilter.where()|TypeFilter]]. Otherwise, it should be an already-existing [[TypeFilter]] object.
 
-If the DataSegment's data is invalid in some way, the Promise returned by `.split()` will only fail on the most basic verification errors, like a sudden unexpected end-of-file when there's supposed to be more data, or the wrong "magic number" set in a header.  
-Bottom line: _Do not assume that a file is completely valid just because_ `.split()` _did not fail._
+If the DataSegment's data is invalid in some way, the Promise returned by `.split()` will only fail on the most basic verification errors, like a sudden unexpected end-of-file when there's supposed to be more data, or the wrong "magic number" set in a header. In particular, checksums are **not** checked.  
+Bottom line: _Do not assume that the data must be valid just because_ `.split()` _did not fail._
