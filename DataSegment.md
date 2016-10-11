@@ -8,11 +8,12 @@ The `DataSegment.from(source [,type])` function takes a `source` that can be:
 + ...a [Blob](https://developer.mozilla.org/en/docs/Web/API/Blob)
 + ...an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), or an [ArrayBufferView](https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView) (like [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array), [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) etc.)
 + ...an array of these, to be concatenated together  
-This will usually be in the order given, unless every element is a DataSegment or Blob with the type name `'application/x-joinable'` _(see [["Advanced Joining"|DataSegment#advanced-joining]] below)_
+_(usually in the order given, but not always -- see [["Advanced Joining"|DataSegment#advanced-joining]] below)_
 
 The optional `type` parameter will be used for the new DataSegment's `type` field. If it is not specified, then:
 + ...if `source` is a Blob, and `source.type` is not the empty string, the type is taken from here.
-+ ...if `source` is an array of DataSegments and/or Blobs with the type name `'application/x-joinable'`, and they all have the same `to` type parameter, the type is taken from this value plus an additional parameter _(see [["Advanced Joining"|DataSegment#advanced-joining]] below)_
++ ...if `source` is an array of DataSegments and/or Blobs with the type name `'application/x-joinable'` and they specify the data type that they join together to, this is used.  
+_(see [["Advanced Joining"|DataSegment#advanced-joining]] below)_
 + ...otherwise, `'application/octet-stream'` is used.
 
 You can also create a DataSegment as a slice of an existing DataSegment by using `dataSegment.getSegment(type [, offset [, minLength [, maxLength]]])`.
