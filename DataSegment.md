@@ -28,7 +28,7 @@ You can also create a DataSegment as a slice of an existing DataSegment by using
 
 ## Advanced Joining
 
-If the source is an array of `'application/x-joinable'` DataSegments/Blobs:
+If the `source` parameter of `DataSegment.from()` is an array of `'application/x-joinable'`-type DataSegments/Blobs:
 + ...the list may be rearranged according to the `order` type parameter  
 For example, if the list contains an `'application/x-joinable; order=2'` followed by an `'application/x-joinable; order=1'`, the two elements will be swapped around
 + ...an error will be thrown if there is more than one with type parameter `last=true`, or if there is one with a higher `order` than the one that has `last=true`. (It's not required for _any_ part to have `last=true`, though.)
