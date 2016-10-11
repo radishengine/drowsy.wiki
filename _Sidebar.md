@@ -4,6 +4,7 @@
 _Windows_: [[WinHelp]], [[WRI|Microsoft Write (WRI)]]  
 _Mac_: [[Resource Fork|Mac Resource Fork]]  
 _Amiga:_ [[ADF|Amiga Disk Format (ADF)]], [[DMS|Disk Masher System (DMS)]], [[LHA]]  
+_Unix:_ [[tar|Tape Archive (TAR)]]  
 _Ambiguous_: [[DOC|Ambiguous DOC]], [[EXE|Ambiguous EXE]]  
 
 **Objects:** [[DataSegment]], [[Volume]]
