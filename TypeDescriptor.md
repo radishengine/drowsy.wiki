@@ -44,7 +44,7 @@ Instead of passing another TypeDescriptor object, you can also pass the same arg
 
 There are some additional TypeDescriptor methods that mirror the ones on a [[TypeDescriptor.Filter object|TypeDescriptor#filters]] (see below), with the intended aim that a descriptor can be used interchangeably with a filter.
 
-These methods essentially convert the descriptor to a filter, then call the equivalent method on that filter.
+These methods essentially convert the descriptor to a filter, then call the equivalent method on that filter and return the result.
 
 `filterOrDescriptor` may be a descriptor object, a filter object, the arguments for creating a descriptor, or the arguments for creating a filter.
 
