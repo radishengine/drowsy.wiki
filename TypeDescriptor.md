@@ -1,6 +1,6 @@
 Require Path: `'TypeDescriptor'`
 
-## Creating a TypeDescriptor
+## Creating a Descriptor
 
 ### `new TypeDescriptor( descriptorString [, parametersObject] )`
 
