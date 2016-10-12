@@ -73,6 +73,8 @@ Unlike type descriptors, you do not call a `new` constructor directly in order t
 ### `TypeDescriptor.filter( descriptor [, descriptor, ...] )`
 Creates a filter which will match if any of the given descriptors match.
 
+Note that passing a chain of descriptors `TypeDescriptor.filter(d1, d2, d3...)` is equivalent to `d1.or(d2).or(d3).or(...)`
+
 ### `TypeDescriptor.filter( [namePattern] [, parameterPatterns] )`
 + `namePattern`: a regular expression or string to match against the `'category/subtype'` part  
 If `namePattern` is a string, `*` can be used as a wildcard.
