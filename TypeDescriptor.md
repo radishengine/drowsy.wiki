@@ -64,7 +64,7 @@ then call the equivalent method on that filter, and return the result.
 the arguments for creating a descriptor, or the arguments for creating a filter.
 
 # Filters
-The **type filter** is a similar concept to the type descriptor,
+**Type filters** are a similar concept to type descriptors,
 but the key difference is that a filter describes a range of types, instead of a specific one.
 
 ## Creating a Filter
