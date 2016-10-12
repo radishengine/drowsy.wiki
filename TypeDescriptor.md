@@ -46,11 +46,11 @@ There are some additional methods on the TypeDescriptor object to make it possib
 
 `filterOrDescriptor` may be a descriptor object, a filter object, the arguments for creating a descriptor, or the arguments for creating a filter.
 
-+ .or( filterOrDescriptor )
-+ .filter( filterOrDescriptor )
-+ .except( filterOrDescriptor )
-+ .count( number )
-+ .reset()
++ `.or( filterOrDescriptor )`
++ `.filter( filterOrDescriptor )`
++ `.except( filterOrDescriptor )`
++ `.count( number )`
++ `.reset()`
 
 # Filters
 The **type filter** is a similar concept to the type descriptor, but it describes a range of types, instead of a specific one.
