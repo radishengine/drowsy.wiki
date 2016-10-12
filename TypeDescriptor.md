@@ -40,7 +40,9 @@ Instead of passing another TypeDescriptor object, you can also pass the same arg
 
 ## Descriptor-as-Filter Methods
 
-There are some additional methods on the TypeDescriptor object to make it possible to use one interchangeably with a [[Filter|TypeDescriptor#filters]] (see below). `filterOrDescriptor` may be a descriptor object, a filter object, the arguments to `new TypeDescriptor(...)`, or the arguments to `TypeDescriptor.filter(...)`.
+There are some additional methods on the TypeDescriptor object to make it possible to use one interchangeably with a [[TypeDescriptor.Filter object|TypeDescriptor#filters]] (see below).
+
+`filterOrDescriptor` may be a descriptor object, a filter object, the arguments for creating a descriptor, or the arguments for creating a filter.
 
 + .or( filterOrDescriptor )
 + .filter( filterOrDescriptor )
@@ -52,6 +54,7 @@ There are some additional methods on the TypeDescriptor object to make it possib
 The **type filter** is a similar concept to the type descriptor, but it describes a range of types, instead of a specific one.
 
 ## Creating a Filter
+Unlike type descriptors, you do not call a `new` constructor directly in order to get a filter object.
 ### `TypeDescriptor.filter([namePattern] [, parameterPatterns])`
 + `namePattern`: a regular expression or string to match against the `'category/subtype'` part  
 If using a string, `*` can be used as a wildcard, for example `'audio/*'` for any type in the `audio` category.
