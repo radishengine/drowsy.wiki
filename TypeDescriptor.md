@@ -22,7 +22,7 @@ For a descriptor representing type `'category/subtype; param1=value1; param2=val
 
 Returns the full type descriptor string, with parameters percent-encoded as necessary.
 
-### .test(other)
+### .test( other )
 
 Returns `true` if the other type descriptor:
 + has the same name (category and subtype) as this one, and
