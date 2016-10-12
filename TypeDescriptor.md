@@ -7,7 +7,7 @@ Require Path: `'TypeDescriptor'`
 
 If `descriptorString` includes properties, these will be extracted, percent-decoded and added to the descriptor's `.properties` object.
 
-All properties set in the given `properties` object will be converted to string values and added to the descriptor's `.properties` object. Do not percent-encode values in the object, as they will not be decoded at this point, and will end up double-encoded.
+All properties set in the given `properties` object will be converted to string values and added to the descriptor's `.properties` object. Do not percent-encode values set in the object, as they will not be decoded at this point, and so will end up double-encoded.
 
 ## Properties
 
