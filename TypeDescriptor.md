@@ -83,8 +83,8 @@ If `namePattern` is not specified, it is taken to be `'*/*'`.
 
 ### `TypeDescriptor.except(...)`  
 Takes the same parameters as `TypeDescriptor.filter(...)` but returns a filter
-that matches every type *except* the ones that `.filter(...)` would match on.
-In other words, an inverted or opposite version of `.filter(...)`.
+that matches every type *except* the ones that `.filter()` would match on.
+In other words, an inverted or opposite version of `.filter()`.
 
 ## Filter Methods
 
