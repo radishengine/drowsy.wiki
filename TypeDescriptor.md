@@ -50,8 +50,8 @@ Instead of passing another TypeDescriptor object, you can also pass the same arg
 ### Descriptor-as-Filter Methods
 
 There are some additional TypeDescriptor methods that mirror the ones on a
-[[filter object|TypeDescriptor#filters]] (see below). A filter can be created from a descriptor,
-so what these methods essentially convert is to convert the descriptor to a filter,
+[[filter object (see below)|TypeDescriptor#filters]]. A filter can be created from a descriptor,
+so what these methods essentially do is to convert the descriptor to a filter,
 then call the equivalent method on that filter, and return the result.
 
 `filterOrDescriptor` may be a descriptor object, a filter object,
