@@ -123,7 +123,7 @@ Returns a filter where the `.count()` counter is reset. If no counter exists, th
 + `TypeDescriptor.none`: Never matches any type.
 
 ## Filter Type Check
-You can check if a value is a filter with `value instanceof TypeDescriptor.Filter`. _(As mentioned earlier though, please do not use_ `TypeDescriptor.Filter` _directly as a constructor function.)_
+You can check if a value is a filter with `value instanceof TypeDescriptor.Filter`. _(As mentioned earlier though,_ `TypeDescriptor.Filter` _is not intended to be used directly as a constructor function.)_
 
 ## Filter Examples
 
