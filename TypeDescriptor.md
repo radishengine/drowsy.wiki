@@ -36,7 +36,7 @@ Returns `true` if the other type descriptor:
 + has the same name (category and subtype) as this one, and
 + for every parameter that this one has, has a parameter with the same name and value
 
-...or `false`, if not.
+...or if not, `false`.
 
 If the other descriptor includes parameters that this one does not have, they are ignored.
 So, if we have two descriptors `a` and `b`, this:
