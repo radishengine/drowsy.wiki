@@ -41,16 +41,16 @@ If the other descriptor includes parameters that this one does not have, they ar
 The **type filter** is a similar concept to the type descriptor, but it describes a range of types, instead of a specific one.
 
 ## Creating a Filter
-+ `TypeDescriptor.filter([namePattern] [, parameterPatterns])`  
- + `namePattern`: a regular expression or string to match against the `'category/subtype'` part  
+### `TypeDescriptor.filter([namePattern] [, parameterPatterns])`
++ `namePattern`: a regular expression or string to match against the `'category/subtype'` part  
 If using a string, `*` can be used as a wildcard, for example `'audio/*'` for any type in the `audio` category.
 If left unspecified, this is the same as `'*/*'`.
- + `parameterPatterns:` an object where each key is a parameter name and each value can be:
++ `parameterPatterns:` an object where each key is a parameter name and each value can be:
   + a string: match this exact value
   + a regular expression: test that this matches against the value
   + `true`: the parameter must be present (but can have any value)
   + `false`: the parameter must not be present at all
-+ `TypeDescriptor.except(...)`  
+### `TypeDescriptor.except(...)`  
 Takes the same parameters as `TypeDescriptor.filter(...)` but returns a filter that matches every type except the ones that `.filter(...)` would match on.
 
 ## Special Filters
