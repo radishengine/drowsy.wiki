@@ -59,8 +59,8 @@ The **type filter** is a similar concept to the type descriptor, but it describe
 Unlike type descriptors, you do not call a `new` constructor directly in order to get a filter object.
 ### `TypeDescriptor.filter([namePattern] [, parameterPatterns])`
 + `namePattern`: a regular expression or string to match against the `'category/subtype'` part  
-If using a string, `*` can be used as a wildcard, for example `'audio/*'` for any type in the `audio` category.
-If left unspecified, this is the same as `'*/*'`.
+If `namePattern` is a string, `*` can be used as a wildcard. For example `'audio/*'` for any type in the `audio` category.  
+If `namePattern` is not specified, it is taken to be `'*/*'`.
 + `parameterPatterns:` an object where each key is a parameter name and each value can be:
   + a string: match this exact value
   + a regular expression: test that this matches against the value
