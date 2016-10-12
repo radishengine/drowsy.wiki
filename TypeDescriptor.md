@@ -2,11 +2,11 @@ Require Path: `'TypeDescriptor'`
 
 ## Creating a TypeDescriptor
 
-### new TypeDescriptor( descriptorString [, properties] )
+### new TypeDescriptor( descriptorString [, parametersObject] )
 
-`descriptorString` must at least include the `'category/subtype'` part. If `descriptorString` also includes any `...'; name=value'` properties after that, these will be extracted, percent-decoded and added to the TypeDescriptor's `.properties`.
+`descriptorString` must at least include the `'category/subtype'` part. If `descriptorString` also includes any `...'; name=value'` parameters after that, these will be extracted, percent-decoded and added to the TypeDescriptor's `.parameters` object.
 
-All values set on the given `properties` object will also be converted to strings and added to the descriptor's `.properties` object. Do not percent-encode values set in the object, as they won't be decoded at this point, and so will end up double-encoded.
+All properties set on `parametersObject` will have their values converted to strings and be added to the descriptor's `.parameters` object. Do not percent-encode values set on `parametersObject` as they will not be decoded at this point, and so will end up double-encoded when the type descriptor string is retrieved.
 
 ## Properties
 
