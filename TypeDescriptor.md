@@ -4,11 +4,17 @@ Require Path: `'TypeDescriptor'`
 
 ### `new TypeDescriptor( descriptorString [, parametersObject] )`
 
-`descriptorString` must at least include the `'category/subtype'` part. If it also has any `name=value` parameters after that, these will be extracted, percent-decoded and added to the TypeDescriptor's `.parameters` object.
+`descriptorString` must at least include the `'category/subtype'` part.
+If it also has any `name=value` parameters after that, these will be extracted, percent-decoded
+and added to the TypeDescriptor's `.parameters` object.
 
-All properties set on `parametersObject` will also be extracted, and have their values converted to strings. Do not percent-encode values set on `parametersObject` as they will not be decoded at this point, and so will end up double-encoded when the full descriptor string is reconstructed later.
+All properties set on `parametersObject` will also be extracted, and have their values converted to strings.
+Do not percent-encode values set on `parametersObject` as they will not be decoded at this point,
+and so will end up double-encoded when the full descriptor string is reconstructed later.
 
-If the same parameter happens to be set in both `descriptorString` and `parametersObject`, the value in `parametersObject` will take priority. If the same parameter appears more than once in `descriptorString`, only the final value will be used.
+If the same parameter happens to be set in both `descriptorString` and `parametersObject`,
+the value in `parametersObject` will take priority.
+If the same parameter appears more than once in `descriptorString`, only the final value will be used.
 
 ## Properties
 
@@ -32,7 +38,8 @@ Returns `true` if the other type descriptor:
 
 ...or `false`, if not.
 
-If the other descriptor includes parameters that this one does not have, they are ignored. This means, if we have two descriptors `a` and `b`, this:
+If the other descriptor includes parameters that this one does not have, they are ignored.
+So, if we have two descriptors `a` and `b`, this:
 
     if (a.test(b) === true && b.test(a) === false) ...
 
@@ -42,9 +49,13 @@ Instead of passing another TypeDescriptor object, you can also pass the same arg
 
 ### Descriptor-as-Filter Methods
 
-There are some additional TypeDescriptor methods that mirror the ones on a [[TypeDescriptor.Filter object|TypeDescriptor#filters]] (see below). A filter can be created from a descriptor, so what these methods essentially convert is to convert the descriptor to a filter, then call the equivalent method on that filter, and return the result.
+There are some additional TypeDescriptor methods that mirror the ones on a
+[[filter object|TypeDescriptor#filters]] (see below). A filter can be created from a descriptor,
+so what these methods essentially convert is to convert the descriptor to a filter,
+then call the equivalent method on that filter, and return the result.
 
-`filterOrDescriptor` may be a descriptor object, a filter object, the arguments for creating a descriptor, or the arguments for creating a filter.
+`filterOrDescriptor` may be a descriptor object, a filter object,
+the arguments for creating a descriptor, or the arguments for creating a filter.
 
 + `.or( filterOrDescriptor )`
 + `.filter( filterOrDescriptor )`
@@ -53,14 +64,16 @@ There are some additional TypeDescriptor methods that mirror the ones on a [[Typ
 + `.reset()`
 
 # Filters
-The **type filter** is a similar concept to the type descriptor, but it describes a range of types, instead of a specific one.
+The **type filter** is a similar concept to the type descriptor,
+but it describes a range of types, instead of a specific one.
 
 ## Creating a Filter
 Unlike type descriptors, you do not call a `new` constructor directly in order to get a filter object.
 
 ### `TypeDescriptor.filter([namePattern] [, parameterPatterns])`
 + `namePattern`: a regular expression or string to match against the `'category/subtype'` part  
-If `namePattern` is a string, `*` can be used as a wildcard. For example `'audio/*'` for any type in the `audio` category.  
+If `namePattern` is a string, `*` can be used as a wildcard.
+For example `'audio/*'` for any type in the `audio` category.  
 If `namePattern` is not specified, it is taken to be `'*/*'`.
 + `parameterPatterns:` an object where each key is a parameter name and each value can be:
   + a string: match this exact value
@@ -69,13 +82,17 @@ If `namePattern` is not specified, it is taken to be `'*/*'`.
   + `false`: the parameter must not be present at all
 
 ### `TypeDescriptor.except(...)`  
-Takes the same parameters as `TypeDescriptor.filter(...)` but returns a filter that matches every type *except* the ones that `.filter(...)` would match on.
+Takes the same parameters as `TypeDescriptor.filter(...)` but returns a filter
+that matches every type *except* the ones that `.filter(...)` would match on.
 
 ## Filter Methods
 
-For `.filter()`, `.except()` and `.or()`, you can also pass the same arguments as `TypeDescriptor.filter(...)` to describe the `other` filter, instead of having to create one explicitly.
+For `.filter()`, `.except()` and `.or()`, you can also pass
+the same arguments as `TypeDescriptor.filter(...)` to describe the `other` filter,
+instead of having to create one explicitly.
 
-Similarly for `.test()` you can pass the same arguments as `new TypeDescriptor(...)` instead of an existing descriptor object.
+Similarly for `.test()` you can pass the same arguments as `new TypeDescriptor(...)`
+instead of an existing descriptor object.
 
 ### `.test(descriptor)`  
 Returns `true` or `false` indicating whether this filter accepts the specified type.
