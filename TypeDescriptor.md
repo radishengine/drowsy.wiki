@@ -108,10 +108,10 @@ Creates a new filter which matches successfully if this filter matches, but the 
 Creates a new filter which matches successfully if **either** this filter or the `other` filter matches.
 
 ### `.count(number)`
-Creates a filter similar to this one except that it will only match successfully the given `number` of times, and then always fails. In order to reset the counter, use `.reset()`.
+Creates a filter similar to this one except that it will only match successfully the given `number` of times, and then after that, always fails. In order to reset the counter, use `.reset()`.
 
 ### `.reset()`
-Returns a filter where the `.count()` is reset. If there was no `.count()`, returns itself.
+Returns a filter where the `.count()` counter is reset. If no counter exists, the return value is this filter itself.
 
 ## Special Filters
 + `TypeDescriptor.any`: Matches any type.
