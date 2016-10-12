@@ -4,7 +4,7 @@ Require Path: `'TypeDescriptor'`
 
 ### new TypeDescriptor( descriptorString [, parametersObject] )
 
-`descriptorString` must at least include the `'category/subtype'` part. If `descriptorString` also includes any  parameters after that, these will be extracted, percent-decoded and added to the TypeDescriptor's `.parameters` object.
+`descriptorString` must at least include the `'category/subtype'` part. If it also has any `name=value` parameters after that, these will be extracted, percent-decoded and added to the TypeDescriptor's `.parameters` object.
 
 All properties set on `parametersObject` will have their values converted to strings and be added to the descriptor's `.parameters` object. Do not percent-encode values set on `parametersObject` as they will not be decoded at this point, and so will end up double-encoded when the type descriptor string is retrieved.
 
