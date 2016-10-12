@@ -57,6 +57,7 @@ The **type filter** is a similar concept to the type descriptor, but it describe
 
 ## Creating a Filter
 Unlike type descriptors, you do not call a `new` constructor directly in order to get a filter object.
+
 ### `TypeDescriptor.filter([namePattern] [, parameterPatterns])`
 + `namePattern`: a regular expression or string to match against the `'category/subtype'` part  
 If `namePattern` is a string, `*` can be used as a wildcard. For example `'audio/*'` for any type in the `audio` category.  
@@ -66,14 +67,11 @@ If `namePattern` is not specified, it is taken to be `'*/*'`.
   + a regular expression: test that this matches against the value
   + `true`: the parameter must be present (but can have any value)
   + `false`: the parameter must not be present at all
+
 ### `TypeDescriptor.except(...)`  
 Takes the same parameters as `TypeDescriptor.filter(...)` but returns a filter that matches every type except the ones that `.filter(...)` would match on.
 
-## Special Filters
-+ `TypeDescriptor.any`: Matches any type.
-+ `TypeDescriptor.none`: Never matches any type.
-
-## Methods
+## Filter Methods
 
 For `.filter()`, `.except()` and `.or()`, you can also pass the same arguments as `TypeDescriptor.filter(...)` to describe the `other` filter, instead of having to create one explicitly.
 
@@ -96,6 +94,10 @@ Creates a filter similar to this one except that it will only match successfully
 
 ### `.reset()`
 Returns a filter where the `.count()` is reset. If there was no `.count()`, returns itself.
+
+## Special Filters
++ `TypeDescriptor.any`: Matches any type.
++ `TypeDescriptor.none`: Never matches any type.
 
 ## Examples
 
