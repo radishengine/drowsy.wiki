@@ -25,7 +25,7 @@ _Ambiguous_:
 
 **[[Central Dispatch]]**:
 by [[Extension|Central Dispatch#by-extension]],
-by [[FourCC Chunk|Central Dispatch#by-fourcc-chuunk]]
+by [[FourCC Chunk|Central Dispatch#by-fourcc-chunk]]
 
 **Objects:**
 [[DataSegment]],
