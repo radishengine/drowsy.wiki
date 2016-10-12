@@ -44,7 +44,7 @@
 + `z99` [[➜|ZIP#join-extensions]] `application/x-joinable; to=application/zip; order=99`
 + `zip` [[➜|ZIP]] `application/zip`
 
-# By FOURCC Chunk
+# By FourCC Chunk
 + `8SVX/(c) ` [[➜|Text]] `text/plain; charset=iso-8859-1`
 + `8SVX/ANNO` [[➜|Text]] `text/plain; charset=iso-8859-1`
 + `8SVX/ATAK` [[➜|8SVX#chunk-attack]] `chunk/8svx; which=attack`
