@@ -65,7 +65,7 @@ the arguments for creating a descriptor, or the arguments for creating a filter.
 
 # Filters
 The **type filter** is a similar concept to the type descriptor,
-but it describes a range of types, instead of a specific one.
+but the key difference is that a filter describes a range of types, instead of a specific one.
 
 ## Creating a Filter
 Unlike type descriptors, you do not call a `new` constructor directly in order to get a filter object.
