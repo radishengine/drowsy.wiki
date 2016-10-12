@@ -32,9 +32,11 @@ Returns `true` if the other type descriptor:
 
 If the other descriptor includes parameters that this one does not have, they are ignored. This means, if we have two descriptors `a` and `b`, this:
 
-    if (a.test(b) === true && b.test(a) === false) { /* (...) */
+    if (a.test(b) === true && b.test(a) === false) ...
 
 ...is not a contradiction -- `b` might have parameters that `a` does not.
+
+Instead of passing another TypeDescriptor object, you can also pass the same arguments as in `new TypeDescriptor(...)` to describe the `other` type to test.
 
 # Filters
 The **type filter** is a similar concept to the type descriptor, but it describes a range of types, instead of a specific one.
