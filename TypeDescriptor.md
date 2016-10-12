@@ -5,9 +5,9 @@ Require Path: `'TypeDescriptor'`
 `new TypeDescriptor(descriptorString [, properties])`  
 `new TypeDescriptor(category, subtype [, properties])`  
 
-If `descriptorString` includes properties, these will be percent-decoded and combined with the ones in the `properties` object, if any.
+If `descriptorString` includes properties, these will be extracted, percent-decoded and added to the descriptor's `.properties` object.
 
-Any non-string values in the `properties` object will be converted to strings.
+All properties set in the given `properties` object will be converted to string values and added to the descriptor's `.properties` object. Do not percent-encode values in the object, as they will not be decoded at this point, and will end up double-encoded.
 
 ## Properties
 
