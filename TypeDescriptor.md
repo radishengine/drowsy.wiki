@@ -95,11 +95,11 @@ For `.filter()`, `.except()` and `.or()`, you can also pass
 the same arguments as `TypeDescriptor.filter(...)` to describe the `other` filter,
 instead of having to create one explicitly.
 
-Similarly for `.test()` you can pass the same arguments as `new TypeDescriptor(...)`
-instead of an existing descriptor object.
-
 ### `.test(descriptor)`  
 Returns `true` or `false` indicating whether this filter accepts the specified type.
+
+You can pass the arguments for [[creating a descriptor|TypeDescriptor#creating-a-descriptor]],
+instead of an existing descriptor object.
 
 ### `.filter(other)`
 Creates a new filter which matches successfully if **both** this filter and the `other` filter match a type.
