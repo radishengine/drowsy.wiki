@@ -38,6 +38,16 @@ If the other descriptor includes parameters that this one does not have, they ar
 
 Instead of passing another TypeDescriptor object, you can also pass the same arguments as in `new TypeDescriptor(...)` to describe the `other` type to test.
 
+## Descriptor-as-Filter Methods
+
+There are some additional methods on the TypeDescriptor object to make it possible to use one interchangeably with a [[Filter|TypeDescriptor#filters]] (see below). `filterOrDescriptor` may be a descriptor object, a filter object, the arguments to `new TypeDescriptor(...)`, or the arguments to `TypeDescriptor.filter(...)`.
+
++ .or( filterOrDescriptor )
++ .filter( filterOrDescriptor )
++ .except( filterOrDescriptor )
++ .count( number )
++ .reset()
+
 # Filters
 The **type filter** is a similar concept to the type descriptor, but it describes a range of types, instead of a specific one.
 
@@ -81,16 +91,6 @@ Creates a filter similar to this one except that it will only match successfully
 
 ### .reset()
 Returns a filter where the `.count()` is reset. If there was no `.count()`, returns itself.
-
-## Descriptor-as-Filter Methods
-
-There are some additional methods on the TypeDescriptor object that make it compatible to a filter. `filterOrDescriptor` may be a descriptor object, a filter object, the arguments to `new TypeDescriptor(...)`, or the arguments to `TypeDescriptor.filter(...)`.
-
-+ .or( filterOrDescriptor )
-+ .filter( filterOrDescriptor )
-+ .except( filterOrDescriptor )
-+ .count( number )
-+ .reset()
 
 ## Examples
 
