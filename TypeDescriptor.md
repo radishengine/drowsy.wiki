@@ -40,7 +40,7 @@ If the other descriptor includes parameters that this one does not have, they ar
 
 Instead of passing another TypeDescriptor object, you can also pass the same arguments as in `new TypeDescriptor(...)` to describe the `other` type to test.
 
-## Descriptor-as-Filter Methods
+### Descriptor-as-Filter Methods
 
 There are some additional TypeDescriptor methods that mirror the ones on a [[TypeDescriptor.Filter object|TypeDescriptor#filters]] (see below), with the intended aim that a descriptor can be used interchangeably with a filter.
 
