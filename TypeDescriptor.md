@@ -2,7 +2,7 @@ Require Path: `'TypeDescriptor'`
 
 ## Creating a TypeDescriptor
 
-### new TypeDescriptor( descriptorString [, parametersObject] )
+### `new TypeDescriptor( descriptorString [, parametersObject] )`
 
 `descriptorString` must at least include the `'category/subtype'` part. If it also has any `name=value` parameters after that, these will be extracted, percent-decoded and added to the TypeDescriptor's `.parameters` object.
 
@@ -20,11 +20,11 @@ For a descriptor representing type `'category/subtype; param1=value1; param2=val
 
 ## Methods
 
-### .toString()
+### `.toString()`
 
 Returns the full type descriptor string, with parameters percent-encoded as necessary.
 
-### .test( other )
+### `.test( other )`
 
 Returns `true` if the other type descriptor:
 + has the same name (category and subtype) as this one, and
@@ -82,19 +82,19 @@ Similarly for `.test()` you can pass the same arguments as `new TypeDescriptor(.
 ### `.test(descriptor)`  
 Returns `true` or `false` indicating whether this filter accepts the specified type.
 
-### .filter(other)
+### `.filter(other)`
 Creates a new filter which matches successfully if **both** this filter and the `other` filter match a type.
 
-### .except(other)
+### `.except(other)`
 Creates a new filter which matches successfully if this filter matches, but the `other` filter does not.
 
-### .or(other)
+### `.or(other)`
 Creates a new filter which matches successfully if **either** this filter or the `other` filter matches.
 
-### .count(number)
+### `.count(number)`
 Creates a filter similar to this one except that it will only match successfully the given `number` of times, and then always fails. In order to reset the counter, use `.reset()`.
 
-### .reset()
+### `.reset()`
 Returns a filter where the `.count()` is reset. If there was no `.count()`, returns itself.
 
 ## Examples
