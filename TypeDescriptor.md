@@ -54,14 +54,14 @@ There are some additional TypeDescriptor methods that mirror the ones on a
 so what these methods essentially do is to convert the descriptor to a filter,
 then call the equivalent method on that filter, and return the result.
 
-`filterOrDescriptor` may be a descriptor object, a filter object,
-the arguments for creating a descriptor, or the arguments for creating a filter.
-
 + `.or( filterOrDescriptor )`
 + `.filter( filterOrDescriptor )`
 + `.except( filterOrDescriptor )`
 + `.count( number )`
 + `.reset()`
+
+`filterOrDescriptor` may be a descriptor object, a filter object,
+the arguments for creating a descriptor, or the arguments for creating a filter.
 
 # Filters
 The **type filter** is a similar concept to the type descriptor,
