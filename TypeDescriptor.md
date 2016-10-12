@@ -122,10 +122,10 @@ Returns a filter where the `.count()` counter is reset. If no counter exists, th
 + `TypeDescriptor.any`: Matches any type.
 + `TypeDescriptor.none`: Never matches any type.
 
-## Check Filter Type
-You can check if a value is a filter with `value instanceof TypeDescriptor.Filter`. (As mentioned earlier though, please do not use `TypeDescriptor.Filter` directly as a constructor function.)
+## Filter Type Check
+You can check if a value is a filter with `value instanceof TypeDescriptor.Filter`. _(As mentioned earlier though, please do not use_ `TypeDescriptor.Filter` _directly as a constructor function.)_
 
-## Examples
+## Filter Examples
 
 For any known audio format except WAV:
 
