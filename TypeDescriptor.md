@@ -122,12 +122,15 @@ Returns a filter where the `.count()` counter is reset. If no counter exists, th
 + `TypeDescriptor.any`: Matches any type.
 + `TypeDescriptor.none`: Never matches any type.
 
+## Check Filter Type
+You can check if a value is a filter with `value instanceof TypeDescriptor.Filter`. (As mentioned earlier though, please do not use `TypeDescriptor.Filter` directly as a constructor function.)
+
 ## Examples
 
 For any known audio format except WAV:
 
-    TypeFilter.where('audio/*').except('audio/wav')
+    TypeDescriptor.filter('audio/*').except('audio/wav')
 
 If you are only interested in the "header" chunk, not any other chunks:
 
-    TypeFilter.where('chunk/*, {which: 'header'});
+    TypeDescriptor.where('chunk/*, {which: 'header'});
