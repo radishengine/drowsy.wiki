@@ -82,6 +82,16 @@ Creates a filter similar to this one except that it will only match successfully
 ### .reset()
 Returns a filter where the `.count()` is reset. If there was no `.count()`, returns itself.
 
+## Descriptor-as-Filter Methods
+
+There are some additional methods on the TypeDescriptor object that make it compatible to a filter. `filterOrDescriptor` may be a descriptor object, a filter object, the arguments to `new TypeDescriptor(...)`, or the arguments to `TypeDescriptor.filter(...)`.
+
++ .or( filterOrDescriptor )
++ .filter( filterOrDescriptor )
++ .except( filterOrDescriptor )
++ .count( number )
++ .reset()
+
 ## Examples
 
 For any known audio format except WAV:
