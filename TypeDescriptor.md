@@ -1,0 +1,88 @@
+Require Path: `'TypeDescriptor'`
+
+## Creating a TypeDescriptor
+
+`new TypeDescriptor(descriptorString [, properties])`  
+`new TypeDescriptor(category, subtype [, properties])`  
+
+If `descriptorString` includes properties, these will be percent-decoded and combined with the ones in the `properties` object, if any.
+
+Any non-string values in the `properties` object will be converted to strings.
+
+## Properties
+
+For a descriptor representing type `'category/subtype; param1=value1; param2=value2'`:
++ `.name`: `'category/subtype'`
++ `.category`: `'category'`
++ `.subtype`: `'subtype'`
++ `.parameters`: `{param1:"value1", param2:"value2"}`
+
+## Methods
+
+# .test(other)
+
+Returns `true` if the other type descriptor:
++ has the same name (category and subtype) as this one, and
++ for every parameter that this one has, has a parameter with the same name and value
+
+...or `false`, if not.
+
+If the other descriptor includes parameters that this one does not have, they are ignored. This means, if we have two descriptors `a` and `b`, this:
+
+    if (a.test(b) === true && b.test(a) === false) { /* (...) */
+
+...is not a contradiction -- `b` might have parameters that `a` does not.
+
+# Filters
+The **type filter** is a similar concept to the type descriptor, but it describes a range of types, instead of a specific one.
+
+## Creating a Filter
++ `TypeDescriptor.filter([namePattern] [, parameterPatterns])`  
+ + `namePattern`: a regular expression or string to match against the `'category/subtype'` part  
+If using a string, `*` can be used as a wildcard, for example `'audio/*'` for any type in the `audio` category.
+If left unspecified, this is the same as `'*/*'`.
+ + `parameterPatterns:` an object where each key is a parameter name and each value can be:
+  + a string: match this exact value
+  + a regular expression: test that this matches against the value
+  + `true`: the parameter must be present (but can have any value)
+  + `false`: the parameter must not be present at all
++ `TypeDescriptor.except(...)`  
+Takes the same parameters as `TypeDescriptor.filter(...)` but returns a filter that matches every type except the ones that `.filter(...)` would match on.
+
+## Special Filters
++ `TypeDescriptor.any`: Matches any type.
++ `TypeDescriptor.none`: Never matches any type.
+
+## Methods
+
+For `.filter()`, `.except()` and `.or()`, you can also pass the same arguments as `TypeDescriptor.filter(...)` to describe the `other` filter, instead of having to create one explicitly.
+
+Similarly for `.test()` you can pass the same arguments as `new TypeDescriptor(...)` instead of an existing descriptor object.
+
+### `.test(descriptor)`  
+Returns `true` or `false` indicating whether this filter accepts the specified type.
+
+### .filter(other)
+Creates a new filter which matches successfully if **both** this filter and the `other` filter match a type.
+
+### .except(other)
+Creates a new filter which matches successfully if this filter matches, but the `other` filter does not.
+
+### .or(other)
+Creates a new filter which matches successfully if **either** this filter or the `other` filter matches.
+
+### .count(number)
+Creates a filter similar to this one except that it will only match successfully the given `number` of times, and then always fails. In order to reset the counter, use `.reset()`.
+
+### .reset()
+Returns a filter where the `.count()` is reset. If there was no `.count()`, returns itself.
+
+## Examples
+
+For any known audio format except WAV:
+
+    TypeFilter.where('audio/*').except('audio/wav')
+
+If you are only interested in the "header" chunk, not any other chunks:
+
+    TypeFilter.where('chunk/*, {which: 'header'});
