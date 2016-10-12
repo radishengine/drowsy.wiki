@@ -70,7 +70,10 @@ but the key difference is that a filter describes a range of types, instead of a
 ## Creating a Filter
 Unlike type descriptors, you do not call a `new` constructor directly in order to get a filter object.
 
-### `TypeDescriptor.filter([namePattern] [, parameterPatterns])`
+### `TypeDescriptor.filter( descriptor [, descriptor, ...] )`
+Creates a filter which will match if any of the given descriptors match.
+
+### `TypeDescriptor.filter( [namePattern] [, parameterPatterns] )`
 + `namePattern`: a regular expression or string to match against the `'category/subtype'` part  
 If `namePattern` is a string, `*` can be used as a wildcard.
 For example `'audio/*'` for any type in the `audio` category.  
