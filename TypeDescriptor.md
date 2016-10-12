@@ -8,6 +8,8 @@ Require Path: `'TypeDescriptor'`
 
 All properties set on `parametersObject` will also be extracted, and have their values converted to strings. Do not percent-encode values set on `parametersObject` as they will not be decoded at this point, and so will end up double-encoded when the full descriptor string is reconstructed later.
 
+If the same parameter happens to be set in both `descriptorString` and `parametersObject`, the value in `parametersObject` will take priority. If the same parameter appears more than once in `descriptorString`, only the final value will be used.
+
 ## Properties
 
 For a descriptor representing type `'category/subtype; param1=value1; param2=value2'`:
