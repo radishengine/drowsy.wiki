@@ -24,6 +24,8 @@ For a descriptor representing type `'category/subtype; param1=value1; param2=val
 + `.subtype`: `'subtype'`
 + `.parameters`: `{param1:"value1", param2:"value2"}`
 
+(For compatibility with [[filter objects (see below)|TypeDescriptor#filters]], type descriptors also have a `.willNeverMatch` property, that is always `false`.)
+
 ## Methods
 
 ### `.toString()`
@@ -116,7 +118,13 @@ Creates a new filter which matches successfully if **either** this filter or the
 Creates a filter similar to this one except that it will only match successfully the given `number` of times, and then after that, always fails. In order to reset the counter, use `.reset()`.
 
 ### `.reset()`
-Returns a filter where the `.count()` counter is reset. If no counter exists, the return value is this filter itself.
+Returns a filter where the counter initially specified by `.count()` is reset to its initial number, or if no counter exists, returns the filter this method was called on.
+
+## Properties
+
+### `.willNeverMatch`
+
+`true` if this is a filter that will never accept any types, for example a filter with a `.count()` counter that has now reached zero.
 
 ## Special Filters
 + `TypeDescriptor.any`: Matches any type.
