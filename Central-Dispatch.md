@@ -72,6 +72,13 @@
 + `ANIM/FORM` [[➜|ILBM#animation]] `multipart/x-fourcc; expect=ilbm`
 + `CDVR/ANNO` [[➜|DreamWeaver#chunk-annotation]] `text/plain; charset=iso-8859-1`
 + `CDVR/VARS` [[➜|DreamWeaver#chunk-variables]] `chunk/dreamweaver; which=variables`
++ `DATA/AIFF` [[➜|AIFF]] `multipart/x-fourcc; expect=aiff`
++ `DATA/MMSD` [[➜|MMSD]] `multipart/x-fourcc; expect=mmsd`
++ `DATA/MOOV` [[➜|MOOV]] `multipart/x-fourcc; expect=moov`
++ `DATA/MV93` [[➜|MV93]] `multipart/x-fourcc; expect=mv93`
++ `DATA/M!93` [[➜|MV93]] `multipart/x-fourcc; expect=mv93`
++ `DATA/PICT` [[➜|PICT]] `image/x-pict`
++ `DATA/STAK` [[➜|HyperCard]] `application/x-hypercard-stack`
 + `ILBM/3DCM` [[➜|ILBM#chunk-3dcm]] `chunk/ilbm; which=3dcm`
 + `ILBM/3DPA` [[➜|ILBM#chunk-3dpa]] `chunk/ilbm; which=3dpa`
 + `ILBM/ANHD` [[➜|ILBM#chunk-animation-header]] `chunk/ilbm; which=animation-header`
@@ -138,5 +145,8 @@
 + `MOOV/udta` [[➜|QuickTime#chunk-udta]] `chunk/quicktime; which=udta`
 + `MOOV/vmhd` [[➜|QuickTime#chunk-vmhd]] `chunk/quicktime; which=vmhd`
 + `MOOV/WLOC` [[➜|QuickTime#chunk-wloc]] `chunk/quicktime; which=wloc`
++ `RSRC/8BIM` [[➜|PhotoShop#chunk-8bim]] `chunk/photoshop; which=8bim`
++ `RSRC/ACHR` [[➜|World Builder#chunk-character]] `chunk/world-builder; which=character`
++ `RSRC/ACOD` [[➜|World Builder#chunk-code]] `chunk/world-builder; which=code`
 + `WAVE/fmt ` [[➜|WAV#chunk-format]] `chunk/wav; which=format`
 + `WAVE/data` [[➜|Raw Audio Samples]] `audio/x-samples`
