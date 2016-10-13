@@ -98,10 +98,6 @@ In other words, an inverted or opposite version of `.filter()`.
 
 ## Filter Methods
 
-For `.filter()`, `.except()` and `.or()`, you can also pass
-the same arguments as `TypeDescriptor.filter(...)` to describe the `other` filter,
-instead of having to create one explicitly.
-
 ### `.test(descriptor)`  
 Returns `true` or `false` indicating whether this filter accepts the specified type.
 
@@ -111,17 +107,29 @@ instead of an existing descriptor object.
 ### `.filter(other)`
 Creates a new filter which matches successfully if **both** this filter and the `other` filter match a type.
 
+You can pass the arguments for [[creating a filter|TypeDescriptor#creating-a-filter]],
+instead of an existing filter object.
+
 ### `.except(other)`
 Creates a new filter which matches successfully if this filter matches, but the `other` filter does not.
 
+You can pass the arguments for [[creating a filter|TypeDescriptor#creating-a-filter]],
+instead of an existing filter object.
+
 ### `.or(other)`
 Creates a new filter which matches successfully if **either** this filter or the `other` filter matches.
+
+You can pass the arguments for [[creating a filter|TypeDescriptor#creating-a-filter]],
+instead of an existing filter object.
 
 ### `.count(number)`
 Creates a filter similar to this one except that it will only match successfully the given `number` of times, and then after that, always fails. In order to reset the counter, use `.reset()`.
 
 ### `.reset()`
 Returns a filter where the counter initially specified by `.count()` is reset to its initial number, or if no counter exists, returns the filter this method was called on.
+
+### `.toString()`
+Returns this filter as a [[JSON-encoded|TypeDescriptor#json-encoding]] string.
 
 ## Properties
 
@@ -145,3 +153,15 @@ If you are only care about the first chunk, whatever it is:
 
 # Object Type Check
 `TypeDescriptor.isDescriptorOrFilter(object)` will return `'descriptor'`, `'filter'` or `false`.
+
+# JSON Encoding
+
+Type descriptors are encoded to their `.toString()` value.
+
+Type filters are encoded the following way (where `type` is a filter or descriptor):
++ `{any: true}`: match any type
++ `{any: false}`: match no types
++ `{any: [type, type, ...]}`: match any of this list of types
++ `{all: [type, type, ...]}`: match all of this list of types
++ `{not: type}` match any type except this one
++ `{count: [number, type]}`: match this type a maximum of `number` times
