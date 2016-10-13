@@ -162,6 +162,6 @@ Type filters are encoded the following way (where `type` is a filter or descript
 + `{any: true}`: match any type
 + `{any: false}`: match no types
 + `{any: [type, type, ...]}`: match *at least* one of this list of types
-+ `{all: [type, type, ...]}`: match *every* one of this list of types
++ `{all: [type, type, ...]}`: match *every one* in this list of types
 + `{not: type}` match any type *except* this one
 + `{count: [number, type]}`: match this type a maximum of `number` times
