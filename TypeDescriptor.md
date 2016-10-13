@@ -161,7 +161,7 @@ Type descriptors are encoded as strings, the same as their `.toString()` value.
 Type filters are encoded the following way (where `type` is a filter or descriptor):
 + `{any: true}`: match any type
 + `{any: false}`: match no types
-+ `{any: [type, type, ...]}`: match any of this list of types
-+ `{all: [type, type, ...]}`: match all of this list of types
++ `{any: [type, type, ...]}`: match *at least* one of this list of types
++ `{all: [type, type, ...]}`: match *every* one of this list of types
 + `{not: type}` match any type except this one
 + `{count: [number, type]}`: match this type a maximum of `number` times
