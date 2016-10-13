@@ -158,12 +158,12 @@ If you are only care about the first chunk, whatever it is:
 
 Type descriptors are encoded as strings, the same as their `.toString()` value.
 
-Type filters are encoded the following way (where `type` is a filter or descriptor):
+Type filters are encoded the following way (where `DorF` is an encoded descriptor or filter):
 + `{any: true}`: match any type
 + `{any: false}`: match no types
-+ `{any: [type, type, ...]}`: match *at least* one of this list of types
-+ `{all: [type, type, ...]}`: match *every one* in this list of types
-+ `{not: type}` match any type *except* this one
-+ `{count: [number, type]}`: match this type a maximum of `number` times
++ `{any: [DorF, DorF, ...]}`: match *at least* one filter of this list
++ `{all: [DorF, DorF, ...]}`: match *every* filter in this list
++ `{not: DorF}` match any type *except* this one
++ `{count: [number, DorF]}`: match on this, a maximum of `number` times
 
 You can decode a filter from this representation using `TypeDescriptor.fromJSON(json)`.
