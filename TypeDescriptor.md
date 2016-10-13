@@ -165,12 +165,7 @@ Type filters are encoded the following way (where `DorF` is an encoded descripto
 + `{all: [DorF, DorF, ...]}`: match *every* filter in this list
 + `{not: DorF}` match any type *except* this one
 + `{count: [number, DorF]}`: match on this, a maximum of `number` times
-+ `{name: [pattern, flags]}`: match if:
-
-    new RegExp(pattern, flags).test(typeName)
-
-+ `{parameter: [paramName, pattern, flags]}`: match if:
-
-    new RegExp(pattern, flags).test(typeParameters[paramName])
++ `{name: [pattern, flags]}`: match if `new RegExp(pattern, flags)` matches the type name
++ `{parameter: [paramName, pattern, flags]}`: match if `new RegExp(pattern, flags)` matches the specified parameter
 
 You can decode a filter from this representation using `TypeDescriptor.fromJSON(json)`.
