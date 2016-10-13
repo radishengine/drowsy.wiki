@@ -142,6 +142,6 @@ For any known audio format except WAV:
 
     TypeDescriptor.filter('audio/*').except('audio/wav')
 
-If you are only interested in the "header" chunk, not any other chunks:
+If you are only care about the first chunk, whatever it is:
 
-    TypeDescriptor.where('chunk/*, {which: 'header'});
+    TypeDescriptor.where('chunk/*).count(1);
