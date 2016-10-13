@@ -156,7 +156,7 @@ If you are only care about the first chunk, whatever it is:
 
 # JSON Encoding
 
-Type descriptors are encoded to their `.toString()` value.
+Type descriptors are encoded as strings, the same as their `.toString()` value.
 
 Type filters are encoded the following way (where `type` is a filter or descriptor):
 + `{any: true}`: match any type
