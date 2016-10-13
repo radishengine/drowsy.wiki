@@ -87,9 +87,9 @@ If `namePattern` is not specified, it is taken to be `'*/*'`.
 + `parameterPatterns:` an object where each key is a parameter name and each value can be:
   + `true`: the parameter must be present (but can have any value)
   + `false`: the parameter must not be present at all
-  + **a regular expression**: test that this matches against the value
+  + **a regular expression**: test that this matches successfully against the parameter value
   + **a string**: the parameter value must be exactly equal to this
-  + **any other value**: the parameter value must be exactly equal to this value converted to a string
+  + **any other value**: the parameter value must be exactly equal this value, converted to a string
 
 ### `TypeDescriptor.except(...)`  
 Takes the same parameters as `TypeDescriptor.filter(...)` but returns a filter
