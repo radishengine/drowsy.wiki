@@ -143,5 +143,5 @@ If you are only care about the first chunk, whatever it is:
 
     TypeDescriptor.where('chunk/*).count(1);
 
-### Type Check
-`TypeDescriptor.descriptorOrFilter(value)` will return `'descriptor'`, `'filter'` or `false`.
+# Object Type Check
+`TypeDescriptor.descriptorOrFilter(object)` will return `'descriptor'`, `'filter'` or `false`.
