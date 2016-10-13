@@ -133,9 +133,6 @@ Returns a filter where the counter initially specified by `.count()` is reset to
 + `TypeDescriptor.any`: Matches any type.
 + `TypeDescriptor.none`: Never matches any type.
 
-## Filter Type Check
-You can check if a value is a filter with `value instanceof TypeDescriptor.Filter`. _(As mentioned earlier though,_ `TypeDescriptor.Filter` _is not intended to be used directly as a constructor function.)_
-
 ## Filter Examples
 
 For any known audio format except WAV:
@@ -145,3 +142,6 @@ For any known audio format except WAV:
 If you are only care about the first chunk, whatever it is:
 
     TypeDescriptor.where('chunk/*).count(1);
+
+### Type Check
+`TypeDescriptor.descriptorOrFilter(value)` will return `'descriptor'`, `'filter'` or `false`.
