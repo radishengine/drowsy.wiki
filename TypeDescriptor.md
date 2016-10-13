@@ -166,4 +166,4 @@ Type filters are encoded the following way (where `type` is a filter or descript
 + `{not: type}` match any type *except* this one
 + `{count: [number, type]}`: match this type a maximum of `number` times
 
-You can decode a descriptor or filter from this representation using `TypeDescriptor.fromJSON(json)`.
+You can filter from this representation using `TypeDescriptor.fromJSON(json)`.
