@@ -63,7 +63,8 @@ then call the equivalent method on that filter, and return the result.
 + `.reset()`
 
 `filterOrDescriptor` may be a descriptor object, a filter object,
-the arguments for creating a descriptor, or the arguments for creating a filter.
+the arguments for [[creating a descriptor|TypeDescriptor#creating-a-descriptor]],
+or the arguments for [[creating a filter|TypeDescriptor#creating-a-filter]].
 
 # Filters
 **Type filters** are a similar concept to type descriptors,
@@ -92,9 +93,6 @@ If `namePattern` is not specified, it is taken to be `'*/*'`.
 Takes the same parameters as `TypeDescriptor.filter(...)` but returns a filter
 that matches every type *except* the ones that `.filter()` would match on.
 In other words, an inverted or opposite version of `.filter()`.
-
-### `descriptor.filter()`
-If you call the `.filter()` method with no arguments on a descriptor, you get a filter that matches on this one type. _(You generally don't need to do this, as the descriptor itself can be used identically to a filter in most situations.)_
 
 ## Filter Methods
 
