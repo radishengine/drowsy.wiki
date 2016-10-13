@@ -85,8 +85,8 @@ If `namePattern` is a string, `*` can be used as a wildcard.
 For example `'audio/*'` for any type in the `audio` category.  
 If `namePattern` is not specified, it is taken to be `'*/*'`.
 + `parameterPatterns:` an object where each key is a parameter name and each value can be:
-  + a string: match this exact value
-  + a regular expression: test that this matches against the value
+  + **a string**: the parameter value must be exactly equal to this
+  + **a regular expression**: test that this matches against the value
   + `true`: the parameter must be present (but can have any value)
   + `false`: the parameter must not be present at all
 
