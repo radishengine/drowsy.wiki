@@ -94,7 +94,7 @@ that matches every type *except* the ones that `.filter()` would match on.
 In other words, an inverted or opposite version of `.filter()`.
 
 ### `descriptor.filter()`
-If you call the `.filter()` method with no arguments on a descriptor, you get a filter that matches on this one type. (You generally don't need to do this, as a descriptor can be used identically to a filter in most situations.)
+If you call the `.filter()` method with no arguments on a descriptor, you get a filter that matches on this one type. _(You generally don't need to do this, as the descriptor itself can be used identically to a filter in most situations.)_
 
 ## Filter Methods
 
