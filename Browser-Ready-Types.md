@@ -12,7 +12,14 @@ These should only be used if the original data itself was in that format. For st
 
 ## GIF
 `image/gif`  
-This format should be used either if the original raw data is in this format, or if the data represents an animation that can be losslessly converted to a GIF animation (i.e. is pixel-based not vector-based, loops from beginning to end, never uses more than 256 colors, needs only 1-bit transparency, and requires no interactivity, randomization or other advanced feature.) In particular, static images should never be re-encoded as GIF from some other format -- use [[Raw Pixels|Browser Ready Types#raw-pixels]] instead.
+This format should be used either if the original raw data is in this format, or if the data represents an animation that can be losslessly converted to a GIF animation. Meaning, the animation should:
++ be pixel-based, not vector-based
++ loop from beginning to end
++ never use more than 256 colors
++ need only 1-bit transparency
++ requires no interactivity, randomization or other advanced feature
+
+In particular, static images should never be re-encoded as GIF from some other format -- use [[Raw Pixels|Browser Ready Types#raw-pixels]] instead.
 
 ### Optional Type Parameters: GIF
 + `width`, `height`: Pixel dimensions so that, for example, an `<img>` can be set the correct size before the data is loaded
