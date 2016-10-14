@@ -39,7 +39,7 @@ This format is compatible with the `.data` array in an [`ImageData`](https://dev
 Browsers will certainly load a [[BMP]], but it's still not included as a "browser-ready" type for these reasons:
 + to support esoteric/archaic BMP variants that browsers may not support
 + in case support is dropped altogether one day
-+ most BMPs are essentially just a wrapper for `image/x-pixels` anyway (and some are even a wrapper for `image/png` or `image/jpeg`, but that's rare)
++ most BMPs are essentially just a wrapper for a bunch of uncompressed pixel data anyway (and some are even a wrapper for `image/png` or `image/jpeg`, but that's rare)
 
 # Audio Types
 
