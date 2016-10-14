@@ -97,7 +97,7 @@ You can get information about a DataSegment's type using the following propertie
 (equivalent to `.typeDescriptor.subtype`)
 + `.typeParameters`: `{paramName:'paramValue', ...}`
 (equivalent to `.typeDescriptor.parameters`)
-+ `.isBrowserReady`: helper for `.typeParameters['browser-ready'] === 'true'`
++ `.isBrowserReady`: `true` if the type is one of the [[Browser-Ready Types]]
 
 These are all **read-only** properties. To change any part of the type, use `DataSegment.from(segment, newTypeDescriptor)`.
 
