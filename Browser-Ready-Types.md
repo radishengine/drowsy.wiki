@@ -13,7 +13,7 @@ These should only be used if the original data itself was in that format. For st
 ## GIF
 `image/gif`  
 This format should be used either if the original raw data is in this format, or if the data represents an animation that can be losslessly converted to a GIF animation. Meaning, the animation should:
-+ be pixel-based, not vector-based
++ be fundamentally pixel-based (and not e.g. vector-based)
 + loop from beginning to end
 + never use more than 256 colors
 + need only 1-bit transparency
