@@ -5,7 +5,7 @@
 `image/jpeg`, `image/png`  
 The two main universal formats for static images as of 2016.
 
-These should only be used if the original raw data is in this format. For pixel data converted from some other format, [[image/x-pixels; format=r8g8b8a8]] should be used.
+These should only be used if the original raw data is in this format. For static pixel data converted from some other format, [[Raw Pixels|Browser Ready Types#raw-pixels]] should be used.
 
 BMP is not included, for these reasons:
 + to support esoteric/archaic BMP variants that browsers may not support
@@ -17,7 +17,7 @@ BMP is not included, for these reasons:
 
 ## GIF
 `image/gif`  
-This format should be used either if the original raw data is in this format, or if the data represents an animation that can be losslessly converted to a GIF animation.
+This format should be used either if the original raw data is in this format, or if the data represents an animation that can be losslessly converted to a GIF animation (i.e. is pixel-based not vector-based, loops from beginning to end, never uses more than 256 colors.)
 
 ### Optional Type Parameters: GIF
 + `width`, `height`: Pixel dimensions so that, for example, an `<img>` can be set the correct size before the data is loaded
