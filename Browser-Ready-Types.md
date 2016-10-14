@@ -10,7 +10,7 @@ These should only be used if the original raw data is in this format. For static
 BMP is not included, for these reasons:
 + to support esoteric/archaic BMP variants that browsers may not support
 + in case support is dropped altogether one day
-+ most BMPs are essentially just a wrapper for `image/x-pixels` anyway -- and some are even a wrapper for `image/png` or `image/jpeg`
++ most BMPs are essentially just a wrapper for `image/x-pixels` anyway (and some are even a wrapper for `image/png` or `image/jpeg`, but that's rare)
 
 ### Optional Type Parameters: PNG, JPEG
 + `width`, `height`: Pixel dimensions so that, for example, an `<img>` can be set the correct size before the data is loaded
