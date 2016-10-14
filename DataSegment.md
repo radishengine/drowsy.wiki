@@ -135,14 +135,16 @@ To be used like this, before using any custom fields (or putting the object in s
 
 # Splitting
 
-**Splitting** is an operation that turns one DataSegment into a stream of component DataSegments, in whichever way seems appropriate according to its type descriptor. This is a **multi-purpose** operation, that covers several distinct use-cases:
+**Splitting** is an operation that turns one DataSegment into a stream of component DataSegments, in whichever way seems appropriate according to its type descriptor.
+
+This is a **multi-purpose** operation that covers several distinct use-cases:
 + retrieve each chunk, in turn, of a "chunk stream"-based format
 + get a DataSegment representing the original data from a compressed, encrypted or otherwise encoded DataSegment  
 **Note:** At the time that you receive a decoded DataSegment object, the actual decoding process may not have completed (or even started) yet. That's why it is said to be a DataSegment *representing* (and not *containing*) the original data. If you want to get something that definitely *contains* the entire original data, decoded as quickly as possible, the best way is probably to use `.getBlob().then(...)`
 + disambiguate a file or piece of data that could be one of a number of things  
 (Or even several of them, at once: you might get multiple "overlapping" DataSegments that cover the same raw data, interpreted in different ways.)
-+ for data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form  
-A browser-ready DataSegment should have the type parameter: `browser-ready=true`
++ for data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form
++ for tightly packed data (e.g. bitplanes, or 4-bit numbers packed two-by-two into bytes), provide an expanded, byte-aligned alternative version that is easier to deal with
 
 `dataSegment.split( [filter,] [func] )` always returns a Promise. What the Promise ultimately resolves to depends on whether you passed a callback function for `func` or not:
 
