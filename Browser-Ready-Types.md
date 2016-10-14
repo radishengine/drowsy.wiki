@@ -31,15 +31,15 @@ This format is compatible with the `.data` array in an [`ImageData`](https://dev
 ### Required Type Parameters: Raw Pixels
 + `width`: The number of pixels wide the image is. This **must** be defined here, because the data itself can't tell us, it's just a stream of pixels. It could be a very wide image 1 pixel tall, a very tall image 1 pixel wide, or anything in between.
 
-## Why Not BMP?
+### Optional Type Parameters: Raw Pixels
++ `stride`: The width in pixels of a full scanline. If not specified, it is assumed to be the same as `width`.
++ `height`: The number of pixels tall the image is. (This can be calculated by dividing the total length of the data by `stride`, so it's not absolutely required, but why not include it anyway.)
+
+## ...Why Not BMP?
 Browsers will certainly load a [[BMP]], but it's still not included as a "browser-ready" type for these reasons:
 + to support esoteric/archaic BMP variants that browsers may not support
 + in case support is dropped altogether one day
 + most BMPs are essentially just a wrapper for `image/x-pixels` anyway (and some are even a wrapper for `image/png` or `image/jpeg`, but that's rare)
-
-### Optional Type Parameters: Raw Pixels
-+ `stride`: The width in pixels of a full scanline. If not specified, it is assumed to be the same as `width`.
-+ `height`: The number of pixels tall the image is. (This can be calculated by dividing the total length of the data by `stride`, so it's not absolutely required, but why not include it anyway.)
 
 # Audio Types
 
