@@ -11,9 +11,13 @@ Required parameters:
 + `rate`: sample rate, e.g. `44100`, `22050`
 
 Optional parameters:
-+ `channel`: `left`, `right`, `mono` _(default)_
++ `channel`:
+ + `left`
+ + `right`
+ + `mono` _(default)_
 + `loop`:
- + `true`, `false` _(default)_
+ + `true`
+ + `false` _(default)_
  + the **number** of samples to loop back from the end
 
 # Text-Based Types
