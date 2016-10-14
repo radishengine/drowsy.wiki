@@ -8,7 +8,7 @@ Required parameters:
 + `rate`: sample rate, e.g. `44100`, `22050`
 
 Optional parameters:
-+ `channel`: `left` `right` `mono` (default)
++ `channel`: `left`, `right`, `mono` _(default)_
 + `loop`:
- + `true`, `false` (default)
+ + `true`, `false` _(default)_
  + the **number** of samples to loop back from the end
