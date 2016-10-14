@@ -17,7 +17,7 @@ This format should be used either if the original raw data is in this format, or
 + loop from beginning to end
 + never use more than 256 colors
 + need only 1-bit transparency
-+ require no interactivity, branching, sound, or other advanced feature
++ require no sound, interactivity, branching, or other advanced feature
 
 In particular, static images should never be re-encoded as GIF from some other format -- use [[Raw Pixels|Browser Ready Types#raw-pixels]] instead.
 
