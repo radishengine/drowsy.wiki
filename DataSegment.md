@@ -179,5 +179,8 @@ The split operation has access to this filter and may decide to change the way i
 
 ## Splitting and Data Validity
 
-If the DataSegment's data is invalid in some way, the Promise returned by `.split()` will only fail on the most basic verification errors, like a sudden unexpected end-of-file when the format specifies there's supposed to be more data there, or the wrong "magic number" set in a header. In particular, checksums are **not** checked.  
+If the DataSegment's data is invalid in some way, the Promise returned by `.split()` will only fail on the most basic verification errors, like a sudden unexpected end-of-file when the format specifies there's supposed to be more data there, or the wrong "magic number" set in a header.
+
+In particular, checksums are **not** checked.  
+
 Bottom line: _Do not assume that something must be 100% valid just because_ `.split()` _did not fail._
