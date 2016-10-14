@@ -1,5 +1,5 @@
 
-# Binary Types
+# Image Types
 
 ## PNG and JPEG
 `image/jpeg`, `image/png`  
@@ -22,6 +22,15 @@ This format should be used either if the original raw data is in this format, or
 ### Optional Type Parameters: GIF
 + `width`, `height`: Pixel dimensions so that, for example, an `<img>` can be set the correct size before the data is loaded
 
+## SVG
+`image/svg+xml`  
+The instructions to construct a vector-based image, converted into an `<svg>` document.
+
+Note that unlike `image/jpeg` and `image/png` which should only be used if the original data is already encoded in this format, `image/svg+xml` images may be constructed from other vector-based formats.
+
+### Optional Type Parameters: SVG
++ `width`, `height`: Pixel dimensions so that, for example, an `<img>` can be set the correct size before the data is loaded
+
 ## Raw Pixels
 `image/x-pixels; format=r8g8b8a8`  
 This format is compatible with the `.data` array in an [`ImageData`](https://developer.mozilla.org/en/docs/Web/API/ImageData) object created for a `<canvas>`.
@@ -33,8 +42,12 @@ This format is compatible with the `.data` array in an [`ImageData`](https://dev
 + `stride`: The width in pixels of a full scanline. If not specified, it is assumed to be the same as `width`.
 + `height`: The number of pixels tall the image is. (This can be calculated by dividing the total length of the data by `stride`, so it's not absolutely required, but why not include it anyway.)
 
+# Audio Types
+
+The set of supported audio types can only be determined per-browser by using the `.canPlayType()` method on an `<audio>` element.
+
 ## Raw Samples
-`audio/x-samples; format=f32` 
+`audio/x-samples; format=f32`  
 This format is compatible with the sample arrays given to [`.copyToChannel()`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/copyToChannel)/[`.copyFromChannel()`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/copyFromChannel) methods of [`AudioBuffer`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer).
 
 ### Required Type Parameters: Raw Samples
@@ -50,16 +63,11 @@ This format is compatible with the sample arrays given to [`.copyToChannel()`](h
  + `false` _(default)_
  + the **number** of samples to loop back from the end
 
-# Text-Based Types
+# Video Types
 
-## SVG
-`image/svg+xml`  
-The instructions to construct a vector-based image, converted into an `<svg>` document.
+The set of supported audio types can only be determined per-browser by using the `.canPlayType()` method on an `<video>` element.
 
-Note that unlike `image/jpeg` and `image/png` which should only be used if the original data is already encoded in this format, `image/svg+xml` images may be constructed from other vector-based formats.
-
-### Optional Type Parameters: SVG
-+ `width`, `height`: Pixel dimensions so that, for example, an `<img>` can be set the correct size before the data is loaded
+# Document Types
 
 ## Plain Text
 `text/plain`  
