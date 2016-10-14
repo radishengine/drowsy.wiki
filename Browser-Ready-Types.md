@@ -1,3 +1,4 @@
+
 # `image/x-pixels; format=r8g8b8a8`
 This format is compatible with the `.data` array in an [`ImageData`](https://developer.mozilla.org/en/docs/Web/API/ImageData) object for a `<canvas>`.
 
@@ -12,3 +13,14 @@ Optional parameters:
 + `loop`:
  + `true`, `false` _(default)_
  + the **number** of samples to loop back from the end
+
+# `image/svg+xml`
+A vector-based image.
+
+# `text/plain; charset=utf-8`
+A text document with no styling or hyperlinks and manual word-wrapping.
+
+# `text/html; charset=utf-8`
+A text document with styling, internal hyperlinks, and/or requires automatic word wrapping.
+
+Embedded images and other resources are likely to be Base64-encoded. _((**TODO:** investigate using blob URLs, or "serving from" a [[Volume]] -- service workers?))_
