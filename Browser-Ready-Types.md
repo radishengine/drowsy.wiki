@@ -25,7 +25,7 @@ The instructions to construct a vector-based image, converted into an `<svg>` do
 A text document with no styling or hyperlinks, and manual word-wrapping.
 
 Optional parameters:
-+ `display-width`: intended width, in characters, that the document was meant to be displayed at
++ `display-width`: intended width, in characters, for the document to be displayed
 
 ## `text/html; charset=utf-8`
 A text document with styling, internal hyperlinks, and/or requires automatic word wrapping.
