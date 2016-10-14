@@ -1,13 +1,13 @@
 
 # Image Types
 
-## PNG and JPEG
+## PNG & JPEG
 `image/jpeg`, `image/png`  
-The two main universal formats for static images as of 2016.
+Still the two main universal formats for static images, as of 2016.
 
 These should only be used if the original data itself was in that format. For static pixel data converted from some other format, [[Raw Pixels|Browser Ready Types#raw-pixels]] should be used.
 
-### Optional Type Parameters: PNG, JPEG
+### Optional Type Parameters: PNG & JPEG
 + `width`, `height`: Pixel dimensions so that, for example, an `<img>` can be set to the correct size before the data is loaded
 
 ## GIF
