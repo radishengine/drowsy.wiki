@@ -1,16 +1,16 @@
 
 # Image Types
 
+[[BMP]] is not included, for these reasons:
++ to support esoteric/archaic BMP variants that browsers may not support
++ in case support is dropped altogether one day
++ most BMPs are essentially just a wrapper for `image/x-pixels` anyway (and some are even a wrapper for `image/png` or `image/jpeg`, but that's rare)
+
 ## PNG and JPEG
 `image/jpeg`, `image/png`  
 The two main universal formats for static images as of 2016.
 
 These should only be used if the original raw data is in this format. For static pixel data converted from some other format, [[Raw Pixels|Browser Ready Types#raw-pixels]] should be used.
-
-BMP is not included, for these reasons:
-+ to support esoteric/archaic BMP variants that browsers may not support
-+ in case support is dropped altogether one day
-+ most BMPs are essentially just a wrapper for `image/x-pixels` anyway (and some are even a wrapper for `image/png` or `image/jpeg`, but that's rare)
 
 ### Optional Type Parameters: PNG, JPEG
 + `width`, `height`: Pixel dimensions so that, for example, an `<img>` can be set the correct size before the data is loaded
@@ -24,9 +24,7 @@ This format should be used either if the original raw data is in this format, or
 
 ## SVG
 `image/svg+xml`  
-The instructions to construct a vector-based image, converted into an `<svg>` document.
-
-Note that unlike `image/jpeg` and `image/png` which should only be used if the original data is already encoded in this format, `image/svg+xml` images may be constructed from other vector-based formats.
+The instructions to construct a vector-based image, in an `<svg>` XML document.
 
 ### Optional Type Parameters: SVG
 + `width`, `height`: Pixel dimensions so that, for example, an `<img>` can be set the correct size before the data is loaded
