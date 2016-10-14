@@ -1,5 +1,5 @@
 
-# Binary-Based
+# Binary Types
 
 ## `image/x-pixels; format=r8g8b8a8`
 This format is compatible with the `.data` array in an [`ImageData`](https://developer.mozilla.org/en/docs/Web/API/ImageData) object for a `<canvas>`.
@@ -16,7 +16,7 @@ Optional parameters:
  + `true`, `false` _(default)_
  + the **number** of samples to loop back from the end
 
-# Text-Based
+# Text-Based Types
 
 ## `image/svg+xml`
 The instructions to construct a vector-based image, converted into an `<svg>` document.
