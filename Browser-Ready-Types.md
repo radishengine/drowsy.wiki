@@ -19,6 +19,8 @@ GIF should only be used if the original data is already in this format, or if th
 + need only 1-bit transparency
 + require no sound, interactivity, branching, or other advanced feature
 
+It should also probably be no more than a few seconds long, but this is more of a general guideline than a deciding rule.
+
 In particular, static images should never be re-encoded as GIF from some other format -- use [[Raw Pixels|Browser Ready Types#raw-pixels]] instead.
 
 ### Optional Type Parameters: GIF
