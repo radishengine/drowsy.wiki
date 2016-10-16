@@ -70,7 +70,7 @@ Pixel offset from the top-left corner of the playback video space.
 Usually there will be one video stream with the same `.width` and `.height` as the playback video space, and zero for `.top` and `.left`
 
 ### `video.zOrder`
-Usually, multiple overlapping video streams are overlaid in the order they were added.
+Usually, multiple overlapping video streams are overlaid in the order they were added, with the most recently-added one on top. Setting this property allows a later-added video stream to appear underneath an earlier-added one.
 
 ### `video.isOpaque`
 `true` if the video is guaranteed to have no transparent or semi-transparent pixels, `false` if not.
