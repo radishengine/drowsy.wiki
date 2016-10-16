@@ -15,6 +15,17 @@ Close the playback stream with the given identifier. The stream must currently e
 
 Closing the `'playback'` stream terminates the entire playback, clears the queue and prevents further frames from being added to the queue.
 
+## Properties
+
+### `playback.name`
+Always `'playback'`. This is the [[stream name|Playback#stream-name]] of the playback object.
+
+### `playback.width`
+### `playback.height`
+The total dimensions of the video space, if known. Individual video streams do not need to cover the entire video space.
+
+These values will be `Infinity` if they are unknown.
+
 # Frames
 
 ## Frame Properties
@@ -31,8 +42,35 @@ Identifier string for the stream that this frame is meant to be a part of.
 Method called to tell the frame that it is time for it to "go".
 
 # Streams
+Most of the properties and methods depend on the kind of stream:
++ [[Video Streams|Playback#video-streams]]
++ [[Audio Streams|Playback#audio-streams]]
 
 ## Stream Properties
 
 ### `stream.name`
-Identifier string for the stream.
+Identifier string for the stream. It needs to be unique, but only in the context of this playback, not globally.
+
+# Video Streams
+
+## Video Stream Properties
+
+### `video.width`
+### `video.height`
+Pixel dimensions of the video buffer.
+
+### `video.top`
+### `video.left`
+Pixel offset from the top-left corner of the playback video space.
+
+Usually there will be one video stream with the same `.width` and `.height` as the playback video space, and zero for `.top` and `.left`
+
+### `video.isOpaque`
+`true` if the video is guaranteed to have no transparent or semi-transparent pixels, `false` if not.
+
+# Audio Streams
+
+## Audio Stream Properties
+
+### `audio.channel`
+Should be `'left'`, `'right'` or `'mono'`.
