@@ -8,12 +8,12 @@ Adds the [[frame object|Playback#frames]] to the playback queue.
 ### `playback.openStream(stream)`
 Attaches the [[stream object|Playback#streams]] to this playback. There must not already be an attached stream with the same `.name` property as this one.
 
-All playback objects automatically have a stream with identifier `'playback'` open.
+All playback objects start with a `'playback'` stream already open. The stream object in that case is the same as the playback object.
 
 ### `playback.closeStream(identifier)`
-Close the playback stream with the given identifier. The stream must exist, or an error is thrown.
+Close the playback stream with the given identifier. The stream must currently exist, or an error is thrown.
 
-Closing the `'playback'` stream terminates the entire playback.
+Closing the `'playback'` stream terminates the entire playback, clears the queue and prevents further frames from being added to the queue.
 
 # Frames
 
