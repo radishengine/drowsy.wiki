@@ -1,4 +1,4 @@
-A *Playback* object is a queue of *Playback Frame* objects and a collection of *Playback Stream* objects.
+A **Playback** object is a queue of **Playback Frame** objects and a collection of **Playback Stream** objects.
 
 ## Methods
 
