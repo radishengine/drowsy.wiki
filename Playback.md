@@ -79,5 +79,5 @@ Usually, multiple overlapping video streams are overlaid in the order they were 
 
 ## Audio Stream Properties
 
-### `audio.channel`
+### `audio.forChannel`
 Should be `'left'`, `'right'` or `'mono'`.
