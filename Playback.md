@@ -22,9 +22,13 @@ Always `'playback'`. This is the [[stream name|Playback#stream-name]] of the pla
 
 ### `playback.width`
 ### `playback.height`
+It's possible to have multiple video streams of different sizes, and at different positions.
 The total dimensions of the video space, if known. Individual video streams do not need to cover the entire video space.
 
 These values will be `Infinity` if they are unknown.
+
+### `playback.backgroundColor`
+A CSS color-value string for the background of the video space. By default, it is transparent.
 
 # Frames
 
@@ -64,6 +68,9 @@ Pixel dimensions of the video buffer.
 Pixel offset from the top-left corner of the playback video space.
 
 Usually there will be one video stream with the same `.width` and `.height` as the playback video space, and zero for `.top` and `.left`
+
+### `video.zOrder`
+Usually, multiple overlapping video streams are overlaid in the order they were added.
 
 ### `video.isOpaque`
 `true` if the video is guaranteed to have no transparent or semi-transparent pixels, `false` if not.
