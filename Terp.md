@@ -105,6 +105,7 @@ The two main flavors are:
 The two flavors can be automatically translated between each other. For example, a jumpless script:
 
     [
+      // if (some-expression), then run these steps
       ['?', ['some-expression'], [
         ['step-1'],
         ['step-2'],
