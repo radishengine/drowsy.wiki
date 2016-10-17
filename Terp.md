@@ -114,7 +114,8 @@ The two flavors can be automatically translated between each other. For example,
 ...could be translated to a flat script that looks something like this:
 
     [
-      ['?', ['!', ['some-expression']], ['->','__label1'],
+      // if NOT (some-expression), then jump to __label1
+      ['?', ['!',['some-expression']], ['->','__label1']],
       ['step-1'],
       ['step-2'],
       ['step-3'],
