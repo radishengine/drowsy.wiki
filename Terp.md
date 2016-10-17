@@ -257,5 +257,5 @@ For example, `Terp.squipt.stringify()` will output this:
 
 ## Transcriber Functions
 
-### `transcriber.step(stepName, ...)`
+### `transcriber.step(stepName [, ...])`
 Add a step with the given name and parameters.
