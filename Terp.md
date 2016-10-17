@@ -183,7 +183,7 @@ Parameters:
 
 `['.[]', ['a'], 'field']` represents something like `a.field` in the original syntax.
 
-"Something like" because the exact original syntax may be different, and also it is appropriate for `.[]` to be used for multiple kinds of member/element access, as long as it is unambiguous. For example, in C syntax, `a->field` is used instead of `a.field` when `a` is a pointer type, so you might think there should be a specialized step for `->` too. But since `a.field` is always invalid for a pointer type, there is no ambiguity in using `.[]` to cover both cases.
+"Something like," in part because the exact original syntax may be different, but also because it is appropriate for `.[]` to be used for multiple kinds of member/element access, as long as it is unambiguous in practice. For example, in C syntax, `a->field` is used instead of `a.field` when `a` is a pointer type, so you might think there should be a specialized step for `->` too. But since `a.field` is always invalid for a pointer type, there is no ambiguity in using `.[]` to cover both cases.
 
 Similarly, again focusing on C syntax specifically, an "array-type" access `arr[0]` or `arr[elementIndex]` can always be automatically differentiated from a "field-type" access (`a.field`, `a->field`) by examining the indexer value, which will always be a string for "field-type" access, and never a string for "array-type" access (i.e. `a["string"]` is never valid syntax in C<sup>[1]</sup>).
 
