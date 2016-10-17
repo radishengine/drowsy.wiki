@@ -2,11 +2,11 @@ Require Path: `Terp`
 
 A *Terp* (short for "interpreter") is an object that manages the execution of code that cannot be run directly.
 
-# TerpScript
+# SquareScript
 
-TerpScript is a domain-specific language based on JavaScript arrays. It is JSON-compatible.
+SquareScript is a domain-specific language based on JavaScript arrays. It is JSON-compatible.
 
-There are two fundamental elements of TerpScript:
+There are two fundamental elements of SquareScript:
 + *Step*: An array where the first element is a string (the instruction name of the step), followed by zero or more parameter values, each of which are one of the following:
  + string
  + numbers
@@ -148,15 +148,15 @@ For example (as equivalent to the example in "Scope"):
       ['</>'],
     }
 
-## TerpScript Flavors
+## SquareScript Flavors
 
-TerpScript flavors are like contracts which specify rules about the form of the script. Whether or not a script object conforms to a particular flavor can be determined from static analysis.
+SquareScript flavors are like contracts which specify rules about the form of the script. Whether or not a script object conforms to a particular flavor can be determined from static analysis.
 
 The two main flavors are:
 + **Jumpless**: The code never uses a `['->','label']` [[jump step|Terp#jump]].
 + **Flat**: Only one, top-level block can appear in the code.
 
-The two flavors can be automatically translated between each other. For example, a jumpless script:
+The two flavors can be automatically translated between each other. For example, a jumpless squipt:
 
     [
       // if (some-expression), then run these steps
@@ -168,7 +168,7 @@ The two flavors can be automatically translated between each other. For example,
       ['step-4']
     ]
 
-...could be translated to a flat script that looks something like this:
+...could be translated to a flat squipt that looks something like this:
 
     [
       // if NOT (some-expression), then jump to __label1
@@ -182,10 +182,10 @@ The two flavors can be automatically translated between each other. For example,
 
 ...or vice-versa. `__label1` here means an automatically-generated label that is guaranteed not to conflict with any other existing label in the script, so it may not be exactly that.
 
-## TerpScript Functions
+## SquareScript Functions
 
-### `Terp.script(source [, isOnlyReference])`
-Returns a TerpScript in normalized form for `source`, which may be:
+### `Terp.squipt(source [, isOnlyReference])`
+Returns a SquareScript in normalized form for `source`, which may be:
 + an Array
 + a JSON-encoded string where the top-level value is an Array
 + an object with a `.toJSON()` method that returns an Array
@@ -194,24 +194,24 @@ The return value is always **frozen**, meaning it cannot be modified. If `source
 
 For example, if you call:
 
-    var script = Terp.script([ ['step-1'], ['step-2'] ]);
+    var script = Terp.squipt([ ['step-1'], ['step-2'] ]);
 
 ...it would be appropriate to pass `true` for the second parameter here, because the array only exists here, as a function parameter, and no other reference to it lives on in the calling code after the function call.
 
 On the other hand, in this case:
 
     var source = [ ['step-1'], ['step-2'] ];
-    var script = Terp.script(source);
+    var script = Terp.squipt(source);
     // "source" continues to exist
 
-...there is still a reference to the source array held in the `source` variable, so it would not be appropriate to pass `true` for the second parameter of `Terp.script()`.
+...there is still a reference to the source array held in the `source` variable, so it would not be appropriate to pass `true` for the second parameter of `Terp.squipt()`.
 
-### `Terp.script.stringify(source)`
-Similar to `Terp.script()` except it returns a JSON-encoded string version of `source`.
+### `Terp.squipt.stringify(source)`
+Similar to `Terp.squipt()` except it returns a JSON-encoded string version of `source`.
 
-This is generally similar to `JSON.stringify(source)` except that `source` must be a valid TerpScript, and the result has specialized whitespace rules intended to make it a bit more human-readable, for debugging purposes.
+This is generally similar to `JSON.stringify(source)` except that `source` must be a valid SquareScript, and the result has specialized whitespace rules intended to make it a bit more human-readable, for debugging purposes.
 
-For example, `Terp.script.stringify()` will output this:
+For example, `Terp.squipt.stringify()` will output this:
 
     ['?', ['some-expression'], [
       ['step-1'],
