@@ -44,7 +44,7 @@ Another way of looking at it is when a frame is added to the queue, its `.usedMe
 ### `playback.availableMemory`
 The same as `(playback.allocatedMemory - playback.usedMemory)`.
 
-It might be negative, these values are not strictly enforced.
+It might be negative, these values are more of an experimental guideline than something to be strictly enforced.
 
 # Frames
 
