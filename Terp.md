@@ -132,6 +132,8 @@ Parameters:
 + string: scoped value name (must be defined in a scope from this block, not a parent block)
 + _(optional)_ string: external import identifier, if it is different from the scoped value name
 
+This step must only appear immediately after a Scope step, or after another Import to Scope step.
+
 ### End Scope
 
 Step Name: `</>`  
