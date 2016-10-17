@@ -250,13 +250,13 @@ Macros are steps that can be automatically expanded to other steps.
 
 ### Scoped Stack Pop Macro
 
-Step Name: `'<pop>'`  
+Macro Step Name: `'<pop>'`  
 Evaluates to: `null`
 
 Parameters:
 + The names of the popped values in the new scope.
 
-Similar to `< >` except the values of the named values are taken from the stack, with the rightmost value taken from the top of the stack.
+Similar to `'< >'` except the values are pulled from the stack, with the rightmost value taken from the top.
 
 For example, this:
 
@@ -295,15 +295,22 @@ Or simply to get the order of operands right in a non-commutative operation:
 
 As step parameters are always evaluated left-to-right, if the stack-pop is the right operand with the left operand below, `['/', ['pop'], ['pop']]` would end up as `(right / left)`.
 
-This is another use for the `'...!'` step:
+# Left/Right Pop Macro
 
-    ['...!', ['<pop>','left','right'], ['/', ['left'], ['right']]]
+Macro Step Name: `...LR`  
 
-In fact, maybe in the future it would be better to have a macro available for this, something like:
+Parameter:
++ step to run in context where `['left']` and `['right']` are defined
+
+This macro is a specialization of the Scoped Pop Stack that pops the rightmost two values from the stack, calls them "left" and "right", and executes the given operation in this context.
+
+This:
 
     ['...LR', ['/', ['left'], ['right']]]
 
-(TODO?)
+...is expanded to:
+
+    ['...!', ['<pop>','left','right'], ['/', ['left'], ['right']]]
 
 ## SquareScript Flavors
 
