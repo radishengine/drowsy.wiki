@@ -322,4 +322,4 @@ Get a new value object that represents a member access (`.[]` expression step) o
 Get a new value object that represents calling this value as a function, with the given parameters, which may be literal values like `true` or `10`, or other value objects.
 
 ### `value.callMember(memberName [, ...])`
-Equivalent of `.member(memberName).call(...)`.
+Same as `.member(memberName).call(...)`.
