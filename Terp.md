@@ -96,13 +96,66 @@ Example:
       /* steps to be executed while (some-expression) evaluates to true */
     ]]
 
+### Scope
+
+Step Name: `< >`  
+Evaluates to: `null`
+
+Parameters:
++ _one or more of_:
+  + name string
+
+A scope defines one or more named values that exist until either the end of the block, or a `</>` end scope step within the same block. These values can be referred to by using their name as a step name.
+
+An inner scope can hide the names in an outer block.
+
+For example:
+
+    [
+      ['< >', 'a'],
+      ['set', a, 10],
+      [
+        ['< >', 'a', 'b', 'c'],
+        ['set', ['a'], 3],
+        ['set', ['b'], 4],
+        ['set', ['c'], 5],
+        ['output', ['a']] // output: 3
+      ],
+      ['output', ['a']] // output: 10
+    }
+
+### End Scope
+
+Step Name: `</>`  
+Evaluates to: `null`
+
+Parameters:
++ _one or more of_:
+  + name string
+
+All scopes are usually removed at the end of the block that the `< >` step was defined in. You can use this step instead to force the end of one or more scopes.
+
+For example (as equivalent to the example in "Scope"):
+
+    [
+      ['< >', 'a'],
+      ['set', a, 10],
+      ['< >', 'a', 'b', 'c'],
+      ['set', ['a'], 3],
+      ['set', ['b'], 4],
+      ['set', ['c'], 5],
+      ['output', ['a']] // output: 3
+      ['</>', 'a', 'b', 'c'],
+      ['output', ['a']] // output: 10
+    }
+
 ## TerpScript Flavors
 
 TerpScript flavors are like contracts which specify rules about the form of the script. Whether or not a script object conforms to a particular flavor can be determined from static analysis.
 
 The two main flavors are:
 + **Jumpless**: The code never uses a `['->','label']` [[jump step|Terp#jump]].
-+ **Flat**: The code's steps never contain a block with nested steps inside.
++ **Flat**: Only one, top-level block can appear in the code.
 
 The two flavors can be automatically translated between each other. For example, a jumpless script:
 
