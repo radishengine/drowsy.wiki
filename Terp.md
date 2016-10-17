@@ -158,6 +158,22 @@ For example (as equivalent to the example in "Scope"):
       ['</>'],
     }
 
+### Member/Element
+
+Step Name: `.[]`
+
+Parameters:
++ The object to access. Often a Scoped Value
++ The name or index.
+
+`['.[]', ['a'], 'field']` represents something like `a.field` in the original syntax.
+
+"Something like" because the exact original syntax may be different, and also it is appropriate for `.[]` to be used for multiple kinds of member/element access, as long as it is unambiguous. For example, in C syntax, `a->field` is used instead of `a.field` when `a` is a pointer type, so you might think there should be a specialized step for `->` too. But since `a.field` is always invalid for a pointer type, there is no ambiguity in using `.[]` to cover both cases.
+
+Similarly, when performing an array element dereference in C, like `arr[0]` or `arr[elementIndex]`, we know it is this kind of access because the index value will be a number (or expression) instead of a direct string value. It is never valid in C syntax to do `a["string"]` -- the closest you might see is `a['c']`, which is really equivalent to a[99] because the `'c'` in single quotes gets translated to the numeric ASCII value.
+
+It varies from language to language. For example in Lua, `a.field` and `a["field"]` are exactly equivalent, but in C# they mean completely different things.
+
 ## SquareScript Flavors
 
 SquareScript flavors are like contracts which specify rules about the form of the script. Whether or not a script object conforms to a particular flavor can be determined from static analysis.
@@ -277,4 +293,5 @@ The optional `localAlias` string can be used to give a "short name" that local c
 ### `value.dot(memberName)`
 Return an expression step that represents a member access on this value.
 
-`Transcriber.scopedValue('a').dot('field')` is the equivalent of something like `a.field`. Note that the exact original syntax may be different, e.g. `a->field` on a C pointer.
+`Transcriber.scopedValue('a').dot('field')` is the equivalent of something like `a.field`.
+
