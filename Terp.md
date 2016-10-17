@@ -129,9 +129,7 @@ For example:
 Step Name: `</>`  
 Evaluates to: `null`
 
-Parameters:
-+ _one or more of_:
-  + name string
+Parameters: _(none)_
 
 All scopes are usually removed at the end of the block that the `< >` step was defined in. You can use this step instead to force the end of one or more scopes.
 
@@ -145,8 +143,9 @@ For example (as equivalent to the example in "Scope"):
       ['set', ['B'], 4],
       ['set', ['C'], 5],
       ['output', ['A']] // output: 3
-      ['</>', 'A', 'B', 'C'],
+      ['</>'],
       ['output', ['A']] // output: 10
+      ['</>'],
     }
 
 ## TerpScript Flavors
