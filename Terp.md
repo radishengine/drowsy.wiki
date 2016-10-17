@@ -297,8 +297,7 @@ The optional `localAlias` string can be used to give a "short name" that local c
 
 ## Transcribed Value Methods
 
-### `value.dot(memberName)`
-Return an expression step that represents a member access on this value.
+### `value.member(name)`
+Get a `.[]` expression step that represents a member access on this value.
 
 `Transcriber.scopedValue('a').dot('field')` is the equivalent of something like `a.field`.
-
