@@ -122,7 +122,7 @@ For example:
         ['output', ['A']] // output: 3
       ],
       ['output', ['A']] // output: 10
-    }
+    ]
 
 ### End Scope
 
