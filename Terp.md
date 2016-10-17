@@ -46,10 +46,12 @@ Jump to a [[label|Terp#Label]].
 Step Name: `?`
 
 Parameters:
-+ _1 or more repeats of:_
- + expression
- + "then" block
-+ _(optional)_ final "else" block
++ non-block expression
++ "then" step or block
++ _zero or more "else-if" clauses:_
+ + non-block expression
+ + "then" step or block
++ _(optional)_ final "else" step or block
 
 An example of the simplest form:
 
