@@ -196,9 +196,22 @@ Some languages may require specialized variants. For example in Lua, `a.b()` is 
 
     ['m()', ['.[]', ['a'], 'b']]`
 
-...respectively.
+...respectively (where `m()` is a Lua-specific step type for method calls).
 
-Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any of them as long as the type of call can always be unambiguously deduced from context (as in, any specific callable object only has one way of being called, and we always know how to determine which kind of callable object it is).
+Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any call so long as the kind that it is can always be unambiguously deduced from context.
+
+### The Discardotron
+
+Step Name: `...!`  
+Evaluates to: (Whatever the final parameter evaluates to)
+
+Similar to the "comma operator" in C, this step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
+
+This is rarely useful, but one possible use-case is self-contained imports:
+
+    ['...!', ['< >','imported.thing'], ['<^>','imported.thing'], ['imported.thing']]
+
+Here the "scope" steps are being used as expressions instead of block steps as they usually are, but this is technically valid. It would make more sense to bubble the import up to a containing block, but in some circumstances maybe this is a helpful starting point.
 
 ## SquareScript Flavors
 
