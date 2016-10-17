@@ -31,7 +31,7 @@ These are always available.
 
 ### Logical Not
 
-Step Name: `!`  
+Step Name: `'!'`  
 Evaluates to: `true` or `false`
 
 Parameters:
@@ -39,14 +39,14 @@ Parameters:
 
 ### No-Op
 
-Step Name: _(empty)_  
+Step Name: `''` _(empty)_  
 Evaluates to: `null`
 
 A no-op step does nothing.
 
 ### Label
 
-Step Name: `<@>`
+Step Name: `'<@>'`
 
 Parameters:
 + label: can be a string, a number, or a scoped value reference.
@@ -55,7 +55,7 @@ Defines an identifier for this position in the script, so that execution can [[j
 
 ### Jump
 
-Step Name: `->@`
+Step Name: `'->@'`
 
     ['->@','someLabel']
 
@@ -63,7 +63,7 @@ Jump to a [[label|Terp#Label]].
 
 ### If/Then/Else
 
-Step Name: `?`  
+Step Name: `'?'`  
 Evaluates To: _if any condition is true, and the corresponding clause is a step,
 the result of evaluating that step. Otherwise,_ `null`
 
@@ -85,7 +85,7 @@ An example of the simplest form:
 
 ### Repeat
 
-Step Name: `?*`  
+Step Name: `'?*'`  
 Evaluates To: `null`
 
 Parameters:
@@ -101,7 +101,7 @@ Example:
 
 ### Scope
 
-Step Name: `< >`  
+Step Name: `'< >'`  
 Evaluates to: `null`
 
 Parameters:
@@ -129,7 +129,7 @@ For example:
 
 ### Import to Scope
 
-Step Name: `<^>`
+Step Name: `'<^>'`
 
 Parameters:
 + string: scoped value name
@@ -139,7 +139,7 @@ Import to Scope steps must only appear immediately after a Scope step, and the s
 
 ### End Scope
 
-Step Name: `</>`  
+Step Name: `'</>'`  
 Evaluates to: `null`
 
 Parameters: _(none)_
@@ -163,7 +163,7 @@ For example (as equivalent to the example in "Scope"):
 
 ### Member/Element
 
-Step Name: `.[]`
+Step Name: `'.[]'`
 
 Parameters:
 + The object to access. Often a Scoped Value
@@ -181,7 +181,7 @@ It varies from language to language. For example in Lua, `a.field` and `a["field
 
 ### Call
 
-Step Name: `c()`  
+Step Name: `'c()'`  
 Evaluates to: the function return value
 
 Parameters:
@@ -202,8 +202,8 @@ Having said that, even in languages where there are multiple kinds of "callable"
 
 ### The Discardotron
 
-Step Name: `...!`  
-Evaluates to: (Whatever the final parameter evaluates to)
+Step Name: `'...!'`  
+Evaluates to: _(Whatever the final parameter evaluates to)_
 
 Similar to the "comma operator" in C, this step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
 
