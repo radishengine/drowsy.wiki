@@ -189,7 +189,7 @@ Similarly, a C "array-like" access (`arr[0]` or `arr[elementIndex]`) can always 
 
 It varies from language to language. For example in Lua, `a.field` and `a["field"]` are exactly equivalent, but in C# they mean completely different things.
 
-<sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- in C, single-quoted char literals like `'c'` are essentially just another way to describe an integer, like `30` or `0xFF`.</sub>
+<sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- in C, a single-quoted "char" literal like `'c'` is essentially just another way to describe an integer, like `30` or `0xFF`.</sub>
 
 ### Call
 
