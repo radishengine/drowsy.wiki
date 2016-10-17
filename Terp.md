@@ -133,9 +133,21 @@ Step Name: `'<^>'`
 
 Parameters:
 + string: scoped value name
-+ _(optional)_ string: external import identifier, if it is different from the scoped value name
++ _(optional)_ external import identifier, if it is different from the scoped value name
 
 Import to Scope steps must only appear immediately after a Scope step, and the scoped value name must be present in that previous step.
+
+The external import identifier is almost always a string, with one exception: if it is of the form `['outerName']`, then the value is imported from the outer scope (it must exist there, or it is a syntax error), not from a completely external source. This is useful in the event that you want to make a local copy of an outer scope variable, i.e. one with both the same name and the same value as the outer scope variable, but that you can also replace without also clobbering the one in the outer scope.
+
+    ['< >', 'a'],
+    ['set', 'a', 10],
+    ['< >', 'a'],
+    ['<^>', 'a', ['a']],
+    ['output', ['a']], // output: 10
+    ['set', ['a'], 5000],
+    ['output', ['a']], // output: 5000
+    ['</>'],
+    ['output', ['a']], // output: 10
 
 ### End Scope
 
