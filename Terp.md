@@ -295,7 +295,9 @@ Or simply to get the order of operands right in a non-commutative operation:
 
 As step parameters are always evaluated left-to-right, if the stack-pop is the right operand with the left operand below, `['/', ['pop'], ['pop']]` would end up as `(right / left)`.
 
-# Left/Right Pop Macro
+In fact, this is such a useful use-case, there is a second macro just for this.
+
+### Left/Right Pop Macro
 
 Macro Step Name: `...LR`  
 
