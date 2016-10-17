@@ -213,6 +213,67 @@ This is rarely useful, but one possible use-case is self-contained imports:
 
 Here the "scope" steps are being used as expressions instead of block steps as they usually are, but this is technically valid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but still, maybe this is a helpful starting point.
 
+### Stack Push
+
+Step Name: `'push'`  
+Evaluates to: `null`
+
+Parameters:
++ value(s) to push
+
+Pushes a single value onto the stack.
+
+### Stack Pop
+
+Step Name: `'pop'`  
+Evaluate to: (the popped value)
+
+Parameters: (none)
+
+Pops a single value from the stack.
+
+### Scoped Stack Pop
+
+Step Name: `'<pop>'`  
+Evaluates to: `null`
+
+Parameters:
++ The names of the popped values in the new scope.
+
+Similar to `< >` except the values of the named values are taken from the stack, with the rightmost value taken from the top of the stack.
+
+Scoped stack operations are useful if you want to do pretty much anything more complex than popping the top value.
+
+For example, to duplicate the top value:
+
+    ['<pop>','top'],
+    ['push', ['top'], ['top']],
+    ['</>'],
+
+To re-insert the top value five places down:
+
+    ['<pop>','-5','-4','-3','-2','-1'],
+    ['push',['-1'],['-5'],['-4'],['-3'],['-2']],
+    ['</>'],
+
+Or simply to get the order of operands right in a non-commutative operation:
+
+    ['<pop>', 'left', 'right'],
+    ['push', ['/', ['left'], ['right']]],
+    ['</>'],
+
+As step parameters are always evaluated left-to-right, `['/', ['pop'], ['pop']]` would end up with `(right / left)`.
+
+This is another use for the `'...!'` step:
+
+    ['...!', ['<pop>','left','right'], ['/', ['left'], ['right']]]
+
+In fact, maybe in the future it would be better to have a macro available for this, something like:
+
+    ['...LR', ['/', ['left'], ['right']]]
+
+(TODO?)
+
 ## SquareScript Flavors
 
 SquareScript flavors are like contracts which specify rules about the form of the script. Whether or not a script object conforms to a particular flavor can be determined from static analysis.
