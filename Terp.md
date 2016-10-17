@@ -252,3 +252,10 @@ For example, `Terp.squipt.stringify()` will output this:
         ]
       ]
     ]
+
+# SquareScript Transcriber
+
+## Transcriber Functions
+
+### `transcriber.step(stepName, ...)`
+Add a step with the given name and parameters.
