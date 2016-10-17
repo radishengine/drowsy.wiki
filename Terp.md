@@ -132,10 +132,10 @@ For example:
 Step Name: `<^>`
 
 Parameters:
-+ string: scoped value name (must be defined in a scope from this block, not a parent block)
++ string: scoped value name
 + _(optional)_ string: external import identifier, if it is different from the scoped value name
 
-This step must only appear immediately after a Scope step, or after another Import to Scope step.
+Import to Scope steps must only appear immediately after a Scope step, and the scoped value name must be present in that previous step.
 
 ### End Scope
 
