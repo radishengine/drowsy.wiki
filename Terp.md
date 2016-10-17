@@ -211,7 +211,7 @@ This is rarely useful, but one possible use-case is self-contained imports:
 
     ['...!', ['< >','imported.thing'], ['<^>','imported.thing'], ['imported.thing']]
 
-Here the "scope" steps are being used as expressions instead of block steps as they usually are, but this is technically valid. It would make more sense to bubble the import up to a containing block, but in some circumstances maybe this is a helpful starting point.
+Here the "scope" steps are being used as expressions instead of block steps as they usually are, but this is technically valid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but still, maybe this is a helpful starting point.
 
 ## SquareScript Flavors
 
