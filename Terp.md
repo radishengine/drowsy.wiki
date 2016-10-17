@@ -191,10 +191,10 @@ It varies from language to language. For example in Lua, `a.field` and `a["field
 
 <sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- in C, a single-quoted "char" literal like `'c'` is essentially just another way to describe an integer, like `30` or `0xFF`.</sub>
 
-### Call
+### Function Call
 
 Step Name: `'c()'`  
-Evaluates to: the function return value
+Evaluates to: _(the return value, or_ `null` _if is a "void" function)_
 
 Parameters:
 + the function to call
