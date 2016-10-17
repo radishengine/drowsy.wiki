@@ -44,17 +44,17 @@ A no-op step does nothing.
 
 ### Label
 
-Step Name: `@`
+Step Name: `@:`
 
-    ['@','someLabel']
+    ['@:','someLabel']
 
 This is a _label step_, meaning that somewhere else in the script will want to [[jump|Terp#Jump]] to this position.
 
 ### Jump
 
-Step Name: `->`
+Step Name: `>@`
 
-    ['->','someLabel']
+    ['>@','someLabel']
 
 Jump to a [[label|Terp#Label]].
 
