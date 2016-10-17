@@ -138,7 +138,7 @@ Returns a TerpScript in normalized form for `source`, which may be:
 + a JSON-encoded string where the top-level value is an Array
 + an object with a `.toJSON()` method that returns an Array
 
-The return value is **frozen**, meaning it cannot be modified. If `source` is an Array and there is no other reference to it, you can pass `true` for the optional second parameter to indicate that it's OK to freeze and return this same object instead of making a copy of it.
+The return value is always **frozen**, meaning it cannot be modified. If `source` is an Array and there is no other reference to it, you can pass `true` for the optional second parameter to indicate that it's OK to freeze and return this same object instead of making a copy of it.
 
 For example, if you call:
 
