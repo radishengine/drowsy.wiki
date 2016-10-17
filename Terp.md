@@ -86,7 +86,7 @@ Evaluates To: `null`
 Parameters:
 + expression
 + step or block to repeat
-+ _(optional)_: `true` to indicate the expression should be tested at the end, not the start
++ _(optional)_: `'after'` or `'before'` to indicate whether the expression should be tested after or before each iteration of the repeat-body. The default is `'before'`.
 
 Example:
 
