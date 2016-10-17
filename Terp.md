@@ -276,6 +276,8 @@ For example, `Terp.squipt.stringify()` will output this:
 
 A Transcriber is a helper object for building up complex SquareScript documents programmatically.
 
+If you create a specialized Transcriber type, be sure to set the `.constructor` value on the prototype. This is used by existing methods to spawn additional, context-specific transcriber objects for handling parts of the document.
+
 ## Transcriber Functions
 
 ### `transcriber.step(stepName [, ...])`
