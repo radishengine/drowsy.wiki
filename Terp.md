@@ -63,7 +63,7 @@ Jump to a [[label|Terp#Label]].
 
 ### If/Then/Else
 
-Step Name: `?` 
+Step Name: `?`  
 Evaluates To: _if any condition is true, and the corresponding clause is a step,
 the result of evaluating that step. Otherwise,_ `null`
 
