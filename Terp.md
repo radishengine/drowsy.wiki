@@ -68,12 +68,14 @@ Evaluates To: _if any condition is true, and the corresponding clause is a step,
 the result of evaluating that step. Otherwise,_ `null`
 
 Parameters:
-+ non-block expression
-+ "then" step or block
-+ _zero or more "else-if" clauses:_
++ _primary "if" clause:_
  + non-block expression
  + "then" step or block
-+ _(optional)_ final "else" step or block
++ _(optional, repeated) "else-if" clause(s):_
+ + non-block expression
+ + "then" step or block
++ _(optional) final "else" clause:_
+ + "else" step or block
 
 An example of the simplest form:
 
