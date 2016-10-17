@@ -46,9 +46,7 @@ Jump to a label.
 Step Name: `?`
 
 Parameters:
-+ expression
-+ "then" block
-+ _(zero or more "else if" blocks:)_
++ _1 or more repeats of:_
  + expression
  + "then" block
 + _(optional)_ final "else" block
@@ -58,4 +56,3 @@ An example of the simplest form:
     ['?', ['some-expression'], [
       /* steps to run if (some-expression) evaluates to true */
     ]]
-
