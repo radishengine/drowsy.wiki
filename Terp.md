@@ -311,4 +311,4 @@ Get a new value object that represents an operation on this value object. `symbo
 ### `value.member(name)`
 Get a new value object that represents a member access (`.[]` expression step) on this value.
 
-`transcriber.scopedValue('a').member('field')` is the equivalent of something like `a.field`.
+`transcriber.scopedValue('a').member('field')` is the equivalent of something like `a.field` or `a["field"]`, depending on the original syntax.
