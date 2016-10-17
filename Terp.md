@@ -25,6 +25,23 @@ You can tell the difference between a step or a block using:
 
 ## Universal Step Types
 
+These are always available.
+
+### Logical Not
+
+Step Name: `!`
+Evaluates to: `true` or `false`
+
+Parameters:
++ expression to be logically negated
+
+### No-Op
+
+Step Name: `` _(empty)_ 
+Evaluates to: `null`
+
+A no-op step does nothing.
+
 ### Label
 
 Step Name: `@`
@@ -43,7 +60,9 @@ Jump to a [[label|Terp#Label]].
 
 ### If/Then/Else
 
-Step Name: `?`
+Step Name: `?` 
+Evaluates To: _if any condition is true, and the corresponding clause is a step,
+the result of evaluating that step. Otherwise,_ `null`
 
 Parameters:
 + non-block expression
@@ -58,3 +77,49 @@ An example of the simplest form:
     ['?', ['some-expression'], [
       /* steps to run if (some-expression) evaluates to true */
     ]]
+
+### Repeat
+
+Step Name: '?*' 
+Evaluates To: `null`
+
+Parameters:
++ expression
++ step or block to repeat
++ _(optional)_: `true` to indicate the expression should be tested at the end, not the start
+
+    ['?*', ['some-expression'], [
+      /* steps to be executed while (some-expression) evaluates to true */
+    ]]
+
+## TerpScript Flavors
+
+TerpScript flavors are like contracts which specify rules about the form of the script. Whether or not a script object conforms to a particular flavor can be determined from static analysis.
+
+The two main flavors are:
++ **Jumpless**: The code never uses a `['->','label']` [[jump step|Terp#jump]].
++ **Flat**: The code's steps never contain a block with nested steps inside.
+
+The two flavors can be automatically translated between each other. For example, a jumpless script:
+
+    [
+      ['?', ['some-expression'], [
+        ['step-1'],
+        ['step-2'],
+        ['step-3']
+      ]],
+      ['step-4']
+    ]
+
+...could be translated to a flat script that looks something like this:
+
+    [
+      ['?', ['!', ['some-expression']], ['->','__label1'],
+      ['step-1'],
+      ['step-2'],
+      ['step-3'],
+      ['@','__label1'],
+      ['step-4']
+    ]
+
+...or vice-versa. `__label1` here means an automatically-generated label that is guaranteed not to conflict with any other existing label in the script, so it may not be exactly that.
