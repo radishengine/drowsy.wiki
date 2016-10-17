@@ -208,7 +208,7 @@ Some languages may require specialized variants. For example in Lua, `a.b()` is 
 
     ['m()', ['.[]', ['a'], 'b']]`
 
-...respectively (where `m()` is a non-standard step type specifically for Lua method calls).
+...respectively (where `'m()'` would be a non-standard step type specifically for Lua method calls).
 
 Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any kind of call, so long as it can always be unambiguously deduced in practice.
 
