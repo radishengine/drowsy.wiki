@@ -255,6 +255,8 @@ For example, `Terp.squipt.stringify()` will output this:
 
 # SquareScript Transcriber
 
+A Transcriber is a helper object for building up complex SquareScript documents programmatically.
+
 ## Transcriber Functions
 
 ### `transcriber.step(stepName [, ...])`
