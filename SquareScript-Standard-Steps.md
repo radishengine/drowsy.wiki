@@ -1,0 +1,217 @@
+
+## Logical Not
+
+Step Name: `'!'`  
+Evaluates to: `true` or `false`
+
+Parameters:
++ expression to be logically negated
+
+## Ignore Me
+
+Step Name: `''`  
+Evaluates to: `null`
+
+Its parameters are not evaluated and should be ignored by automated processing.
+
+## Label
+
+Step Name: `'<@>'`
+
+Parameters:
++ label: can be a string, a number, or a scoped value reference.
+
+Defines an identifier for this position in the script, so that execution can [[jump|Terp#Jump]] to this position from elsewhere.
+
+## Jump
+
+Step Name: `'->@'`
+
+    ['->@','someLabel']
+
+Jump to a [[label|Terp#Label]].
+
+## If/Then/Else
+
+Step Name: `'?'`  
+Evaluates To: _if any condition is true, and the corresponding clause is a step,
+the result of evaluating that step. Otherwise,_ `null`
+
+Parameters:
++ _primary "if" clause:_
+ + non-block expression
+ + "then" step or block
++ _(optional, repeated) "else-if" clause(s):_
+ + non-block expression
+ + "then" step or block
++ _(optional) final "else" clause:_
+ + "else" step or block
+
+An example of the simplest form:
+
+    ['?', ['some-expression'], [
+      /* steps to run if (some-expression) evaluates to true */
+    ]]
+
+## Repeat
+
+Step Name: `'?*'`  
+Evaluates To: `null`
+
+Parameters:
++ expression
++ step or block to repeat
++ _(optional)_: `'after'` or `'before'` to indicate whether the expression should be tested after or before each iteration of the repeat-body. The default is `'before'`.
+
+Example:
+
+    ['?*', ['some-expression'], [
+      /* steps to be executed while (some-expression) evaluates to true */
+    ]]
+
+## Scope
+
+Step Name: `'< >'`  
+Evaluates to: `null`
+
+Parameters:
++ _one or more of_:
+  + name string
+
+A scope defines one or more named values that exist until either the end of the block, or a `</>` end scope step within the same block. These values can be referred to by using their name as a step name.
+
+An inner scope can hide the names in an outer block.
+
+For example:
+
+    [
+      ['< >', 'A'],
+      ['set', ['A'], 10],
+      [
+        ['< >', 'A', 'B', 'C'],
+        ['set', ['A'], 3],
+        ['set', ['B'], 4],
+        ['set', ['C'], 5],
+        ['output', ['A']] // output: 3
+      ],
+      ['output', ['A']] // output: 10
+    ]
+
+## Import to Scope
+
+Step Name: `'<^>'`
+
+Parameters:
++ string: scoped value name
++ _(optional)_ external import identifier, if it is different from the scoped value name
+
+Import to Scope steps must only appear immediately after a Scope step, and the scoped value name must be present in that previous step.
+
+The external import identifier is almost always a string, with one exception: if it is of the form `['outerName']`, then the value is imported from the outer scope (it must exist there, or it is a syntax error), not from a completely external source. This is useful in the event that you want to make a local copy of an outer scope variable, i.e. one with both the same name and the same value as the outer scope variable, but that you can also replace without also clobbering the one in the outer scope.
+
+    ['< >', 'a'],
+    ['set', 'a', 10],
+    ['< >', 'a'],
+    ['<^>', 'a', ['a']],
+    ['output', ['a']], // output: 10
+    ['set', ['a'], 5000],
+    ['output', ['a']], // output: 5000
+    ['</>'],
+    ['output', ['a']], // output: 10
+
+## End Scope
+
+Step Name: `'</>'`  
+Evaluates to: `null`
+
+Parameters: _(none)_
+
+All scopes are usually removed at the end of the block that the `< >` step was defined in. You can use this step instead to force the end of one or more scopes.
+
+For example (as equivalent to the example in "Scope"):
+
+    [
+      ['< >', 'A'],
+      ['set', ['A'], 10],
+      ['< >', 'A', 'B', 'C'],
+      ['set', ['A'], 3],
+      ['set', ['B'], 4],
+      ['set', ['C'], 5],
+      ['output', ['A']] // output: 3
+      ['</>'],
+      ['output', ['A']] // output: 10
+      ['</>'],
+    }
+
+## Member/Element Access
+
+Step Name: `'.[]'`
+
+Parameters:
++ The object to access. Often a Scoped Value
++ The name or index.
+
+`['.[]', ['a'], 'field']` represents something like `a.field` in the original syntax.
+
+"Something like," in part because the exact original syntax may be different, but also because it is appropriate for `.[]` to be used for multiple kinds of member/element access, as long as it is unambiguous in practice. For example, in C syntax, `a->field` is used instead of `a.field` when `a` is a pointer type, so you might think there should be a specialized step for `->` too. But since `a.field` is always invalid for a pointer type, there is no ambiguity in using `.[]` to cover both cases.
+
+Similarly, a C "array-like" access (`arr[0]` or `arr[elementIndex]`) can always be automatically differentiated from a "field-like" access (`a.field`, `a->field`) by examining what the indexer is: it will always be a string for "field-like" access, and never a string for "array-like" (i.e. `a["string"]` isn't valid C<sup>[1]</sup>).
+
+It varies from language to language. For example in Lua, `a.field` and `a["field"]` are exactly equivalent, but in C# they mean completely different things.
+
+<sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- in C, a single-quoted "char" literal like `'c'` is essentially just another way to describe an integer, like `30` or `0xFF`.</sub>
+
+## Function Call
+
+Step Name: `'c()'`  
+Evaluates to: _(the return value, or_ `null` _if is a "void" function)_
+
+Parameters:
++ the function to call
++ parameter(s)
+
+Some languages may require specialized variants. For example in Lua, `a.b()` is different from `a:b()` (the method call syntax), so these could (for example) translate to:
+
+    ['c()', ['.[]', ['a'], 'b']]
+
+...and:
+
+    [':c()', ['.[]', ['a'], 'b']]`
+
+...respectively (where `':c()'` would be a **non-standard** step type, specifically for Lua method calls).
+
+Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any kind of call, so long as it can always be unambiguously deduced in practice.
+
+## The Discardotron
+
+Step Name: `'...!'`  
+Evaluates to: _(Whatever the final parameter evaluates to)_
+
+Similar to the "comma operator" in C, this step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
+
+This is rarely useful, but one possible use-case is self-contained imports:
+
+    ['...!', ['< >','imported.thing'], ['<^>','imported.thing'], ['imported.thing']]
+
+Here the "scope" steps are being used as expressions instead of block steps as they usually are, but this is technically valid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but still, maybe this is a helpful starting point.
+
+# Stack Operations
+
+## Stack Push
+
+Step Name: `'push'`  
+Evaluates to: `null`
+
+Parameters:
++ value(s) to push
+
+Pushes a single value onto the stack.
+
+## Stack Pop
+
+Step Name: `'pop'`  
+Evaluate to: _(the popped value)_
+
+Parameters: _(none)_
+
+Pops a single value from the stack.
