@@ -12,7 +12,7 @@ There are two fundamental elements of TerpScript:
  + `null`
  + Step
  + Block
-+ *Block*: An array of steps. May be empty.
++ *Block*: An array of steps. May be empty. If used as an expression, always evaluates to `null`.
 
 You can tell the difference between a step or a block using:
 
