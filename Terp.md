@@ -25,21 +25,21 @@ You can tell the difference between a step or a block using:
 
 ## Universal Step Types
 
-### Labels
+### Label
 
 Step Name: `@`
 
     ['@','someLabel']
 
-This is a _label step_, meaning that somewhere else in the script will want to jump to this position.
+This is a _label step_, meaning that somewhere else in the script will want to [[jump|Terp#Jump]] to this position.
 
-### Jumps
+### Jump
 
 Step Name: `->`
 
     ['->','someLabel']
 
-Jump to a label.
+Jump to a [[label|Terp#Label]].
 
 ### If/Then/Else
 
