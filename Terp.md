@@ -173,11 +173,11 @@ Parameters:
 
 "Something like" because the exact original syntax may be different, and also it is appropriate for `.[]` to be used for multiple kinds of member/element access, as long as it is unambiguous. For example, in C syntax, `a->field` is used instead of `a.field` when `a` is a pointer type, so you might think there should be a specialized step for `->` too. But since `a.field` is always invalid for a pointer type, there is no ambiguity in using `.[]` to cover both cases.
 
-Similarly, when performing an array element dereference in C, like `arr[0]` or `arr[elementIndex]`, we can automatically differentiate this kind of access from `a.field`/`a->field` type access by looking at the indexer value, which will always be a string for "field-type" access, and never a string for "array-type" access (i.e. `a["string"]` is never valid in C<sup>[1]</sup>).
+Similarly, again focusing on C syntax specifically, an "array-type" access `arr[0]` or `arr[elementIndex]` can always be automatically differentiated from a "field-type" access (`a.field`, `a->field`) by examining the indexer value, which will always be a string for "field-type" access, and never a string for "array-type" access (i.e. `a["string"]` is never valid syntax in C<sup>[1]</sup>).
 
 It varies from language to language. For example in Lua, `a.field` and `a["field"]` are exactly equivalent, but in C# they mean completely different things.
 
-<sub><sup>[1]</sup> The closest you might see is `a['c']`, which is really equivalent to a[99] because the `'c'` in single quotes gets translated to the numeric ASCII value</sub>
+<sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- single-quoted, one-character values like `'c'` are the numeric "char" type.</sub>
 
 ### Call
 
