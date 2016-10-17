@@ -88,6 +88,8 @@ Parameters:
 + step or block to repeat
 + _(optional)_: `true` to indicate the expression should be tested at the end, not the start
 
+Example:
+
     ['?*', ['some-expression'], [
       /* steps to be executed while (some-expression) evaluates to true */
     ]]
