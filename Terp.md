@@ -80,7 +80,7 @@ An example of the simplest form:
 
 ### Repeat
 
-Step Name: '?*' 
+Step Name: `?*`  
 Evaluates To: `null`
 
 Parameters:
