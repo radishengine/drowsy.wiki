@@ -262,7 +262,7 @@ Or simply to get the order of operands right in a non-commutative operation:
     ['push', ['/', ['left'], ['right']]],
     ['</>'],
 
-As step parameters are always evaluated left-to-right, `['/', ['pop'], ['pop']]` would end up with `(right / left)`.
+As step parameters are always evaluated left-to-right, if the stack-pop is the right operand with the left operand below, `['/', ['pop'], ['pop']]` would end up as `(right / left)`.
 
 This is another use for the `'...!'` step:
 
