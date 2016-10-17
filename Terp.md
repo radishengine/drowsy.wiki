@@ -124,6 +124,14 @@ For example:
       ['output', ['A']] // output: 10
     ]
 
+### Import to Scope
+
+Step Name: `<^>`
+
+Parameters:
++ string: scoped value name (must be defined in a scope from this block, not a parent block)
++ _(optional)_ string: external import identifier, if it is different from the scoped value name
+
 ### End Scope
 
 Step Name: `</>`  
