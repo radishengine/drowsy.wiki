@@ -244,7 +244,11 @@ Parameters: (none)
 
 Pops a single value from the stack.
 
-### Scoped Stack Pop
+## Universal Macros
+
+Macros are steps that can be automatically expanded to other steps.
+
+### Scoped Stack Pop Macro
 
 Step Name: `'<pop>'`  
 Evaluates to: `null`
@@ -253,6 +257,21 @@ Parameters:
 + The names of the popped values in the new scope.
 
 Similar to `< >` except the values of the named values are taken from the stack, with the rightmost value taken from the top of the stack.
+
+For example, this:
+
+    [
+      ['<pop>', 'a','b','c'],
+    ]
+
+...gets expanded to:
+
+    [
+      ['< >', 'a','b','c'],
+      ['set', 'c', ['pop']],
+      ['set', 'b', ['pop']],
+      ['set', 'a', ['pop']],
+    ]
 
 Scoped stack operations are useful if you want to do pretty much anything more complex than popping the top value.
 
