@@ -261,3 +261,20 @@ A Transcriber is a helper object for building up complex SquareScript documents 
 
 ### `transcriber.step(stepName [, ...])`
 Add a step with the given name and parameters.
+
+Returns the transcriber object.
+
+### `transcriber.scopedValue(name)`
+Get a Scoped Value with the given name and an initially undefined value.
+
+### `transcriber.scopedImport(externalLocation [, localAlias])`
+Get a Scoped Value representing an import from an external location, which is always represented by a string.
+
+The optional `localAlias` string can be used to give a "short name" that local code will use to refer to this import, otherwise 
+
+## Transcribed Value Methods
+
+### `value.dot(memberName)`
+Return an expression step that represents a member access on this value.
+
+`Transcriber.scopedValue('a').dot('field')` is the equivalent of something like `a.field`.
