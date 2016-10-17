@@ -306,6 +306,9 @@ The optional `localAlias` string can be used to give a "short name" that local c
 ## Transcribed Value Methods
 
 ### `value.member(name)`
-Get a `.[]` expression step that represents a member access on this value.
+Get a new value object that represents a member access (`.[]` expression step) on this value.
 
-`Transcriber.scopedValue('a').dot('field')` is the equivalent of something like `a.field`.
+`transcriber.scopedValue('a').dot('field')` is the equivalent of something like `a.field`.
+
+### `value.op(symbol [, rightHandSide])
+Get a new value object that represents an operation on this value object. `symbol` is a string containing the operator. If this is a binary operation like `a + b`, then the `rightHandSide` parameter should be specified (to define `b`, in this case). `rightHandSide` should only be omitted if this is a unary operation, like `-a`.
