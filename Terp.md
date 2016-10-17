@@ -295,8 +295,13 @@ Add a step with the given name and parameters.
 
 Returns the transcriber object.
 
-### `transcriber.scopedValue(name)`
-Get a Scoped Value with the given name and an initially undefined value.
+### `transcriber.literal(value)`
+Get a Transcribed Value Object for the given `value`, which must be a string, number, boolean or `null`.
+
+### `transcriber.scoped(name [, forceNew])`
+Get a Transcribed Value Object for a value that only exists in the current scope, with the given name.
+
+If a value with this name already exists in the current scope, the existing value object will be returned unless the optional `forceNew` argument is specified and `true`, in which case a new scope will be created.
 
 ### `transcriber.scopedImport(externalLocation [, localAlias])`
 Get a Scoped Value representing an import from an external location, which is always represented by a string.
