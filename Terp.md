@@ -51,9 +51,7 @@ Step Name: `<@>`
 Parameters:
 + label: can be a string, a number, or a scoped value reference.
 
-    ['<@>', 'someLabel']
-
-This is a _label step_, meaning that somewhere else in the script will want to [[jump|Terp#Jump]] to this position.
+Defines an identifier for this position in the script, so that execution can [[jump|Terp#Jump]] to this position from elsewhere.
 
 ### Jump
 
