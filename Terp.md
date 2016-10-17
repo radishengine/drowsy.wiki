@@ -167,11 +167,11 @@ For example, `Terp.script.stringify()` will output this:
       ['step-3']
     ]]
 
-...where JSON.stringify() will either output this:
+...where `JSON.stringify()` will either output this:
 
     ['?',['some-expression'],[['step-1'],['step-2'],['step-3']]]
 
-...or something like this, if the third parameter is set:
+...or, if the third parameter is set, something like this:
 
     [
       '?',
