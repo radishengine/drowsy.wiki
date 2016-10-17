@@ -42,7 +42,7 @@ The sum of the `.usedMemory` values of each frame currently in the queue
 Another way of looking at it is when a frame is added to the queue, its `.usedMemory` value is added to this value, and when it is taken off the queue its `.usedMemory` value is subtracted again.
 
 ### `playback.availableMemory`
-The same as `playback.allocatedMemory - playback.usedMemory`.
+The same as `(playback.allocatedMemory - playback.usedMemory)`.
 
 It might be negative, these values are not strictly enforced.
 
