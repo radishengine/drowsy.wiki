@@ -274,6 +274,14 @@ For example, `Terp.squipt.stringify()` will output this:
       ]
     ]
 
+### `Terp.squipt.flat(source)`
+Similar to `Terp.squipt()` except the resulting document is *flattened*, meaning that there is only one block that contains a linear series of steps, with all conditional blocks and loop blocks translated to label-jumps, and any `< >` scope that would normally expire at the end of its enclosing block instead given an explicit `</>` end-of-scope marker.
+
+The top-level of the result is guaranteed to be a block, even if it only contains one step, and all scopes will be given end-of-scope markers, even ones at the top level.
+
+### `Terp.squipt.jumpless(source)`
+Similar to `Terp.squipt()` except the resulting document is guaranteed to contain no jump labels, which will be converted to conditional blocks and loop blocks. End-of-scope markers may also be removed in cases where they now seem redundant.
+
 # SquareScript Transcriber
 
 A Transcriber is a helper object for building up complex SquareScript documents programmatically.
