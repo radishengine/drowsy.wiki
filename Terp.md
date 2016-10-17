@@ -29,7 +29,7 @@ These are always available.
 
 ### Logical Not
 
-Step Name: `!`
+Step Name: `!`  
 Evaluates to: `true` or `false`
 
 Parameters:
