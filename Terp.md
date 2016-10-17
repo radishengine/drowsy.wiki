@@ -277,4 +277,4 @@ The optional `localAlias` string can be used to give a "short name" that local c
 ### `value.dot(memberName)`
 Return an expression step that represents a member access on this value.
 
-`Transcriber.scopedValue('a').dot('field')` is the equivalent of something like `a.field`.
+`Transcriber.scopedValue('a').dot('field')` is the equivalent of something like `a.field`. Note that the exact original syntax may be different, e.g. `a->field` on a C pointer.
