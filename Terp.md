@@ -112,16 +112,16 @@ An inner scope can hide the names in an outer block.
 For example:
 
     [
-      ['< >', 'a'],
-      ['set', a, 10],
+      ['< >', 'A'],
+      ['set', ['A'], 10],
       [
-        ['< >', 'a', 'b', 'c'],
-        ['set', ['a'], 3],
-        ['set', ['b'], 4],
-        ['set', ['c'], 5],
-        ['output', ['a']] // output: 3
+        ['< >', 'A', 'B', 'C'],
+        ['set', ['A'], 3],
+        ['set', ['B'], 4],
+        ['set', ['C'], 5],
+        ['output', ['A']] // output: 3
       ],
-      ['output', ['a']] // output: 10
+      ['output', ['A']] // output: 10
     }
 
 ### End Scope
@@ -138,15 +138,15 @@ All scopes are usually removed at the end of the block that the `< >` step was d
 For example (as equivalent to the example in "Scope"):
 
     [
-      ['< >', 'a'],
-      ['set', a, 10],
-      ['< >', 'a', 'b', 'c'],
-      ['set', ['a'], 3],
-      ['set', ['b'], 4],
-      ['set', ['c'], 5],
-      ['output', ['a']] // output: 3
-      ['</>', 'a', 'b', 'c'],
-      ['output', ['a']] // output: 10
+      ['< >', 'A'],
+      ['set', ['A'], 10],
+      ['< >', 'A', 'B', 'C'],
+      ['set', ['A'], 3],
+      ['set', ['B'], 4],
+      ['set', ['C'], 5],
+      ['output', ['A']] // output: 3
+      ['</>', 'A', 'B', 'C'],
+      ['output', ['A']] // output: 10
     }
 
 ## TerpScript Flavors
