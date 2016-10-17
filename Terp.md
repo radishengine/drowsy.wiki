@@ -179,6 +179,27 @@ It varies from language to language. For example in Lua, `a.field` and `a["field
 
 <sub><sup>[1]</sup> The closest you might see is `a['c']`, which is really equivalent to a[99] because the `'c'` in single quotes gets translated to the numeric ASCII value</sub>
 
+### Call
+
+Step Name: `c()`  
+Evaluates to: the function return value
+
+Parameters:
++ the function to call
++ parameter(s)
+
+Some languages may require specialized variants. For example in Lua, `a.b()` is different from `a:b()` (the method call syntax), so these could (for example) translate to:
+
+    ['c()', ['.[]', ['a'], 'b']]
+
+...and:
+
+    ['m()', ['.[]', ['a'], 'b']]`
+
+...respectively.
+
+Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any of them as long as the type of call can always be unambiguously deduced from context (as in, any specific callable object only has one way of being called, and we always know how to determine which kind of callable object it is).
+
 ## SquareScript Flavors
 
 SquareScript flavors are like contracts which specify rules about the form of the script. Whether or not a script object conforms to a particular flavor can be determined from static analysis.
