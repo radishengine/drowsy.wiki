@@ -312,3 +312,9 @@ Get a new value object that represents an operation on this value object. `symbo
 Get a new value object that represents a member access (`.[]` expression step) on this value.
 
 `transcriber.scopedValue('a').member('field')` is the equivalent of something like `a.field` or `a["field"]`, depending on the original syntax.
+
+### `value.call( [...] )`
+Get a new value object that represents calling this value as a function, with the given parameters, which may be literal values like `true` or `10`, or other value objects.
+
+### `value.callMember(memberName [, ...])`
+Equivalent of `.member(memberName).call(...)`.
