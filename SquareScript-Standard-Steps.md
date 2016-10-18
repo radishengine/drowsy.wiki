@@ -285,10 +285,11 @@ Having said that, even in languages where there are multiple kinds of "callable"
 # Assignment
 
 ### Assignable Values
-A value is assignable if it is one of these:
+A value is *assignable* if it is one of these:
 
 + a scoped name value
 + a [[member/element access|SquareScript-Standard-Steps#memberelement-access]] (on any value, not necessarily an assignable value)
++ `['stack size']` - must be an integer >= 0. values on the stack will be truncated or padded with `null`s
 
 ...and also, if it has not (yet) had the `'final'` step applied to it.
 
@@ -297,13 +298,13 @@ A value is assignable if it is one of these:
 
 **Parameters:**
 + assignable value
-+ value
++ the value to be assigned
 
 ## Final
 **Step Name:** ``'final'``
 
 **Parameters:**
-+ assignable value
++ assignable value (except `['stack size']`)
 + _(optional)_ value
 
 Mark a value as constant, not to change again from its current value (or the new value, if one is specified via the second parameter). This means the value can no longer be used as an assignable value.
