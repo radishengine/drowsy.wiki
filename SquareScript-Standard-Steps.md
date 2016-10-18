@@ -85,7 +85,9 @@ Specifies value(s) that should be available outside of this scope.
 
 There are several different parameter patterns:
 + for named symbols, one or more repeats of:
-  + name (string or a scoped value that will be from the _outer_ scope, not the current scope)
+  + where to export to, either:
+    + a string, for a "global" export
+    + a scoped value, but taken from the immediate _outer_ scope, not the current one
   + value
 + for an exported vector of values:
   + `true`
