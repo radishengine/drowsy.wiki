@@ -327,3 +327,5 @@ Unlike [[Call and Return|SquareScript-Standard-Steps#call-and-return]], this ste
 **Parameters:**
 + _(optional)_ the number of return values to pop from the stack (default: 1)
 + _(optional)_ multiple value ordering flag: `true` to return the stack top first, `false` to return it last (default: `false`)
+
+A stack-based variant of the [[Exit Point|SquareScript Standard Steps#exit-point]] step.
