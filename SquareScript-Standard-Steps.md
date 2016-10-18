@@ -3,7 +3,7 @@
 
 ## Position Label
 `['<@>', 'myLabel']`    
-`['<@>', 12345]`
+`['<@>', 12345]`  
 `['<@>', ['scopedLabel']]`
 
 Defines an identifier for this position in the script, so that execution can [[jump|SquareScript-Standard-Steps#Jump]] to this position from elsewhere.
