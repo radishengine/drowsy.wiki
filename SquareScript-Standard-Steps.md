@@ -378,7 +378,7 @@ Mark a value as constant, not to change again from its current value (or the new
 + length _(mandatory, fixed)_
 
 ## New Object by Constructor
-**Step Name:** `new C()`  
+**Step Name:** `'new C()'`  
 **Evaluates to:** the newly-constructed object
 
 **Parameters:**
