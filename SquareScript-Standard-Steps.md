@@ -36,7 +36,7 @@ Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as par
 Normally, all steps must evaluate their parameters in order, from first to last. An Orderless step evaluates each of its parameters in undefined order, but must evaluate all of them, before the next step is run.
 
 ## Detached
-**Step Name:** `'--8<--'`
+**Step Name:** `'--8<--'`  
 **Evaluates to:** `null`
 
 The parameters of an detached step are run in their own context, independently of the rest of the code. The next step continues immediately.
