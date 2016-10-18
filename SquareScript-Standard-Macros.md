@@ -72,6 +72,16 @@ to:
 
     ['...!', ['<pop>','left','right'], ['/', ['left'], ['right']]]
 
+to:
+
+    ['...!',
+      ['< >', 'left', 'right'],
+      ['set', ['right'], ['pop']],
+      ['set', ['left'], ['pop']],
+
+      ['/', ['left'], ['right']]
+    ]
+
 Parameter:
 + step to run in context where `['left']` and `['right']` are defined
 
