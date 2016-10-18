@@ -141,7 +141,8 @@ This is only useful in the case that the current scope has a value with the same
 
 ### Constrainable Value References
 + existing scoped value
-+ a [[member/element access|SquareScript-Standard-Steps#memberelement-access]] on a constrainable value reference
++ a [[member/element access|SquareScript-Standard-Steps#memberelement-access]] on a constrainable value reference  
+If the indexer is `0`, this stands in for "any integer". If the indexer is the empty string `''`, this stands in for "any string".
 
 ### Constraint Specifier
 At its simplest, this is a string like `'u8'` which specifies that the value must be and remain an unsigned 8-bit integer.
