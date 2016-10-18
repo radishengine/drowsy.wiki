@@ -1,8 +1,4 @@
-Require Path: `Terp`
-
-A *Terp* (short for "interpreter") is an object that manages the execution of code that cannot be run directly.
-
-# SquareScript
+### What is SquareScript?
 
 SquareScript is a domain-specific language based on JavaScript arrays. It is JSON-compatible.
 
