@@ -15,6 +15,19 @@ Evaluates to: `null`
 
 The parameters of a Comment step are not evaluated, and should be ignored by automated processing.
 
+## The Bottom Line
+
+Step Name: `'...!'`  
+Evaluates to: _(Whatever the final parameter evaluates to)_
+
+Similar to the "comma operator" in C, the Bottom Line step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
+
+This is mostly useful for things like macros, but one possible use-case is self-contained imports:
+
+    ['...!', ['< >','imported.thing'], ['<^>','imported.thing'], ['imported.thing']]
+
+Here the "scope" steps are being used as expressions instead of block steps as they usually are, but this is technically valid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but still, maybe this is a helpful starting point.
+
 # Scoping
 
 ## Open Scope
@@ -262,19 +275,6 @@ Some languages may require specialized variants. For example in Lua, `a.b()` is 
 ...respectively (where `':c()'` would be a **non-standard** step type, specifically for Lua method calls).
 
 Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any kind of call, so long as it can always be unambiguously deduced in practice.
-
-## The Bottom Line
-
-Step Name: `'...!'`  
-Evaluates to: _(Whatever the final parameter evaluates to)_
-
-Similar to the "comma operator" in C, the Bottom Line step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
-
-This is mostly useful for things like macros, but one possible use-case is self-contained imports:
-
-    ['...!', ['< >','imported.thing'], ['<^>','imported.thing'], ['imported.thing']]
-
-Here the "scope" steps are being used as expressions instead of block steps as they usually are, but this is technically valid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but still, maybe this is a helpful starting point.
 
 # Stack Operations
 
