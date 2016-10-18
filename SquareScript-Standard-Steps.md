@@ -488,3 +488,10 @@ Unlike [[Call and Return|SquareScript-Standard-Steps#call-and-return]], this ste
 + _(optional)_ multiple value ordering flag: `true` to return the stack top first, `false` to return it last (default: `false`)
 
 A stack-based variant of the [[Exit Point|SquareScript Standard Steps#exit-point]] step.
+
+## Pop to Array
+**Step Name:** `'pop []'`
+**Evaluates to:** a new generic array 
+
+**Parameters:**
++ number of values to pop
