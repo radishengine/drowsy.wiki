@@ -30,13 +30,9 @@ Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as exp
 # Scoping
 
 ## Open Scope
-
-Step Name: `'< >'`  
-Evaluates to: `null`
-
-Parameters:
-+ _one or more of_:
-  + name string
+**Step Name:** `'< >'`  
+**Evaluates to:** `null`  
+**Parameters:** scoped value name string(s)
 
 A scope defines one or more named values that exist until either the end of the block, or a `</>` end scope step within the same block. These values can be referred to by using their name as a step name.
 
@@ -58,11 +54,9 @@ For example:
     ]
 
 ## Close Scope
-
-Step Name: `'</>'`  
-Evaluates to: `null`
-
-Parameters: _(none)_
+**Step Name:** `'</>'`  
+**Evaluates to:** `null`  
+**Parameters:** _(none)_
 
 All scopes are usually removed at the end of the block that the `< >` step was defined in. You can use this step instead to force the end of one or more scopes.
 
@@ -82,10 +76,8 @@ For example (as equivalent to the example in "Scope"):
     }
 
 ## Import to Scope
-
-Step Name: `'<^>'`
-
-Parameters:
+**Step Name:** `'<^>'`  
+**Parameters:**
 + string: scoped value name
 + _(optional)_ external import identifier, if it is different from the scoped value name
 
@@ -154,12 +146,10 @@ An unconditional jump to the given [[label|SquareScript-Standard-Steps#position-
 Indicates that program flow should exit here. Any return values should have been previously exported. If there is a step immediately after this one, and it is not a position label, it will be unreachable.
 
 ## If-Then-Else
-
-Step Name: `'?'`  
-Evaluates To: _if any condition is true, and the corresponding clause is a step,
-the result of evaluating that step. Otherwise,_ `null`
-
-Parameters:
+**Step Name:** `'?'`  
+**Evaluates to:** _if any condition is true, and the corresponding clause is a step,
+the result of evaluating that step. Otherwise,_ `null`  
+**Parameters:**
 + _primary "if" clause:_
  + non-block expression
  + "then" step or block
@@ -176,11 +166,9 @@ An example of the simplest form:
     ]]
 
 ## Repeat
-
-Step Name: `'?*'`  
-Evaluates To: `null`
-
-Parameters:
+**Step Name:** `'?*'`  
+**Evaluates to:** `null`  
+**Parameters:**
 + loop label:
   + a string, to create a scope where this scoped value represents the loop itself
   + `null`, to not create a scope - this also means you cannot use `'break'` or `'continue'` steps with this loop
@@ -229,16 +217,14 @@ Jump to the bottom condition of an enclosing loop that must have been given a sc
 # Logical Operators
 
 ## Logical Not
-
-Step Name: `'!'`  
-Evaluates to: `true` or `false`
+**Step Name:** `'!'`  
+**Evaluates to:** `true` or `false`
 
 Parameters:
 + expression to be logically negated
 
 ## Member/Element Access
-
-Step Name: `'.[]'`
+**Step Name:** `'.[]'`
 
 Parameters:
 + The object to access. Often a Scoped Value
@@ -255,11 +241,9 @@ It varies from language to language. For example in Lua, `a.field` and `a["field
 <sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- in C, a single-quoted char literal like `'c'` (as opposed to a double-quoted string literal) is essentially just another way to describe an integer, like `30` or `0xFF`.</sub>
 
 ## Function Call
-
-Step Name: `'c()'`  
-Evaluates to: _(the return value, or_ `null` _if is a "void" function)_
-
-Parameters:
+**Step Name:** `'c()'`  
+**Evaluates to:** _(the return value, or_ `null` _if is a "void" function)_  
+**Parameters:**
 + the function to call
 + parameter(s)
 
@@ -278,20 +262,16 @@ Having said that, even in languages where there are multiple kinds of "callable"
 # Stack Operations
 
 ## Stack Push
-
-Step Name: `'push'`  
-Evaluates to: `null`
-
-Parameters:
+**Step Name:** `'push'`  
+**Evaluates to:** `null`  
+**Parameters:**
 + value(s) to push
 
 Pushes a single value onto the stack.
 
 ## Stack Pop
-
-Step Name: `'pop'`  
-Evaluate to: _(the popped value)_
-
-Parameters: _(none)_
+**Step Name:** `'pop'`  
+**Evaluate to:** _(the popped value)_  
+**Parameters:** _(none)_
 
 Pops a single value from the stack.
