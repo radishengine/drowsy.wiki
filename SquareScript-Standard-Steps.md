@@ -99,9 +99,9 @@ There are several different parameter patterns:
 # Program Flow
 
 ## Position Label
-`['<@>', 'myLabel']`    
-`['<@>', 12345]`  
-`['<@>', ['scopedLabel']]`
+`['@:', 'myLabel']`    
+`['@:', 12345]`  
+`['@:', ['scopedLabel']]`
 
 Defines an identifier for the following step position, so that execution can [[jump|SquareScript-Standard-Steps#Jump]] to this position from elsewhere.
 
