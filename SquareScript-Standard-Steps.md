@@ -297,4 +297,4 @@ Pops a single value from the stack.
 + the function to call
 + the call argument(s), if any
 
-Unlike [[Call and Return|SquareScript-StandardSteps#call-and-return]], this step pushes the return value(s) from the function call onto the stack. This function is necessary for calling functions with multiple return values.
+Unlike [[Call and Return|SquareScript-Standard-Steps#call-and-return]], this step pushes the return value(s) from the function call onto the stack. This function is necessary for calling functions with multiple return values.
