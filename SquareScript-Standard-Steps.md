@@ -75,7 +75,21 @@ The external import identifier is almost always a string, with one exception: if
     ['</>'],
     ['output', ['a']], // output: 10
 
-# Code Flow Operations
+## Export from Scope
+`['<v>', 'return', 5]`
+`['<v>', true, 1, 2, 3, 4, 5]`
+
+Specifies value(s) that should be available outside of this scope.
+
+There are two different parameter patterns:
++ for named symbols, one or more of:
+  + name (string or a scoped value that will be from the _outer_ scope, not the current scope)
+  + value
++ for an exported vector of values:
+  + `true`
+  + any number of values
+
+# Program Flow
 
 ## Position Label
 `['<@>', 'myLabel']`    
@@ -88,12 +102,19 @@ The single parameter of the Position Label step can either be a literal string, 
 
 If the label is a number, the actual numerical value has no special significance.
 
+A position label can be made into an **execution entry point** by using a scoped value, and exporting it.
+
 ## Jump
 `['->@', 'myLabel']`  
 `['->@', 12345]`  
 `['->@', ['scopedLabel']]`
 
 An unconditional jump to the given [[label|SquareScript-Standard-Steps#position-label]], which must exist or it is a syntax error.
+
+## Exit Point
+`['<-']`
+
+Indicates that program flow should exit here. Any return values should have been previously exported. If there is a step immediately after this one, and it is not a position label, it will be unreachable.
 
 ## If/Then/Else
 
