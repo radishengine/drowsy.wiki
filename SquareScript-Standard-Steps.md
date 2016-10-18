@@ -29,6 +29,20 @@ This is mostly useful for things like macros, where you want to create something
 
 Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as parameters instead of block steps, which is odd but not invalid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but this may be a helpful starting point.
 
+## Orderless
+**Step Name:** `'#?!'`  
+**Evaluates to:** `null`
+
+Normally, all steps must evaluate their parameters in order, from first to last. An Orderless step evaluates each of its parameters in undefined order, but must evaluate all of them, before the next step is run.
+
+## Detached
+**Step Name:** `'detached'`
+**Evaluates to:** `null`
+
+The parameters of an detached step are run in their own context, independently of the rest of the code. The next step continues immediately.
+
+The `'detached'` step automatically has its own scope which will only contain values from the outer scope if they have been marked `'final'`. One exception to this is if the very first detached step is a `'< >'` open-scope step, the `'<^>'` import-to-scope steps immediately following it may pull in copies of values from the outer scope.
+
 # Scoping
 
 ## Open Scope
