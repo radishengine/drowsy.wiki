@@ -13,12 +13,11 @@ The single parameter of the Position Label step can either be a literal string, 
 If the label is a number, the actual numerical value has no special significance.
 
 ## Jump
+`['->@', 'myLabel']`  
+`['->@', 12345]`  
+`['->@', ['scopedLabel']]`
 
-Step Name: `'->@'`
-
-    ['->@','someLabel']
-
-Jump to a [[label|SquareScript-Standard-Steps#position-label]].
+An unconditional jump to the given [[label|SquareScript-Standard-Steps#position-label]], which must exist or it is a syntax error.
 
 ## If/Then/Else
 
