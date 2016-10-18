@@ -222,6 +222,8 @@ Jump to the bottom condition of an enclosing loop that must have been given a sc
 + the function to call
 + parameter(s)
 
+If the function returns multiple values, all but the first will be lost. Use [[Call and Push|SquareScript-Standard-Steps#call-and-push]] to retain them all.
+
 Some languages may require specialized variants. For example in Lua, `a.b()` is different from `a:b()` (the method call syntax), so these could (for example) translate to:
 
     ['c()', ['.[]', ['a'], 'b']]
@@ -290,4 +292,4 @@ Pops a single value from the stack.
 + the function to call
 + call parameter(s)
 
-Unlike Call and Return, this step pushes the return value(s) from the function call onto the stack. This function is necessary for calling functions with multiple return values. For a "void" function, there will be zero values pushed.
+Unlike [[Call and Return|SquareScript-StandardSteps#call-and-return]], this step pushes the return value(s) from the function call onto the stack. This function is necessary for calling functions with multiple return values. For a "void" function, there will be zero values pushed.
