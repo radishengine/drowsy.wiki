@@ -63,7 +63,7 @@ For example:
 
 All scopes are usually removed at the end of the block that the `< >` step was defined in. You can use this step instead to force the end of one or more scopes.
 
-For example (as equivalent to the example in "Scope"):
+For example, a flattened equivalent to the example in "Open Scope":
 
     [
       ['< >', 'A'],
