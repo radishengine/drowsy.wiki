@@ -123,7 +123,7 @@ An unconditional jump to the given [[label|SquareScript-Standard-Steps#position-
 
 Indicates that program flow should exit here. Any return values should have been previously exported. If there is a step immediately after this one, and it is not a position label, it will be unreachable.
 
-## If/Then/Else
+## If-Then-Else
 
 Step Name: `'?'`  
 Evaluates To: _if any condition is true, and the corresponding clause is a step,
@@ -151,14 +151,47 @@ Step Name: `'?*'`
 Evaluates To: `null`
 
 Parameters:
-+ expression
-+ step or block to repeat
-+ _(optional)_: `'after'` or `'before'` to indicate whether the expression should be tested after or before each iteration of the repeat-body. The default is `'before'`.
++ loop label (string to create a scope where this scoped value represents the loop itself, or `null` to not create a scope)
++ top condition, consulted before every iteration
++ step/block to repeat
++ _(optional)_: bottom condition, consulted after every iteration (default: `true`)
 
-Example:
+Example of a loop like "while (some-expression) {...}":
 
-    ['?*', ['some-expression'], [
+    ['?*', null, ['some-expression'], [
       /* steps to be executed while (some-expression) evaluates to true */
+    ]]
+
+Example of a loop like "do {...} while (some-expression)":
+
+    ['?*', null, true, [
+      /* steps to be executed until (some-expression) does not evaluate to true */
+    ], ['some-expression']]
+
+## Break
+`["break", ["loop"]]`
+
+Breaks an enclosing loop that must have been given a scoped name (i.e. the first parameter of `'?*'` is not `null`) and the sole parameter is a reference to this scoped value.
+
+    ['?*', 'loop', ['some-expression'], [
+      ['?', ['some-other-expression'], ['break', ['loop']]],
+      /*
+        steps to be executed while (some-expression) evaluates to true
+        and while (some-other-expression) also evaluates to true
+      */
+    ]]
+
+## Continue
+`["continue", ["loop"]]`
+
+Jump to the bottom condition of an enclosing loop that must have been given a scoped name (i.e. the first parameter of `'?*'` is not `null`) and the sole parameter is a reference to this scoped value.
+
+    ['?*', 'loop', ['some-expression'], [
+      ['?', ['some-other-expression'], ['continue', ['loop']]],
+      /*
+        steps to be executed while (some-expression) evaluates to true
+        unless (some-other-expression) also evaluates to true, in this particular iteration
+      */
     ]]
 
 # Logical Operators
