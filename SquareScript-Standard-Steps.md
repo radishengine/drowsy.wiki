@@ -1,6 +1,6 @@
 
 ## Comment
-Step Name: `''`  
+**Step Name:** `''`  
 `['', 'this is a comment']`
 
 The Comment Step is unique in that it genuinely does not resolve to any value, so if a comment is added between two items in a value list, the final value list is exactly the same as if there had been no comment. This is unlike any other step that "does not resolve to a value", but would still add a `null` to the value list in this example.
@@ -16,9 +16,8 @@ A Block can be thought of as a kind of step that:
 A Block can be converted into an equivalent `'...!'` [[Bottom Line Step|SquareScript Standard Steps#the-bottom-line]] by adding in the step name, and appending `null` as a final value.
 
 ## The Bottom Line
-
-Step Name: `'...!'`  
-Evaluates to: _(Whatever the final parameter evaluates to)_
+**Step Name:** `'...!'`  
+**Evaluates to:** Whatever the final (non-comment) parameter evaluates to
 
 Similar to the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) in C/C++, the Bottom Line step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
 
