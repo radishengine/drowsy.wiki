@@ -146,7 +146,7 @@ Constraints are most useful for ensuring that an imported object fulfills an exp
 + a [[member/element access|SquareScript-Standard-Steps#memberelement-access]] on a constrainable value reference  
 If the indexer is `0`, this stands in for "any integer". If the indexer is the empty string `''`, this stands in for "any string".
 
-### Constraint Specifier
+### Constraints
 At its simplest, this is a string like `'u8'` which specifies that the value must be and remain an unsigned 8-bit integer.
 
 TODO: more complex
@@ -154,6 +154,16 @@ TODO: more complex
 + `0`: is a number (of no particular type)
 + `''`: is a string
 + `true`: is a boolean
+
+`'struct'` is a special constraint. It means the value must be a JavaScript constructor function that:
++ takes three parameters: `buffer` (ArrayBuffer), `byteOffset` (number), `byteLength` (number)
++ has a `.byteLength` property (finite, positive integer) set on the constructor function object itself
+
+The idea is to be able to create a struct-like object by doing something like:
+
+    var structInstance = new StructConstructor(
+      new ArrayBuffer(StructConstructor.byteLength),
+      0, StructConstructor.byteLength);
 
 ## Get Scope Object
 **Step Name:** `'<this>'`
@@ -384,6 +394,21 @@ Mark a value as constant, not to change again from its current value (or the new
 **Parameters:**
 + the constructor function _(must be an actual JavaScript function object, not a SquareScript callable)_
 + the constructor call argument(s)
+
+## New Struct
+**Step Name:** `'new struct'`  
+**Evaluates to:** the new struct object
+
+**Parameters:**
++ the struct constructor function (must fulfill the *constraint* for a struct constructor)
+
+## New Struct Array
+**Step Name:* `'new struct[]'`
+**Evaluates to:** the new array
+
+**Parameters:**
++ the struct constructor function (must fulfill the *constraint* for a struct constructor)
++ length (mandatory, fixed)
 
 # Derivation
 
