@@ -132,6 +132,11 @@ The external import identifier is almost always a string, with one exception: if
 This is only useful in the case that the current scope has a value with the same name as one in the outer scope, otherwise you could just assign to it with `'set'`.
 + the value to export
 
+## Get Scope Object
+Step Name: `'<this>'`
+
+Retrieves an object representing the current scope.
+
 # Program Flow
 
 ## Position Label
