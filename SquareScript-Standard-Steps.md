@@ -139,6 +139,8 @@ This is only useful in the case that the current scope has a value with the same
 + a constrainable value reference
 + a constraint specifier
 
+Constraints are most useful for ensuring that an imported object fulfills an expected contract (for example, a class definition includes the right methods that we are going to want to call).
+
 ### Constrainable Value References
 + existing scoped value
 + a [[member/element access|SquareScript-Standard-Steps#memberelement-access]] on a constrainable value reference  
