@@ -182,8 +182,8 @@ to
 An unconditional jump to the given [[label|SquareScript-Standard-Steps#position-label]], which must exist or it is a syntax error.
 
 ## Exit Point
-**Step Name:** `'<-'`
-**Evaluates to:** _(never returns)_
+**Step Name:** `'<-'`  
+**Evaluates to:** _(never evaluates)_
 
 **Parameters:**
 + Return value(s). May be none (for a "void" type)
@@ -380,7 +380,7 @@ Unlike [[Call and Return|SquareScript-Standard-Steps#call-and-return]], this ste
 
 ## Pop and Exit
 **Step Name:** `'<- pop'`  
-**Evaluates to:** _(never returns)_
+**Evaluates to:** _(never evaluates)_
 
 **Parameters:**
 + _(optional)_ the number of return values to pop from the stack (default: 1)
