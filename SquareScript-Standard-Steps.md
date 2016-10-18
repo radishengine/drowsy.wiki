@@ -20,7 +20,7 @@ The parameters of a Comment step are not evaluated, and should be ignored by aut
 Step Name: `'...!'`  
 Evaluates to: _(Whatever the final parameter evaluates to)_
 
-Similar to the "comma operator" in C, the Bottom Line step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
+Similar to the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) in C/C++, the Bottom Line step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
 
 This is mostly useful for things like macros, but one possible use-case is self-contained imports:
 
