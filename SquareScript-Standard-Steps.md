@@ -36,12 +36,12 @@ Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as par
 Normally, all steps must evaluate their parameters in order, from first to last. An Orderless step evaluates each of its parameters in undefined order, but must evaluate all of them, before the next step is run.
 
 ## Detached
-**Step Name:** `'detached'`
+**Step Name:** `'--8<--'`
 **Evaluates to:** `null`
 
 The parameters of an detached step are run in their own context, independently of the rest of the code. The next step continues immediately.
 
-The `'detached'` step automatically has its own scope which will only contain values from the outer scope if they have been marked `'final'`. One exception to this is if the very first detached step is a `'< >'` open-scope step, the `'<^>'` import-to-scope steps immediately following it may pull in copies of values from the outer scope.
+The detached steps automatically have their own scope which will only contain values from the outer scope if they have been marked `'final'`. One exception to this is if the very first detached step is a `'< >'` open-scope step, the `'<^>'` import-to-scope steps immediately following it may pull in copies of values from the outer scope. Otherwise, it is a syntax error for detached steps to refer to non-final scoped values from the outer scope.
 
 # Scoping
 
