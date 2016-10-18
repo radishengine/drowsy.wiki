@@ -5,7 +5,7 @@ Step Name: `''`
 
 The Comment Step is unique in that it genuinely does not resolve to any value, so if a comment is added between two items in a value list, the final value list is exactly the same as if there had been no comment. This is unlike any other step that "does not resolve to a value", but would still add a `null` to the value list in this example.
 
-The parameters of a Comment step are not evaluated, and should be ignored by automated processing, unless comment modification is a deliberate part of it.
+The parameter(s) of a Comment step are not evaluated or checked in any way, and should be ignored by automated processing, unless delving into comments is a deliberate part of it.
 
 ## Block
 A Block can be thought of as a kind of step that:
