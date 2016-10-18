@@ -31,7 +31,7 @@ Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as par
 
 ## Open Scope
 **Step Name:** `'< >'`  
-**Evaluates to:** `null`  
+**Evaluates to:** `null`
 
 **Parameters:**
 + one or more scoped value name strings
@@ -122,7 +122,9 @@ There are several different parameter patterns:
 
 Defines an identifier for the following step position, so that execution can [[jump|SquareScript-Standard-Steps#Jump]] to this position from elsewhere.
 
-The single parameter of the Position Label step can either be a literal string, a literal number, or a scoped value reference. If it is a string or number, it is a syntax error for there to be any other Position Label with the same value elsewhere in the same document (though it's OK to have the same value as a string and a number, like `1` and `"1"`). If it is a scoped value reference, it is a syntax error for there to be another Position Label for the same scoped value (with full scoping rules in effect).
+The single parameter of the Position Label step can either be a literal string, a literal number, or a scoped value reference. If it is a string or number, it is a syntax error for there to be any other Position Label with the same value elsewhere in the same document (though it's OK to have the same value as a string and a number, like `1` and `"1"`).
+
+If it is a scoped value reference, it is given a value representing the step position immediately from the point that it is declared, and also is automatically marked [[final|SquareScript-Standard-Steps#final]] from the point that it is declared.
 
 If the label is a number, the actual numerical value has no special significance.
 
@@ -137,7 +139,7 @@ A position label can be made into an **execution entry point** by using a scoped
 
 ### Callable Block: Flattened
 
-    ['set', ['myfunc'], ['c()', [
+    ['final', ['myfunc'], ['c()', [
       ['<-']
     ]]]
 
@@ -259,6 +261,32 @@ Some languages may require specialized variants. For example in Lua, `a.b()` is 
 ...respectively (where `':c()'` would be a **non-standard** step type, specifically for Lua method calls).
 
 Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any kind of call, so long as it can always be unambiguously deduced in practice.
+
+# Assignment
+
+### Assignable Values
+A value is assignable if it is one of these:
+
++ a scoped name value
++ a [[member/element access|SquareScript-Standard-Steps#memberelement-access]] (on any value, not necessarily an assignable value)
+
+...and also, if it has not (yet) had the `'final'` step applied to it.
+
+## Set
+**Step Name:** ``'set'``  
+
+**Parameters:**
++ assignable value
++ value
+
+## Final
+**Step Name:** ``'final'``
+
+**Parameters:**
++ assignable value
++ _(optional)_ value
+
+Mark a value as constant, not to change again from its current value (or the new value, if one is specified via the second parameter). This means the value can no longer be used as an assignable value.
 
 # Operators
 
