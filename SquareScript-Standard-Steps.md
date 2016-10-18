@@ -157,7 +157,7 @@ to
     ['<-'],
     ['@:', '__END'],
 
-Where `'__END'` represent an automatically-generated jump label that will be guaranteed in practice not to conflict with any others.
+(where `'__END'` represents some automatically-generated, non-conflicting jump label)
 
 ## Jump
 `['->@', 'myLabel']`  
