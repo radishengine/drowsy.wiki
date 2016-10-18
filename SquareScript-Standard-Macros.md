@@ -13,7 +13,19 @@ to
     ['<^>', 'System.IO.Pipe'],
     ['<^>', 'i', ['i']],
 
-# Control Flow
+# Program Flow
+
+## Named Function
+**Macro Name:** `'function'`
+**Evaluates To:** the callable function object
+
+**Parameters:**
++ _(optional)_ scoped name:
+  + if an existing scoped value name, the function also assigned to this
+  + if a string literal, a new scope is created here that extends to the end of the current block, containing a new named value for this function object
++ block or step: the function body definition
+
+If the scoped name parameter is not given, this is effectively identical to a `'c():'` step.
 
 ## Quick Return Macro
 
