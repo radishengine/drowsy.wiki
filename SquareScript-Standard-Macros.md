@@ -66,17 +66,13 @@ In fact, this is such a useful use-case, there is a second macro just for this.
 
 ## Left/Right Pop Macro
 
-Macro Step Name: `...LR`  
+    ['...LR', ['/', ['left'], ['right']]]
+
+to:
+
+    ['...!', ['<pop>','left','right'], ['/', ['left'], ['right']]]
 
 Parameter:
 + step to run in context where `['left']` and `['right']` are defined
 
 This macro is a specialization of the Scoped Pop Stack that pops the rightmost two values from the stack, calls them "left" and "right", and executes the given operation in this context.
-
-This:
-
-    ['...LR', ['/', ['left'], ['right']]]
-
-...is expanded to:
-
-    ['...!', ['<pop>','left','right'], ['/', ['left'], ['right']]]
