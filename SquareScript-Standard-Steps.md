@@ -132,8 +132,24 @@ The external import identifier is almost always a string, with one exception: if
 This is only useful in the case that the current scope has a value with the same name as one in the outer scope, otherwise you could just assign to it with `'set'`.
 + the value to export
 
+## Scope Value Constraint
+**Step Name:** `'<:>'`
+
+**Parameters:**
++ a constrainable value reference
++ a constraint specifier
+
+### Constrainable Value References
++ existing scoped value
++ a [[member/element access|SquareScript-Standard-Steps#memberelement-access]] on a constrainable value reference
+
+### Constraint Specifier
+At its simplest, this is a string like `'u8'` which specifies that the value must be and remain an unsigned 8-bit integer.
+
+TODO: more complex
+
 ## Get Scope Object
-Step Name: `'<this>'`
+**Step Name:** `'<this>'`
 
 Retrieves an object representing the current scope.
 
