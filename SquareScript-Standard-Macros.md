@@ -1,6 +1,19 @@
 Macros are steps that can be automatically expanded to other steps.
 
-# Stack-Related Macros
+# Scoping-Related
+
+## Quick Imports Macro
+
+    ['<!>', 'a', 'b', 'string^System.String', '^System.IO.Pipe', '^^i']
+
+to
+
+    ['< >', 'a', 'b', 'string', 'System.IO.Pipe', 'i'],
+    ['<^>', 'string', 'System.String'],
+    ['<^>', 'System.IO.Pipe'],
+    ['<^>', 'i', ['i']],
+
+# Stack-Related
 
 ## Scoped Stack Pop Macro
 
