@@ -22,11 +22,11 @@ Evaluates to: _(Whatever the final parameter evaluates to)_
 
 Similar to the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) in C/C++, the Bottom Line step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
 
-This is mostly useful for things like macros, but one possible use-case is self-contained imports:
+This is mostly useful for things like macros, where you want to create something as a self-contained expression and you don't have access to the whole document structure. For example, this expression uses a self-contained import:
 
     ['...!', ['< >','imported.thing'], ['<^>','imported.thing'], ['imported.thing']]
 
-Here the "scope" steps are being used as expressions instead of block steps as they usually are, but this is technically valid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but still, maybe this is a helpful starting point.
+Here the "scope" steps are being used as expressions instead of block steps as they usually are, which is odd but not invalid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but this may be a helpful starting point.
 
 # Scoping
 
