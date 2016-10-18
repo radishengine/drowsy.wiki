@@ -8,7 +8,9 @@
 
 Defines an identifier for the following step position, so that execution can [[jump|SquareScript-Standard-Steps#Jump]] to this position from elsewhere.
 
-The single parameter of the Position Label step can either be a literal string, a literal number, or a scoped value reference. If it is a string or number, it is a syntax error for there to be any other Position Label with the same value elsewhere in the same document (though it's OK to have the same value as a string and a number, like `1` and `"1"`). If it's a number, the actual numerical value has no special significance.
+The single parameter of the Position Label step can either be a literal string, a literal number, or a scoped value reference. If it is a string or number, it is a syntax error for there to be any other Position Label with the same value elsewhere in the same document (though it's OK to have the same value as a string and a number, like `1` and `"1"`). If it is a scoped value reference, it is a syntax error for there to be another Position Label for the same scoped value (with full scoping rules in effect).
+
+If the label is a number, the actual numerical value has no special significance.
 
 ## Jump
 
