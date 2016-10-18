@@ -308,8 +308,9 @@ Pushes a single value onto the stack.
 Pops a single value from the stack.
 
 ## Stack Size
-**Step Name:** `'stack size'`
-**Evaluates to:** the number of values currently on the stack
+**Step Name:** `'stack size'`  
+**Evaluates to:** the number of values currently on the stack  
+
 **Parameters:** _(none)_
 
 ## Call and Push
