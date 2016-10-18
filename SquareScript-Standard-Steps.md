@@ -45,7 +45,9 @@ The detached context includes its own scope, which by default will only contain 
 
 Inside a detached scope, you can only use scoped variables for jump labels (not string literals or number literals). This means it is impossible to jump/call into a detached context, but not out of it.
 
-The detached context also has its own stack, initially empty. If the detached context exits with `'<-'` the return value(s) are just discarded.
+The detached context also has its own stack, initially empty.
+
+If the detached context exits with `'<-'`, any return value(s) don't go anywhere.
 
 # Scoping
 
