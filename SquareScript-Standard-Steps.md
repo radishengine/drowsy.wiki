@@ -87,7 +87,7 @@ There are several different parameter patterns:
 + for named symbols, one or more repeats of:
   + where to export to, either:
     + a string, for a "global" export
-    + a scoped value, but taken from the immediate _outer_ scope, not the current one
+    + a scoped value, but taken from the immediate _outer_ scope, not the current one (only really useful in the case that this scope has a value with the same name)
   + value
 + for an exported vector of values:
   + `true`
