@@ -4,7 +4,7 @@ Macros are steps that can be automatically expanded to other steps.
 
 ## Quick Imports Macro
 
-    ['<!>', 'a', 'b', 'string^System.String', '^System.IO.Pipe', '^^i']
+    ['<^_^>', 'a', 'b', 'string^System.String', '^System.IO.Pipe', '^^i']
 
 to
 
