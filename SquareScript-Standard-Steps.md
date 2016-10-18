@@ -17,7 +17,7 @@ A Block can be converted into an equivalent `'...!'` [[Bottom Line Step|SquareSc
 
 ## The Bottom Line
 **Step Name:** `'...!'`  
-**Evaluates to:** Whatever the final (non-comment) parameter evaluates to
+**Evaluates to:** _whatever the final (non-comment) parameter evaluates to_
 
 Similar to the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) in C/C++, the Bottom Line step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
 
