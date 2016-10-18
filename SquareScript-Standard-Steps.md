@@ -326,7 +326,7 @@ A value is *assignable* if it is one of these:
 
 + a scoped name value
 + a [[member/element access|SquareScript-Standard-Steps#memberelement-access]] (on any value, not necessarily an assignable value)
-+ `['stack size']` - must be an integer >= 0. values on the stack will be truncated or padded with `null`s
++ `['.[]', ['stack'], 'length']` - must be an integer >= 0. values on the stack will be truncated or padded with `null`s
 
 ...and also, if it has not (yet) had the `'final'` step applied to it.
 
@@ -461,11 +461,13 @@ Pushes a single value onto the stack.
 
 Pops a single value from the stack.
 
-## Stack Size
-**Step Name:** `'stack size'`  
-**Evaluates to:** the number of values currently on the stack  
+## Stack Object
+`['stack']`
 
-**Parameters:** _(none)_
+## Stack Size
+`['.[]', ['stack'], 'length']`
+
+The total number of values currently on the stack  
 
 ## Call and Push
 **Step Name:** `'push c()'`  
