@@ -153,7 +153,7 @@ Evaluates To: `null`
 Parameters:
 + loop label:
   + a string, to create a scope where this scoped value represents the loop itself
-  + `null`, to not create a scope - this also means you cannot use `break` or `continue` with this loop
+  + `null`, to not create a scope - this also means you cannot use `'break'` or `'continue'` steps with this loop
 + top condition, consulted before every iteration
 + step/block to repeat
 + _(optional)_: bottom condition, consulted after every iteration (default: `true`)
