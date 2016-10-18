@@ -377,6 +377,14 @@ Mark a value as constant, not to change again from its current value (or the new
 **Parameters:**
 + length _(mandatory, fixed)_
 
+## New Object by Constructor
+**Step Name:** `new C()`
+**Evaluates to:** the newly-constructed object
+
+**Parameters:**
++ the constructor function _(must be an actual JavaScript function object, not a SquareScript callable)_
++ the constructor call argument(s)
+
 # Derivation
 
 ## Member/Element Access
