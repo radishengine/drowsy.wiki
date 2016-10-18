@@ -77,11 +77,13 @@ The external import identifier is almost always a string, with one exception: if
 
 ## Export from Scope
 `['<v>', 'return', 5]`  
-`['<v>', true, 1, 2, 3, 4, 5]`
+`['<v>', true, 1, 2, 3, 4, 5]`  
+`['<v>', 1]`  
+`['<v>', 5, true]`
 
 Specifies value(s) that should be available outside of this scope.
 
-There are two different parameter patterns:
+There are several different parameter patterns:
 + for named symbols, one or more repeats of:
   + name (string or a scoped value that will be from the _outer_ scope, not the current scope)
   + value
