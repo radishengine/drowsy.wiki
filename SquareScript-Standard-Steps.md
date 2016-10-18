@@ -278,6 +278,7 @@ Having said that, even in languages where there are multiple kinds of "callable"
 **Parameters:**
 + The object to access. Often a Scoped Value
 + The name or index.
++ _(optional)_ A literal string representing the access type, if it is ambiguous
 
 `['.[]', ['a'], 'field']` represents something like `a.field` in the original syntax.
 
