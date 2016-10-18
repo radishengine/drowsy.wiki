@@ -305,7 +305,7 @@ A value is *assignable* if it is one of these:
 + the value to be assigned
 
 ## Final
-**Step Name:** ``'final'``
+**Step Name:** `'final'`
 
 **Parameters:**
 + assignable value (except `['stack size']`)
@@ -313,14 +313,48 @@ A value is *assignable* if it is one of these:
 
 Mark a value as constant, not to change again from its current value (or the new value, if one is specified via the second parameter). This means the value can no longer be used as an assignable value.
 
-# Operators
+# Allocation
 
-## Logical Not
-**Step Name:** `'!'`  
-**Evaluates to:** `true` or `false`
+## Signed 64-Bit Integer Literal
+**Step Name:** `'i64'`
 
 **Parameters:**
-+ value to be logically negated
++ string literal containing an integer literal, preferably hexadecimal (with `0x` prefix)
+
+## Unsigned 64-Bit Integer Literal
+**Step Name:** `'u64'`
+
+**Parameters:**
++ string literal containing an integer literal, preferably hexadecimal (with `0x` prefix)
+
+## New Generic Object
+**Step Name:** `'new {}'`
+
+**Parameters:** _(none)_
+
+## New Generic Array
+**Step Name:** `'new []'`
+
+**Parameters:**
++ _(optional)_ initial length
+
+## New Typed Array
+**Step Name:**
++ `'new i8[]'`
++ `'new u8[]'`
++ `'new i16[]'`
++ `'new u16[]'`
++ `'new i32[]'`
++ `'new u32[]'`
++ `'new i64[]'`
++ `'new u64[]'`
++ `'new f32[]'`
++ `'new f64[]'`
+
+**Parameters:**
++ length _(mandatory, fixed)_
+
+# Derivation
 
 ## Member/Element Access
 **Step Name:** `'.[]'`
@@ -346,6 +380,13 @@ Secondly, in a C array-access expression, the indexer is always going to be an i
 Finally, with a `*a` pointer dereference there is no actual indexer. Since `'*'` is not a valid C field name, we could use that as the indexer, or alternatively we might use `true` since C has no true boolean type. Either way, we don't need an access-type for pointer dereference either. So all four kinds of access can be represented unambiguously without resorting to specifying an access-type.
 
 <sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- in C, a single-quoted char literal like `'c'` (as opposed to a double-quoted string literal) is essentially just another way to describe an integer, like `30` or `0xFF`.</sub>
+
+## Logical Not
+**Step Name:** `'!'`  
+**Evaluates to:** `true` or `false`
+
+**Parameters:**
++ value to be logically negated
 
 # Stack Operations
 
