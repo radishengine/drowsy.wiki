@@ -1,6 +1,6 @@
 Macros are steps that can be automatically expanded to other steps.
 
-# Scoping-Related
+# Scoping
 
 ## Quick Imports Macro
 
@@ -12,6 +12,17 @@ to
     ['<^>', 'string', 'System.String'],
     ['<^>', 'System.IO.Pipe'],
     ['<^>', 'i', ['i']],
+
+# Control Flow
+
+## Quick Return Macro
+
+    ['return', 0]
+
+to
+
+    ['<v>', true, 0],
+    ['<-'],
 
 # Stack-Related
 
