@@ -100,3 +100,30 @@ Parameter:
 + step to run in context where `['left']` and `['right']` are defined
 
 This macro is a specialization of the Scoped Pop Stack that pops the rightmost two values from the stack, calls them "left" and "right", and executes the given operation in this context.
+
+# Binop
+
+    ['binop', '<SYMBOL>']
+
+to
+
+    ['push', ['...!', ['<pop>','L','R'], ['<SYMBOL>','L','R']]]
+
+# Unop
+
+    ['unop', '<SYMBOL>']
+
+to
+
+    ['push', ['<SYMBOL>', ['pop']]]
+
+# Call Pop
+
+    ['c(<pop>)', ['func'], 3]
+
+to
+
+    ['...!',
+      ['<pop>', 'a1','a2','a3'],
+      ['c()', ['func'], ['a1'],['a2'],['a3']]
+    ]
