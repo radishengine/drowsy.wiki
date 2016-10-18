@@ -101,11 +101,10 @@ The external import identifier is almost always a string, with one exception: if
 
 ## Export from Scope
 `['<v>', 'result', 5]`  
-`['<v>', true, 1, 2, 3, 4, 5]`  
 `['<v>', 1]`  
 `['<v>', 5, true]`
 
-Specifies value(s) that should be available outside of this scope.
+Specifies value(s) that should be exported.
 
 There are several different parameter patterns:
 + for named symbols, one or more repeats of:
@@ -113,14 +112,6 @@ There are several different parameter patterns:
     + a string, for a "global" export
     + a scoped value, but taken from the immediate _outer_ scope, not the current one (only really useful in the case that this scope has a value with the same name)
   + value
-+ for an exported vector of values:
-  + `true`
-  + (any number of values)
-+ for an exported vector of values popped from the stack:
-  + the number of values to pop
-  + _optional:_ whether to reverse the order. (note: if specified this must be a literal boolean value, not an expression that resolves to a boolean value)
-    + `true`: stack top is the first exported value
-    + `false`: stack top is the last exported value _(default)_
 
 # Program Flow
 
@@ -167,9 +158,15 @@ to
 An unconditional jump to the given [[label|SquareScript-Standard-Steps#position-label]], which must exist or it is a syntax error.
 
 ## Exit Point
-`['<-']`
+**Step Name:** `'<-'`
+**Evaluates to:** _(never returns)_
 
-Indicates that program flow should exit here. Any return values should have been previously exported. If there is a step immediately after this one, and it is not a position label, it will be unreachable.
+**Parameters:**
++ Return value(s). May be none (for a "void" type)
+
+When returning values from the stack, particularly multiple values, it may be more convenient to use the [[Pop and Exit|SquareScript-Standard-Steps#pop-and-exit]] step, `'<- pop'`.
+
+If there is a step immediately after this one, and it is not a position label, it will be unreachable.
 
 ## If-Then-Else
 **Step Name:** `'?'`  
@@ -322,3 +319,11 @@ Pops a single value from the stack.
 + the call argument(s), if any
 
 Unlike [[Call and Return|SquareScript-Standard-Steps#call-and-return]], this step pushes the return value(s) from the function call onto the stack. This function is necessary for calling functions with multiple return values.
+
+## Pop and Exit
+**Step Name:** `'<- pop'`  
+**Evaluates to:** _(never returns)_
+
+**Parameters:**
++ _(optional)_ the number of return values to pop from the stack (default: 1)
++ _(optional)_ multiple value ordering flag: `true` to return the stack top first, `false` to return it last (default: `false`)
