@@ -137,6 +137,28 @@ If the label is a number, the actual numerical value has no special significance
 
 A position label can be made into an **execution entry point** by using a scoped value, and exporting it.
 
+## Callable Block
+*Step Name:* `'c():'`
+*Evaluates To:* callable object to be exported and/or used in `'c()'` and `'push c()'` steps
+
+**Parameters:**
++ the function body as a block/step
+
+### Callable Block: Flattened
+
+    ['set', ['myfunc'], ['c()', [
+      ['<-']
+    ]]]
+
+to
+
+    ['->', '__END'],
+    ['@:', ['myfunc']],
+    ['<-'],
+    ['@:', '__END'],
+
+Where `'__END'` represent an automatically-generated jump label that will be guaranteed in practice not to conflict with any others.
+
 ## Jump
 `['->@', 'myLabel']`  
 `['->@', 12345]`  
