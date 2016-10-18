@@ -6,7 +6,7 @@ A Block can be thought of as a kind of step that:
 + only allows steps to be its parameters, not literal values like `true` or `7`
 + always evaluates to `null`
 
-A block can be converted into an equivalent `'...!'` [[Bottom Line step|SquareScript Standard Steps#the-bottom-line]] by inserting the step name and appending `null` as a final value.
+A block can be converted into an equivalent `'...!'` [[Bottom Line step|SquareScript Standard Steps#the-bottom-line]] by inserting the step name, and appending `null` as a final value.
 
 ## Comment
 
