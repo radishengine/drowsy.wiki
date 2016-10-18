@@ -27,15 +27,6 @@ to
 
 If the scoped name parameter is not given, this is effectively identical to a `'c():'` step.
 
-## Quick Return Macro
-
-    ['return', 0]
-
-to
-
-    ['<v>', true, 0],
-    ['<-'],
-
 # Stack-Related
 
 ## Scoped Stack Pop Macro
