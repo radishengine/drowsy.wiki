@@ -17,7 +17,7 @@ A Block can be converted into an equivalent `'...!'` [[Bottom Line Step|SquareSc
 
 ## The Bottom Line
 **Step Name:** `'...!'`  
-**Evaluates to:** _whatever the final (non-comment) parameter evaluates to_
+**Evaluates to:** whatever the final evaluated parameter was.
 
 Similar to the [comma operator](https://en.wikipedia.org/wiki/Comma_operator) in C/C++, the Bottom Line step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
 
@@ -32,7 +32,9 @@ Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as exp
 ## Open Scope
 **Step Name:** `'< >'`  
 **Evaluates to:** `null`  
-**Parameters:** scoped value name string(s)
+
+**Parameters:**
++ _(one or more)_ string: scoped value name
 
 A scope defines one or more named values that exist until either the end of the block, or a `</>` end scope step within the same block. These values can be referred to by using their name as a step name.
 
@@ -55,7 +57,8 @@ For example:
 
 ## Close Scope
 **Step Name:** `'</>'`  
-**Evaluates to:** `null`  
+**Evaluates to:** `null`
+
 **Parameters:** _(none)_
 
 All scopes are usually removed at the end of the block that the `< >` step was defined in. You can use this step instead to force the end of one or more scopes.
@@ -76,7 +79,8 @@ For example (as equivalent to the example in "Scope"):
     }
 
 ## Import to Scope
-**Step Name:** `'<^>'`  
+**Step Name:** `'<^>'`
+
 **Parameters:**
 + string: scoped value name
 + _(optional)_ external import identifier, if it is different from the scoped value name
@@ -147,8 +151,8 @@ Indicates that program flow should exit here. Any return values should have been
 
 ## If-Then-Else
 **Step Name:** `'?'`  
-**Evaluates to:** _if any condition is true, and the corresponding clause is a step,
-the result of evaluating that step. Otherwise,_ `null`  
+**Evaluates to:** same as the successful clause, or `null` if all failed
+
 **Parameters:**
 + _primary "if" clause:_
  + non-block expression
@@ -167,11 +171,12 @@ An example of the simplest form:
 
 ## Loop
 **Step Name:** `'?*'`  
-**Evaluates to:** `null`  
+**Evaluates to:** `null`
+
 **Parameters:**
 + loop label:
   + a string, to create a scope where this scoped value represents the loop itself
-  + `null`, to not create a scope - this also means you cannot use `'break'` or `'continue'` steps with this loop
+  + `null`, to not create a scope - this also means you cannot `'break'` or `'continue'` this loop
 + top condition, consulted before every iteration
 + step/block to repeat
 + _(optional)_: bottom condition, consulted after every iteration (default: `true`)
@@ -216,11 +221,11 @@ Jump to the bottom condition of an enclosing loop that must have been given a sc
 
 ## Call and Return
 **Step Name:** `'c()'`  
-**Evaluates to:** _(the return value, or_ `null` _if there was no return value)_  
+**Evaluates to:** the return value, or `null`
 
 **Parameters:**
 + the function to call
-+ parameter(s)
++ the call argument(s), if any
 
 If the function returns multiple values, all but the first will be lost. Use [[Call and Push|SquareScript-Standard-Steps#call-and-push]] to retain them all.
 
@@ -236,19 +241,19 @@ Some languages may require specialized variants. For example in Lua, `a.b()` is 
 
 Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any kind of call, so long as it can always be unambiguously deduced in practice.
 
-# Logical Operators
+# Operators
 
 ## Logical Not
 **Step Name:** `'!'`  
 **Evaluates to:** `true` or `false`
 
-Parameters:
-+ expression to be logically negated
+**Parameters:**
++ value to be logically negated
 
 ## Member/Element Access
 **Step Name:** `'.[]'`
 
-Parameters:
+**Parameters:**
 + The object to access. Often a Scoped Value
 + The name or index.
 
@@ -286,10 +291,10 @@ Pops a single value from the stack.
 
 ## Call and Push
 **Step Name:** `'push c()'`  
-**Evaluates to:** _the number of values pushed_  
+**Evaluates to:** the number of values pushed (may be zero)
 
 **Parameters:**
 + the function to call
-+ call parameter(s)
++ the call argument(s), if any
 
-Unlike [[Call and Return|SquareScript-StandardSteps#call-and-return]], this step pushes the return value(s) from the function call onto the stack. This function is necessary for calling functions with multiple return values. For a "void" function, there will be zero values pushed.
+Unlike [[Call and Return|SquareScript-StandardSteps#call-and-return]], this step pushes the return value(s) from the function call onto the stack. This function is necessary for calling functions with multiple return values.
