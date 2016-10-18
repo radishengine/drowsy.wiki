@@ -1,6 +1,6 @@
 ### What is SquareScript?
 
-SquareScript is a domain-specific language based on JavaScript Arrays. It is designed to be JSON-compatible.
+SquareScript is a simplistic language based on JavaScript Arrays, intended as a common target for code in other languages to be transformed to before running as interpreted code. It is designed to be JSON-compatible.
 
 There are two fundamental elements of SquareScript:
 + *Step*: An array where the first element is a string (the instruction name of the step), followed by zero or more parameter values, each of which are one of the following:
