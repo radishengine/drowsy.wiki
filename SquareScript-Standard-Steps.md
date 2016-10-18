@@ -490,7 +490,7 @@ Unlike [[Call and Return|SquareScript-Standard-Steps#call-and-return]], this ste
 A stack-based variant of the [[Exit Point|SquareScript Standard Steps#exit-point]] step.
 
 ## Pop to Array
-**Step Name:** `'pop []'`
+**Step Name:** `'pop []'`  
 **Evaluates to:** a new generic array 
 
 **Parameters:**
