@@ -279,11 +279,18 @@ Having said that, even in languages where there are multiple kinds of "callable"
 
 `['.[]', ['a'], 'field']` represents something like `a.field` in the original syntax.
 
-"Something like," in part because the exact original syntax may be different, but also because it is appropriate for `.[]` to be used for multiple kinds of member/element access, as long as it is unambiguous in practice. For example, in C syntax, `a->field` is used instead of `a.field` when `a` is a pointer type, so you might think there should be a specialized step for `->` too. But since `a.field` is always invalid for a pointer type, there is no ambiguity in using `.[]` to cover both cases.
+Note that the access type is expected to only be specified if it is ambiguous. To give an example, let's look at plain C, and the various ways you can make an access on value `a`:
 
-Similarly, a C "array-like" access (`arr[0]` or `arr[elementIndex]`) can always be automatically differentiated from a "field-like" access (`a.field`, `a->field`) by examining what the indexer is: it will always be a string for "field-like" access, and never a string for "array-like" (i.e. `a["string"]` isn't valid C<sup>[1]</sup>).
++ `a.field` (struct field access)
++ `a->field` (struct pointer field access)
++ `a[0]` (array access)
++ `*a` (pointer dereference)
 
-It varies from language to language. For example in Lua, `a.field` and `a["field"]` are exactly equivalent, but in C# they mean completely different things.
+It might be tempting, looking at this list, to assume it's going to be necessary to use a series of access-type strings (maybe `'.'`, `'->'`, `'[]'` and `'*'`). Well, first of all, if `a` is a pointer then `a.field` is never valid, and if `a` is *not* a pointer, `a->field` is never valid. Since we expect to always have the information about whether or not `a` is a pointer-type, there's actually no ambiguity between these two cases, so they do not need separate access-type strings.
+
+Secondly, in a C array-access expression, the indexer is always going to be an integer or an expression that resolves to an integer. If you try to do `a["string"]` in C, the code won't compile<sup>[1]</sup>. So, we can automatically disambiguate between field access like `a.field` and `a->field` (where the indexer will be a string literal) and an array access (where the indexer will never be a string literal).
+
+Finally, with a `*a` pointer dereference there is no actual indexer. Since `'*'` is not a valid C field name, we could use that as the indexer, or alternatively we might use `true` since C has no true boolean type. Either way, we don't need an access-type for pointer dereference either. So all four kinds of access can be represented unambiguously without resorting to specifying an access-type.
 
 <sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- in C, a single-quoted char literal like `'c'` (as opposed to a double-quoted string literal) is essentially just another way to describe an integer, like `30` or `0xFF`.</sub>
 
