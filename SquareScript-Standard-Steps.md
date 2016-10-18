@@ -39,9 +39,13 @@ Normally, all steps must evaluate their parameters in order, from first to last.
 **Step Name:** `'--8<--'`  
 **Evaluates to:** `null`
 
-The parameters of an detached step are run in their own context, independently of the rest of the code. The next step continues immediately.
+The parameters of a detached step are run in their own isolated context, independent from the rest of the program. The next step in the calling code continues immediately.
 
-The detached steps automatically have their own scope which will only contain values from the outer scope if they have been marked `'final'`. One exception to this is if the very first detached step is a `'< >'` open-scope step, the `'<^>'` import-to-scope steps immediately following it may pull in copies of values from the outer scope. Otherwise, it is a syntax error for detached steps to refer to non-final scoped values from the outer scope.
+The detached context includes its own scope, which by default will only contain values from the outer scope if they have been marked `'final'`. One exception to this is if the very first detached step is a `'< >'` open-scope step, the `'<^>'` import-to-scope steps immediately following it may pull in copies of values from the outer scope. Otherwise, it is a syntax error for detached steps to refer to non-final scoped values from the outer scope (including trying to export out to them, via a `'<v>'` step).
+
+Inside a detached scope, you can only use scoped variables for jump labels (not string literals or number literals). This means it is impossible to jump/call into a detached context, but not out of it.
+
+The detached context also has its own stack, and if the detached context exits with `<-` the return value(s) don't go anywhere.
 
 # Scoping
 
