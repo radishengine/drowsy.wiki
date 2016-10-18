@@ -25,7 +25,7 @@ This is mostly useful for things like macros, where you want to create something
 
     ['...!', ['< >','imported.thing'], ['<^>','imported.thing'], ['imported.thing']]
 
-Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as expressions instead of block steps, which is odd but not actually invalid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but this may be a helpful starting point.
+Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as expressions instead of block steps, which is odd but not invalid. In any actual situation where you might want to use this, it seems like it would make more sense to bubble the import up to a containing block, but this may be a helpful starting point.
 
 # Scoping
 
