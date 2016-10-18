@@ -122,18 +122,15 @@ The external import identifier is almost always a string, with one exception: if
     ['output', ['a']], // output: 10
 
 ## Export from Scope
-`['<v>', 'result', 5]`  
-`['<v>', 1]`  
-`['<v>', 5, true]`
+**Step Name:** `'<v>'`  
+**Evaluates to:** `null`
 
-Specifies value(s) that should be exported.
-
-There are several different parameter patterns:
-+ for named symbols, one or more repeats of:
-  + where to export to, either:
-    + a string, for a "global" export
-    + a scoped value, but taken from the immediate _outer_ scope, not the current one (only really useful in the case that this scope has a value with the same name)
-  + value
+**Parameters:**
++ either:
+  + a string, for a "global" export
+  + a scoped value reference, but taken from the immediate _outer_ scope, not the current one.  
+This is only useful in the case that the current scope has a value with the same name as one in the outer scope, otherwise you could just assign to it.
++ the value to export
 
 # Program Flow
 
