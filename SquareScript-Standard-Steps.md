@@ -165,7 +165,7 @@ An example of the simplest form:
       /* steps to run if (some-expression) evaluates to true */
     ]]
 
-## Repeat
+## Loop
 **Step Name:** `'?*'`  
 **Evaluates to:** `null`  
 **Parameters:**
@@ -188,7 +188,7 @@ Example of a loop like "do {...} while (some-expression)":
       /* steps to be executed until (some-expression) does not evaluate to true */
     ], ['some-expression']]
 
-## Break
+## Break Loop
 `["break", ["loop"]]`
 
 Breaks an enclosing loop that must have been given a scoped name (i.e. the first parameter of `'?*'` is not `null`) and the sole parameter is a reference to this scoped value.
@@ -201,7 +201,7 @@ Breaks an enclosing loop that must have been given a scoped name (i.e. the first
       */
     ]]
 
-## Continue
+## Continue Loop
 `["continue", ["loop"]]`
 
 Jump to the bottom condition of an enclosing loop that must have been given a scoped name (i.e. the first parameter of `'?*'` is not `null`) and the sole parameter is a reference to this scoped value.
@@ -213,6 +213,26 @@ Jump to the bottom condition of an enclosing loop that must have been given a sc
         unless (some-other-expression) also evaluates to true, in this particular iteration
       */
     ]]
+
+## Call and Return
+**Step Name:** `'c()'`  
+**Evaluates to:** _(the return value, or_ `null` _if there was no return value)_  
+
+**Parameters:**
++ the function to call
++ parameter(s)
+
+Some languages may require specialized variants. For example in Lua, `a.b()` is different from `a:b()` (the method call syntax), so these could (for example) translate to:
+
+    ['c()', ['.[]', ['a'], 'b']]
+
+...and:
+
+    [':c()', ['.[]', ['a'], 'b']]`
+
+...respectively (where `':c()'` would be a **non-standard** step type, specifically for Lua method calls).
+
+Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any kind of call, so long as it can always be unambiguously deduced in practice.
 
 # Logical Operators
 
@@ -240,25 +260,6 @@ It varies from language to language. For example in Lua, `a.field` and `a["field
 
 <sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- in C, a single-quoted char literal like `'c'` (as opposed to a double-quoted string literal) is essentially just another way to describe an integer, like `30` or `0xFF`.</sub>
 
-## Function Call
-**Step Name:** `'c()'`  
-**Evaluates to:** _(the return value, or_ `null` _if is a "void" function)_  
-**Parameters:**
-+ the function to call
-+ parameter(s)
-
-Some languages may require specialized variants. For example in Lua, `a.b()` is different from `a:b()` (the method call syntax), so these could (for example) translate to:
-
-    ['c()', ['.[]', ['a'], 'b']]
-
-...and:
-
-    [':c()', ['.[]', ['a'], 'b']]`
-
-...respectively (where `':c()'` would be a **non-standard** step type, specifically for Lua method calls).
-
-Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any kind of call, so long as it can always be unambiguously deduced in practice.
-
 # Stack Operations
 
 ## Stack Push
@@ -275,3 +276,18 @@ Pushes a single value onto the stack.
 **Parameters:** _(none)_
 
 Pops a single value from the stack.
+
+## Stack Size
+**Step Name:** `'stack size'`
+**Evaluates to:** the number of values currently on the stack
+**Parameters:** _(none)_
+
+## Call and Push
+**Step Name:** `'push c()'`  
+**Evaluates to:** _the number of values pushed_  
+
+**Parameters:**
++ the function to call
++ call parameter(s)
+
+Unlike Call and Return, this step pushes the return value(s) from the function call onto the stack. This function is necessary for calling functions with multiple return values. For a "void" function, there will be zero values pushed.
