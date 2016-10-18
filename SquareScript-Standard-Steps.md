@@ -34,7 +34,7 @@ Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as par
 **Evaluates to:** `null`  
 
 **Parameters:**
-+ _(one or more)_ string: scoped value name
++ one or more scoped value name strings
 
 A scope defines one or more named values that exist until either the end of the block, or a `</>` end scope step within the same block. These values can be referred to by using their name as a step name.
 
