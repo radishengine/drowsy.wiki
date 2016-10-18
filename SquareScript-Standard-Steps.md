@@ -129,7 +129,7 @@ The external import identifier is almost always a string, with one exception: if
 + either:
   + a string, for a "global" export
   + a scoped value reference, but taken from the immediate _outer_ scope, not the current one.  
-This is only useful in the case that the current scope has a value with the same name as one in the outer scope, otherwise you could just assign to it.
+This is only useful in the case that the current scope has a value with the same name as one in the outer scope, otherwise you could just assign to it with `'set'`.
 + the value to export
 
 # Program Flow
