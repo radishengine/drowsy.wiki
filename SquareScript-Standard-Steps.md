@@ -76,7 +76,7 @@ The external import identifier is almost always a string, with one exception: if
     ['output', ['a']], // output: 10
 
 ## Export from Scope
-`['<v>', 'return', 5]`  
+`['<v>', 'result', 5]`  
 `['<v>', true, 1, 2, 3, 4, 5]`  
 `['<v>', 1]`  
 `['<v>', 5, true]`
