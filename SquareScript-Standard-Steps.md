@@ -1,4 +1,20 @@
 
+## Block
+
+A Block can be thought of as a kind of step that:
++ uniquely, has no name string
++ all of its parameters must be steps/blocks
++ always evaluates to `null`
+
+A block can be converted into an equivalent `'...!'` [[Bottom Line step|SquareScript Standard Steps#the-bottom-line]] by inserting the step name and appending `null` as a final value.
+
+## Comment
+
+Step Name: `''`  
+Evaluates to: `null`
+
+The parameters of a Comment step are not evaluated, and should be ignored by automated processing.
+
 # Scoping
 
 ## Open Scope
@@ -208,14 +224,6 @@ Evaluates to: `true` or `false`
 Parameters:
 + expression to be logically negated
 
-## Ignore Me
-
-Step Name: `''`  
-Evaluates to: `null`
-
-Its parameters are not evaluated and should be ignored by automated processing.
-
-
 ## Member/Element Access
 
 Step Name: `'.[]'`
@@ -255,14 +263,14 @@ Some languages may require specialized variants. For example in Lua, `a.b()` is 
 
 Having said that, even in languages where there are multiple kinds of "callable", it is appropriate to use `c()` for any kind of call, so long as it can always be unambiguously deduced in practice.
 
-## The Discardotron
+## The Bottom Line
 
 Step Name: `'...!'`  
 Evaluates to: _(Whatever the final parameter evaluates to)_
 
-Similar to the "comma operator" in C, this step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
+Similar to the "comma operator" in C, the Bottom Line step evaluates each parameter, discarding each value until the last one, and then this final value is the overall result of the step.
 
-This is rarely useful, but one possible use-case is self-contained imports:
+This is mostly useful for things like macros, but one possible use-case is self-contained imports:
 
     ['...!', ['< >','imported.thing'], ['<^>','imported.thing'], ['imported.thing']]
 
