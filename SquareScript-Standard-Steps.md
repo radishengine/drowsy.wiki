@@ -403,7 +403,7 @@ Mark a value as constant, not to change again from its current value (or the new
 + the struct constructor function (must fulfill the *constraint* for a struct constructor)
 
 ## New Struct Array
-**Step Name:* `'new struct[]'`
+**Step Name:** `'new struct[]'`  
 **Evaluates to:** the new array
 
 **Parameters:**
