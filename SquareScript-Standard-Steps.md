@@ -149,6 +149,10 @@ At its simplest, this is a string like `'u8'` which specifies that the value mus
 
 TODO: more complex
 
++ `0`: is a number (of no particular type)
++ `''`: is a string
++ `true`: is a boolean
+
 ## Get Scope Object
 **Step Name:** `'<this>'`
 
