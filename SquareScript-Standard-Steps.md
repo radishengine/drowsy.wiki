@@ -82,12 +82,17 @@ The external import identifier is almost always a string, with one exception: if
 Specifies value(s) that should be available outside of this scope.
 
 There are two different parameter patterns:
-+ for named symbols, one or more of:
++ for named symbols, one or more repeats of:
   + name (string or a scoped value that will be from the _outer_ scope, not the current scope)
   + value
 + for an exported vector of values:
   + `true`
-  + any number of values
+  + (any number of values)
++ for an exported vector of values popped from the stack:
+  + the number of values to pop
+  + _optional:_ whether to reverse the order. (note: if specified this must be a literal boolean value, not an expression that resolves to a boolean value)
+    + `true`: stack top is the first exported value
+    + `false`: stack top is the last exported value _(default)_
 
 # Program Flow
 
