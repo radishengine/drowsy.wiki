@@ -33,7 +33,7 @@ Here [[scoping steps|SquareScript-Standard-Steps#scoping]] are being used as par
 **Step Name:** `'#?!'`  
 **Evaluates to:** `null`
 
-Normally, all steps must evaluate their parameters in order, from first to last. An Orderless step evaluates each of its parameters in undefined order, but must evaluate all of them, before the next step is run.
+Normally, all steps must evaluate their parameters in order, from first to last. The Orderless step is unique in that it evaluates its parameters in undefined order, but must evaluate all of them, before the next step is run.
 
 ## Detached
 **Step Name:** `'--8<--'`  
