@@ -1,4 +1,80 @@
 
+# Scoping
+
+## Open Scope
+
+Step Name: `'< >'`  
+Evaluates to: `null`
+
+Parameters:
++ _one or more of_:
+  + name string
+
+A scope defines one or more named values that exist until either the end of the block, or a `</>` end scope step within the same block. These values can be referred to by using their name as a step name.
+
+An inner scope can hide the names in an outer block.
+
+For example:
+
+    [
+      ['< >', 'A'],
+      ['set', ['A'], 10],
+      [
+        ['< >', 'A', 'B', 'C'],
+        ['set', ['A'], 3],
+        ['set', ['B'], 4],
+        ['set', ['C'], 5],
+        ['output', ['A']] // output: 3
+      ],
+      ['output', ['A']] // output: 10
+    ]
+
+## Close Scope
+
+Step Name: `'</>'`  
+Evaluates to: `null`
+
+Parameters: _(none)_
+
+All scopes are usually removed at the end of the block that the `< >` step was defined in. You can use this step instead to force the end of one or more scopes.
+
+For example (as equivalent to the example in "Scope"):
+
+    [
+      ['< >', 'A'],
+      ['set', ['A'], 10],
+      ['< >', 'A', 'B', 'C'],
+      ['set', ['A'], 3],
+      ['set', ['B'], 4],
+      ['set', ['C'], 5],
+      ['output', ['A']] // output: 3
+      ['</>'],
+      ['output', ['A']] // output: 10
+      ['</>'],
+    }
+
+## Import to Scope
+
+Step Name: `'<^>'`
+
+Parameters:
++ string: scoped value name
++ _(optional)_ external import identifier, if it is different from the scoped value name
+
+Import to Scope steps must only appear immediately after a Scope step, and the scoped value name must be present in that previous step.
+
+The external import identifier is almost always a string, with one exception: if it is of the form `['outerName']`, then the value is imported from the outer scope (it must exist there, or it is a syntax error), not from a completely external source. This is useful in the event that you want to make a local copy of an outer scope variable, i.e. one with both the same name and the same value as the outer scope variable, but that you can also replace without also clobbering the one in the outer scope.
+
+    ['< >', 'a'],
+    ['set', 'a', 10],
+    ['< >', 'a'],
+    ['<^>', 'a', ['a']],
+    ['output', ['a']], // output: 10
+    ['set', ['a'], 5000],
+    ['output', ['a']], // output: 5000
+    ['</>'],
+    ['output', ['a']], // output: 10
+
 # Code Flow Operations
 
 ## Position Label
@@ -74,81 +150,6 @@ Evaluates to: `null`
 
 Its parameters are not evaluated and should be ignored by automated processing.
 
-# Scope Operations
-
-## Scope
-
-Step Name: `'< >'`  
-Evaluates to: `null`
-
-Parameters:
-+ _one or more of_:
-  + name string
-
-A scope defines one or more named values that exist until either the end of the block, or a `</>` end scope step within the same block. These values can be referred to by using their name as a step name.
-
-An inner scope can hide the names in an outer block.
-
-For example:
-
-    [
-      ['< >', 'A'],
-      ['set', ['A'], 10],
-      [
-        ['< >', 'A', 'B', 'C'],
-        ['set', ['A'], 3],
-        ['set', ['B'], 4],
-        ['set', ['C'], 5],
-        ['output', ['A']] // output: 3
-      ],
-      ['output', ['A']] // output: 10
-    ]
-
-## Import to Scope
-
-Step Name: `'<^>'`
-
-Parameters:
-+ string: scoped value name
-+ _(optional)_ external import identifier, if it is different from the scoped value name
-
-Import to Scope steps must only appear immediately after a Scope step, and the scoped value name must be present in that previous step.
-
-The external import identifier is almost always a string, with one exception: if it is of the form `['outerName']`, then the value is imported from the outer scope (it must exist there, or it is a syntax error), not from a completely external source. This is useful in the event that you want to make a local copy of an outer scope variable, i.e. one with both the same name and the same value as the outer scope variable, but that you can also replace without also clobbering the one in the outer scope.
-
-    ['< >', 'a'],
-    ['set', 'a', 10],
-    ['< >', 'a'],
-    ['<^>', 'a', ['a']],
-    ['output', ['a']], // output: 10
-    ['set', ['a'], 5000],
-    ['output', ['a']], // output: 5000
-    ['</>'],
-    ['output', ['a']], // output: 10
-
-## End Scope
-
-Step Name: `'</>'`  
-Evaluates to: `null`
-
-Parameters: _(none)_
-
-All scopes are usually removed at the end of the block that the `< >` step was defined in. You can use this step instead to force the end of one or more scopes.
-
-For example (as equivalent to the example in "Scope"):
-
-    [
-      ['< >', 'A'],
-      ['set', ['A'], 10],
-      ['< >', 'A', 'B', 'C'],
-      ['set', ['A'], 3],
-      ['set', ['B'], 4],
-      ['set', ['C'], 5],
-      ['output', ['A']] // output: 3
-      ['</>'],
-      ['output', ['A']] // output: 10
-      ['</>'],
-    }
 
 ## Member/Element Access
 
