@@ -1,6 +1,6 @@
 ### What is SquareScript?
 
-SquareScript is a simplistic mini-language intended as a common target for code in other languages to be transformed into, before running as interpreted code.
+SquareScript is a simplistic mini-language, intended as a common target for transforming various other languages into a manageable form that can then (hopefully) be executed via a SquareScript interpreter.
 
 SquareScript syntax is based on JavaScript Arrays. It is designed to be JSON-compatible.
 
