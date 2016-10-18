@@ -8,10 +8,12 @@ The Comment Step is unique in that it genuinely does not resolve to any value, s
 The parameter(s) of a Comment step are not evaluated or checked in any way, and should be ignored by automated processing, unless delving into comments is a deliberate part of it.
 
 ## Block
-A Block can be thought of as a kind of step that:
+A Block can be thought of as a kind of Step, that:
 + uniquely, has no name string
 + only allows steps to be its parameters (not literal values like `true` or `7`)
 + always evaluates to `null`
+
+...but then again, maybe it is better to think of Blocks and Steps as separate entities instead of one being a sub-type of the other. Go with whatever perspective works best for you.
 
 A Block can be converted into an equivalent `'...!'` [[Bottom Line Step|SquareScript Standard Steps#the-bottom-line]] by adding in the step name, and appending `null` as a final value.
 
