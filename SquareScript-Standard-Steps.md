@@ -1,19 +1,19 @@
 
-## Block
+## Comment
+Step Name: `''`  
+`['', 'this is a comment']`
 
+The Comment Step is unique in that it genuinely does not resolve to any value, so if a comment is added between two items in a value list, the final value list is exactly the same as if there had been no comment. This is unlike any other step that "does not resolve to a value", but would still add a `null` to the value list in this example.
+
+The parameters of a Comment step are not evaluated, and should be ignored by automated processing, unless comment modification is a deliberate part of it.
+
+## Block
 A Block can be thought of as a kind of step that:
 + uniquely, has no name string
-+ only allows steps to be its parameters, not literal values like `true` or `7`
++ only allows steps to be its parameters (not literal values like `true` or `7`)
 + always evaluates to `null`
 
-A block can be converted into an equivalent `'...!'` [[Bottom Line step|SquareScript Standard Steps#the-bottom-line]] by adding in the step name, and appending `null` as a final value.
-
-## Comment
-
-Step Name: `''`  
-Evaluates to: `null`
-
-The parameters of a Comment step are not evaluated, and should be ignored by automated processing.
+A Block can be converted into an equivalent `'...!'` [[Bottom Line Step|SquareScript Standard Steps#the-bottom-line]] by adding in the step name, and appending `null` as a final value.
 
 ## The Bottom Line
 
