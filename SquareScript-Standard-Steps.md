@@ -493,6 +493,8 @@ These are identical to the JavaScript operators (except `//` which is the same a
 + arithmetic right shift: `'i32>>'`, `'u32>>'`
 + logical right shift (unsigned): `'i32>>>'`, `'u32>>>'`
 
+For 8-bit and 16-bit versions, you can just cast the result, including the generic multiply.
+
 ## 64-bit Integer Math Operations
 + add: `'i64+'`, `'u64+'`
 + subtract/unary minus: `'i64-'`, `'u64-'`
