@@ -54,7 +54,7 @@ A SquareScript step is **normalized** when the following is true:
   + ...all normalized SquareScript steps (including the case where there are none)
   + ...a String (this is the _Step Name_), followed by zero, one or more of the following (the _Step Parameters_):
     + a String/Number/Boolean/`null` literal value  
-(`undefined` and `NaN` are **not** allowed, for JSON compatibility)
+(**not** allowed, for JSON compatibility: `undefined`, `NaN`, `Infinity`, `-Infinity`)
     + a normalized SquareScript step
 + The Step Name cannot be the name of a registered Macro.
 + The Array must have been **frozen** with Object.freeze().
