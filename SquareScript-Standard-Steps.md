@@ -450,6 +450,31 @@ Finally, with a `*a` pointer dereference there is no actual indexer. Since `'*'`
 **Parameters:**
 + value to be logically negated
 
+## Add/Concatenate
+**Step Name:** `+`  
+**Evaluates to:** number or string
+
+**Parameters:**
++ any number of values (usually 2)
+
+Exactly the same semantics as the JavaScript `+` operator, including use of `.toString()`, `.valueOf()` etc.
+
+If there is only 1 value, cast the value to a number (or `NaN` if impossible to do so).
+
+## Numerical Add
+**Step Name:** `0+` 
+**Evaluates to:** number or `NaN`
+
+Like the JavaScript `+` operator except the result must be a number, so `NaN` if any of the values are not numbers (or have a relevant `.valueOf()` method).
+
+## String Concatenate
+**Step Name:** `s+`
+**Evalutes to:** string
+
+Like the JavaScript `+` operator if both sides are coerced to strings so it must be a string concatenation, not a numerical addition.
+
+If only one value, cast the value to a string.
+
 # Stack Operations
 
 ## Stack Push
