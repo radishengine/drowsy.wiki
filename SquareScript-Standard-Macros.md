@@ -13,6 +13,14 @@ to
     ['<^>', 'System.IO.Pipe'],
     ['<^>', 'i', ['i']],
 
+## Member Constraint
+
+    ['<:>.[]', 'u8', ['target'], 'byteField']
+
+to
+
+    ['<:>', 'u8', ['.[]', ['target'], 'byteField']]
+
 # Program Flow
 
 ## Named Function
