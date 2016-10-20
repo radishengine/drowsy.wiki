@@ -483,8 +483,8 @@ These are identical to the JavaScript operators (except `//` which is the same a
 + multiply: `'*'`
 
 ## 32-bit Integer Math Operations
+**Note:** For add, subtract, modulus and divide you can use the generic operator and then cast the result. Multiply, however, will not get the correct "purist's" result in the edge-case of a massively overflowing (or underflowing) result, which is why it is included here.
 + multiply: `'i32*'`, `'u32*'`  
-**Note:** It is necessary to use this instead of generic multiply `'*'` and then casting the result if you want to have correct semantics for massively overflowing (or underflowing) multiplications.
 + bitwise and: `'i32&'`, `'u32&'`
 + bitwise or: `'i32|'`, `'u32|'`
 + bitwise xor: `'i32^'`, `'u32^'`
