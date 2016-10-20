@@ -9,6 +9,7 @@
 + `bmp` [[➜|BMP]] `image/bmp`
 + `brush` [[➜|ILBM]] `multipart/x-fourcc; expect=ilbm`
 + `class` [[➜|Compiled Java Class]] `application/x-java-class`
++ `dls` [[➜|Downloadable Sounds]] `multipart/x-fourcc; expect=downloadable-sounds`
 + `doc` [[➜|Ambiguous DOC]] `application/x-whats-up-doc`
 + `dsk` [[➜|Ambiguous Disk]] `volume/disk`
 + `exe` [[➜|Ambiguous EXE]] `application/x-exe-ambiguous`
