@@ -136,8 +136,8 @@ This is only useful in the case that the current scope has a value with the same
 **Step Name:** `'<:>'`
 
 **Parameters:**
-+ a constrainable value reference
 + a constraint specifier
++ a constrainable value reference
 
 Constraints are most useful for ensuring that an imported object fulfills an expected contract (for example, a class definition includes the right methods that we are going to want to call).
 
@@ -147,7 +147,7 @@ Constraints are most useful for ensuring that an imported object fulfills an exp
 If the indexer is `0`, this stands in for "any integer". If the indexer is the empty string `''`, this stands in for "any string".
 
 ### Constraints
-At its simplest, this is a string like `'u8'` which specifies that the value must be and remain an unsigned 8-bit integer.
+At its simplest, this is a string like `'u8'` which specifies that the value is and must remain an unsigned 8-bit integer.
 
 TODO: more complex
 
