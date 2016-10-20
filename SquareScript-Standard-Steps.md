@@ -141,6 +141,9 @@ This is only useful in the case that the current scope has a value with the same
 + a constraint specifier
 + a constrainable value reference
 
+**See Standard Macros:**
++ [[Member Constraint|SquareScript Standard Macros#member-constraint]]
+
 Constraints are most useful for ensuring that an imported object fulfills an expected contract (for example, a class definition includes the right methods that we are going to want to call).
 
 ### Constrainable Value References
@@ -153,9 +156,10 @@ At its simplest, this is a string like `'u8'` which specifies that the value is 
 
 TODO: more complex
 
-+ `0`: is a number (of no particular type)
-+ `''`: is a string
-+ `true`: is a boolean
++ `0.5`: a floating-point number (while not technically specified, can be assumed to be 64-bit double)
++ `0`: an integer (of no particular bit width or signedness)
++ `''`: a string (of no particular charset)
++ `true`: a boolean
 
 `'struct'` is a special constraint. It means the value must be a JavaScript constructor function that:
 + takes three parameters: `buffer` (ArrayBuffer), `byteOffset` (number), `byteLength` (number)
