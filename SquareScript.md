@@ -23,19 +23,18 @@ You can tell the difference between a step or a block using:
       // it's a block
     }
 
-## Normalization
+# Normalization
 
-### Document Normalization
+## Document Normalization
 A SquareScript document is **normalized** when the following is true:
 + The document is not JSON-encoded text, but an actual value object
 + The root of the document is a Step that has been normalized in the context of a scope-stack, initially containing a single empty scope-definition object.
 
-### Step Normalization
+## Step Normalization
 This process is performed in the context of a supplied scope-stack.
 
 A SquareScript step is **normalized** when the following is true:
 + It must be an Array.
-+ If the Array is empty, it must be replaced with a common empty Array. This means that all normalized empty steps are the same object.
 + The length of the scope-stack is noted.
 + If the first element of the Array is a String, then:
   + If the String is the name of a registered Macro, the corresponding Macro Handler function is called with the Array as its sole argument.
@@ -44,13 +43,22 @@ A SquareScript step is **normalized** when the following is true:
     + A string/number/boolean/`null` literal
     + A normalized SquareScript step
   + If the first String is one of the Scope Steps (`< >`, `<^>`, `<v>`, `<:>`, `</>`) then the scope-stack must be consulted and/or updated, and there must be no scope-related syntax errors.
-  + If there is only one element, it is a String, and this String is the name of a scoped value in the current scope, then this Step should be replaced with an identical Step that is re-used for every other equivalent reference to the same scoped value.  
-Meaning that, in a context where "a" is a scoped value, when a step like `['add', ['a'], ['a']]` is normalized, its two parameters will not just be equivalent Arrays, but literally ***the same*** Array.
-    + `'<this>'` is an implicitly created value in every scope, representing the scope object itself.
-  + If the Step Name is `.[]`, its first parameter is a common object, and its second parameter is a literal of type string, boolean or `null`, this is itself replaced with a common object. The optional third parameter of `.[]` (default `null`) must be consulted too. Any more than three parameters is a syntax error.
-+ Otherwise, if the first element of the Array is not a String, then it and every following element must be a SquareScript step, normalized in the context of the current scope-stack.
++ Otherwise, if the first element of the Array is not a String, then every following element must be a SquareScript step, normalized in the context of the current scope-stack. (This includes the case of zero elements.)
 + Once the end of the Step is reached, the scope-stack is truncated back to the length it had at the beginning of this process (i.e. any scopes that were not explicitly closed are implicitly closed).
++ If the Array is a candidate for being replaced by a Common Object (see below), it must be done.
 + The Array must be **frozen** using `Object.freeze()`.
+
+### Re-Used Steps
+Part of Step Normalization is that some steps should be replaced with a Re-Used Step, meaning that two equivalent steps are not just Arrays with equivalent contents, but actually identical objects, after normalization.
+
+These are the rules about when to employ a Re-Used Step:
++ Any Step that is an empty block.
++ Two or more Steps that are both scoped value references to the exact same scoped value. For example, in a context where "a" is a scoped value, when a step like `['add', ['a'], ['a']]` is normalized, its two parameters should be literally the same Array repeated. But elsewhere in the program where `['a']` refers to a different scoped value that happens to have the same name, that will be normalized to a *different* object.
+  + `'<this>'` is an implicitly created value in every scope, representing the scope object itself.
++ Two or more `['.[]', ...]` member/element accesses where:
+  + the first parameter is the same Re-Used Step
+  + the second parameter is the same literal, of type string, boolean or `null` (i.e. not numbers, and not variables)
+  + the third parameter is the same, or equally absent (if present it must be a string, and no more than 3 parameters are allowed)
 
 ## SquareScript Flavors
 
