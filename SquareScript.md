@@ -31,22 +31,31 @@ A SquareScript document is **normalized** when the following is true:
 + The root of the document is a Step that has been normalized in the context of a scope-stack, initially containing a single empty scope-definition object.
 
 ## Step Normalization
-This process is performed in the context of a supplied scope-stack.
+A SquareScript step is **normalized** when the following is true:
++ It must be an Array.
++ The Array's elements must be either:
+  + ...all normalized SquareScript steps (including the case where there are none)
+  + ...a String (this is the Step Name), followed by zero, one or more of the following (Step Parameters):
+    + a String/Number/Boolean/`null` literal value
+    + a normalized SquareScript step
++ The Step Name cannot be the name of a registered Macro.
++ The Array must have been **frozen** with Object.freeze().
++ If the Step is a candidate for being a Re-Used Step, it must be one.
++ If the Step relates to scoping and/or jump labels, it must have no syntax errors according to the rules of these concepts.
 
-A SquareScript step is **normalized** by the following process:
-+ Check it is an Array.
-+ The length of the scope-stack is noted.
-+ If the first element of the Array is a String, then:
-  + If the String is the name of a registered Macro, the corresponding Macro Handler function is called with the Array as its sole argument.
-    + The Handler must return a new step to replace the original, which may itself require normalization (to support, for example, recursive macro expansion), so begin step normalization again.
-  + Otherwise, ensure that all further elements are one of the following:
-    + A string/number/boolean/`null` literal
-    + A normalized SquareScript step
-  + If the first String is one of the Scope Steps (`< >`, `<^>`, `<v>`, `<:>`, `</>`) then the scope-stack must be consulted and/or updated, and there must be no scope-related syntax errors.
-+ Otherwise, if the first element of the Array is not a String, then every following element must be a SquareScript step, normalized in the context of the current scope-stack. (This includes the case of zero elements.)
-+ Once the end of the Step is reached, the scope-stack is truncated back to the length it had at the beginning of this process (i.e. any scopes that were not explicitly closed are implicitly closed).
-+ If the Array is a candidate for being replaced by a Common Object (see below), it must be done.
-+ The Array must be **frozen** using `Object.freeze()`.
+### Step Normalization: Process
+This process is performed in the context of a supplied Scope-Stack.
+
++ Check if this Step is a candidate for being replaced by a Re-Used Step (see below), and if so, do this.
++ If the Step Name is the name of a registered Macro, the corresponding Macro Handler function is called, with the Step  in its current form as its sole argument.
+  + The Handler must return a new step to replace the original, which may itself require normalization (to support, for example, recursive macro expansion), so begin step normalization again.
++ If it's not explicitly determined that it's OK to modify the input Step Array, it is cloned using `.slice()` and we work with the clone instead of the original.
++ The current length of the scope-stack is noted.
++ If the Step Name is one of the Scope Steps (`< >`, `<^>`, `<v>`, `<:>`, `</>`), the scope-stack must be consulted and/or updated, and there must be no scope-related syntax errors.
++ If the Step Name is one of the Jump Label Steps (`@:`, `->@`), the rules are checked for valid jump labels, particularly when they are scoped.
++ Every Array found as elements inside the Step Array is normalized in the context of the current scope-stack.
++ Once there are no more elements to process, the scope-stack is truncated back to the length it had at the beginning of this process (i.e. any scopes that were not explicitly closed are now implicitly closed).
++ The Array is frozen using `Object.freeze()`.
 
 ### Step Normalization: Re-Used Steps
 Part of Step Normalization is that some steps should be replaced with a Re-Used Step, meaning that two equivalent steps are not just Arrays with equivalent contents, but actually identical objects, after normalization.
