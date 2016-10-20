@@ -58,7 +58,9 @@ If the detached context exits with `'<-'`, any return value(s) don't go anywhere
 **Parameters:**
 + one or more scoped value name strings
 
-A scope defines one or more named values that exist until either the `]` that marks the end of this block, or an explicit `['</>']` end scope step within the same block. These values can be referred to by using their name as a step name.
+A scope defines one or more named values that exist until either the `]` that marks the end of this block, or an explicit `['</>']` end scope step within the same block.
+
+Named scope values can be referred to by using their name as a step name, with no parameters. This reference usually evaluates to the named scope value's current value, but depending on context it can sometimes be used to refer to the variable itself, for example when it is the first parameter of the `['set', ...]` step, it is used as a destination to store a new value instead of fetching the current value.
 
 An inner scope can hide the names in an outer block.
 
