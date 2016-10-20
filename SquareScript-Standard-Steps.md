@@ -443,12 +443,13 @@ Finally, with a `*a` pointer dereference there is no actual indexer. Since `'*'`
 
 <sub><sup>[1]</sup> The closest you might see is something like `a['c']`, but in that case what the compiler sees is actually `a[99]` -- in C, a single-quoted char literal like `'c'` (as opposed to a double-quoted string literal) is essentially just another way to describe an integer, like `30` or `0xFF`.</sub>
 
-## Logical Not
-**Step Name:** `'!'`  
-**Evaluates to:** `true` or `false`
+## Boolean Logic
+**Step Name:**
++ `'!'`
++ `'&&'`
++ `'||'`
 
-**Parameters:**
-+ value to be logically negated
+Same as the JavaScript operators, including the fact that `&&` and `||` will stop evaluating once they hit a logically false or logically true operand, respectively.
 
 ## Add/Concatenate
 **Step Name:** `+`  
