@@ -462,18 +462,50 @@ Exactly the same semantics as the JavaScript `+` operator, including use of `.to
 If there is only 1 value, cast the value to a number (or `NaN` if impossible to do so).
 
 ## Numerical Add
-**Step Name:** `0+` 
+**Step Name:** `0+`  
 **Evaluates to:** number or `NaN`
 
 Like the JavaScript `+` operator except the result must be a number, so `NaN` if any of the values are not numbers (or have a relevant `.valueOf()` method).
 
 ## String Concatenate
-**Step Name:** `s+`
-**Evalutes to:** string
+**Step Name:** `s+`  
+**Evaluates to:** string
 
 Like the JavaScript `+` operator if both sides are coerced to strings so it must be a string concatenation, not a numerical addition.
 
 If only one value, cast the value to a string.
+
+## Generic Math Operations
+These are identical to the JavaScript operators (except `//` which is the same as using `Math.floor()` on the result of a division). They should not be used for 64-bit integers as the result is likely to lose precision.
++ subtract/unary minus: `'-'`
++ floating-point divide: `'/'`
++ integer divide: `'//'`
++ multiply: `'*'`
+
+## 32-bit Integer Math Operations
++ multiply: `'i32*'`, `'u32*'`  
+**Note:** It is necessary to use this instead of generic multiply `'*'` and then casting the result if you want to have correct semantics for massively overflowing (or underflowing) multiplications.
++ bitwise and: `'i32&'`, `'u32&'`
++ bitwise or: `'i32|'`, `'u32|'`
++ bitwise xor: `'i32^'`, `'u32^'`
++ bitwise not: `'i32~'`, `'u32~'`
++ left shift: `'i32<<'`, `'u32<<'`
++ arithmetic right shift: `'i32>>'`, `'u32>>'`
++ logical right shift (unsigned): `'i32>>>'`, `'u32>>>'`
+
+## 64-bit Integer Math Operations
++ add: `'i64+'`, `'u64+'`
++ subtract/unary minus: `'i64-'`, `'u64-'`
++ multiply: `'i64*'`, `'u64*'`
++ divide: `'i64/'`, `'u64/'`
++ modulus: `'i64%'`, `'u64%'`
++ bitwise and: `'i64&'`, `'u64&'`
++ bitwise or: `'i64|'`, `'u64|'`
++ bitwise xor: `'i64^'`, `'u64^'`
++ bitwise not: `'i64~'`, `'u64~'`
++ left shift: `'i64<<'`, `'u64<<'`
++ arithmetic right shift: `'i64>>'`, `'u64>>'`
++ logical right shift: `'i64>>>'`, `'u64>>>'`
 
 # Stack Operations
 
