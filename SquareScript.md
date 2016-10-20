@@ -23,6 +23,33 @@ You can tell the difference between a step or a block using:
       // it's a block
     }
 
+## Normalization
+
+### Document Normalization
+A SquareScript document is **normalized** when the following is true:
++ The document is not JSON-encoded text, but an actual value object
++ The root of the document is a Step that has been normalized in the context of a scope-stack, initially containing a single empty scope-definition object.
+
+### Step Normalization
+This process is performed in the context of a supplied scope-stack.
+
+A SquareScript step is **normalized** when the following is true:
++ It must be an Array.
++ If the Array is empty, it must be replaced with a common empty Array. This means that all normalized empty steps are the same object.
++ The length of the scope-stack is noted.
++ If the first element of the Array is a String, then:
+  + If the String is the name of a registered Macro, the corresponding Macro Handler function is called with the Array as its sole argument.
+    + The Handler must return a new step to replace the original, which may itself require normalization (to support, for example, recursive macro expansion), so begin step normalization again.
+  + Otherwise, ensure that all further elements are one of the following:
+    + A string/number/boolean/`null` literal
+    + A normalized SquareScript step
+  + If the first String is one of the Scope Steps (`< >`, `<^>`, `<v>`, `<:>`, `</>`) then the scope-stack must be consulted and/or updated, and there must be no syntax errors.
+  + If there is only one element, it is a String, and this String is the name of a scoped value in the current scope, then this Step should be replaced with an identical Step that is re-used for every other equivalent reference to the same scoped value.  
+Meaning that, in a context where "a" is a scoped value, when a step like `['add', ['a'], ['a']]` is normalized, its two parameters will not just be equivalent Arrays, but literally ***the same*** Array.
++ Otherwise, if the first element of the Array is not a String, then it and every following element must be a SquareScript step, normalized in the context of the current scope-stack.
++ Once the end of the Step is reached, the scope-stack is truncated back to the length it had at the beginning of this process (i.e. any scopes that were not explicitly closed are implicitly closed).
++ The Array must be **frozen** using `Object.freeze()`.
+
 ## SquareScript Flavors
 
 SquareScript flavors are like contracts which specify rules about the form of the script. Whether or not a script object conforms to a particular flavor can be determined from static analysis.
