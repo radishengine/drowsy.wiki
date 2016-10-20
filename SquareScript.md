@@ -48,7 +48,7 @@ A SquareScript step is **normalized** when the following is true:
 + If the Array is a candidate for being replaced by a Common Object (see below), it must be done.
 + The Array must be **frozen** using `Object.freeze()`.
 
-### Re-Used Steps
+### Step Normalization: Re-Used Steps
 Part of Step Normalization is that some steps should be replaced with a Re-Used Step, meaning that two equivalent steps are not just Arrays with equivalent contents, but actually identical objects, after normalization.
 
 These are the rules about when to employ a Re-Used Step:
