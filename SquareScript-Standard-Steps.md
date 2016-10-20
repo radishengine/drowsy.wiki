@@ -418,6 +418,14 @@ Mark a value as constant, not to change again from its current value (or the new
 
 # Derivation
 
+## Cast to Basic Type
++ `+`: to number
++ `s+`: to string
++ `i8`, `i16`, `i32`, `i64`: to signed integer
++ `u8`, `u16`, `u32`, `u64`: to unsigned integer
++ `f32`, `f64`: to floating-point
++ `!!`: to boolean
+
 ## Member/Element Access
 **Step Name:** `'.[]'`
 
