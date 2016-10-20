@@ -33,10 +33,12 @@ A SquareScript document is **normalized** when the following is true:
 + The root of the document is a Normalized Step.
 
 ### Document Normalization Process
-+ If the document is a string, decode it as JSON.
-+ If the document is not an Array, try its `.toJSON()` method if it has one. If it doesn't, or the result is not an Array, throw a syntax error.
++ Get the Document Root:
+  + If the document is an Array, this is the Document Root.
+  + If the document is a String, decode it as JSON. If it fails to parse as JSON, or the resulting value is not an Array, throw a syntax error. Otherwise, this is the Document Root.
+  + If the document is an object with a `.toJSON()` method, try calling this. If the result is an Array, this is the Document Root. Otherwise, throw a syntax error.
 + Create a Scope-Stack containing a single, empty Scope.
-+ Perform the Step Normalization process on the Array, in the context of this Scope-Stack.
++ Perform the Step Normalization process on the document root, in the context of this Scope-Stack.
 
 ## Step Normalization
 
