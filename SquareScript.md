@@ -26,11 +26,21 @@ You can tell the difference between a step or a block using:
 # Normalization
 
 ## Document Normalization
+
+### Normalized Document Definition
 A SquareScript document is **normalized** when the following is true:
 + The document is not JSON-encoded text, but an actual value object
-+ The root of the document is a Step that has been normalized in the context of a scope-stack, initially containing a single empty scope-definition object.
++ The root of the document is a Normalized Step.
+
+### Document Normalization Process
++ If the document is a string, decode it as JSON.
++ If the document is not an Array, try its `.toJSON()` method if it has one. If it doesn't, or the result is not an Array, throw a syntax error.
++ Create a Scope-Stack containing a single, empty Scope.
++ Perform the Step Normalization process on the Array, in the context of this Scope-Stack.
 
 ## Step Normalization
+
+### Normalized Step Definition
 A SquareScript step is **normalized** when the following is true:
 + It must be an Array.
 + The Array's elements must be either:
@@ -44,7 +54,7 @@ A SquareScript step is **normalized** when the following is true:
 + If the Step is a candidate for being a Re-Used Step, it must be one.
 + If the Step relates to scoping and/or jump labels, it must have no syntax errors according to the rules of these concepts.
 
-### Step Normalization: Process
+### Step Normalization Process
 This process is performed in the context of a supplied Scope-Stack.
 
 + Check if this Step is a candidate for being replaced by a Re-Used Step (see below), and if so, do this.
