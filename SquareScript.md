@@ -33,8 +33,8 @@ A SquareScript document is **normalized** when the following is true:
 ## Step Normalization
 This process is performed in the context of a supplied scope-stack.
 
-A SquareScript step is **normalized** when the following is true:
-+ It must be an Array.
+A SquareScript step is **normalized** by the following process:
++ Check it is an Array.
 + The length of the scope-stack is noted.
 + If the first element of the Array is a String, then:
   + If the String is the name of a registered Macro, the corresponding Macro Handler function is called with the Array as its sole argument.
