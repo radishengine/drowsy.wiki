@@ -58,7 +58,7 @@ If the detached context exits with `'<-'`, any return value(s) don't go anywhere
 **Parameters:**
 + one or more scoped value name strings
 
-A scope defines one or more named values that exist until either the end of the block, or a `</>` end scope step within the same block. These values can be referred to by using their name as a step name.
+A scope defines one or more named values that exist until either the `]` that marks the end of this block, or an explicit `['</>']` end scope step within the same block. These values can be referred to by using their name as a step name.
 
 An inner scope can hide the names in an outer block.
 
@@ -98,7 +98,7 @@ For example, a flattened equivalent to the example in "Open Scope":
       ['</>'],
       ['output', ['A']] // output: 10
       ['</>'],
-    }
+    ]
 
 ## Import to Scope
 **Step Name:** `'<^>'`
