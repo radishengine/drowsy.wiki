@@ -29,8 +29,8 @@ You can tell the difference between a step or a block using:
 
 ### Normalized Document Definition
 A SquareScript document is **normalized** when the following is true:
-+ The document is not JSON-encoded text, but an actual value object
-+ The root of the document is a Normalized Step.
++ The Document is not JSON-encoded text, but an actual value object
++ The Document Root is a Normalized Step.
 
 ### Document Normalization Process
 + Get the Document Root:
@@ -42,7 +42,8 @@ A SquareScript document is **normalized** when the following is true:
     + If the method exists, and returns an Array, this is the Document Root.
     + Otherwise, throw a syntax error.
 + Create a Scope-Stack containing a single, empty Scope.
-+ Perform the Step Normalization process on the document root, in the context of this Scope-Stack.
++ Perform the Step Normalization process on the Document Root, in the context of this Scope-Stack.
++ The Document is now Normalized.
 
 ## Step Normalization
 
@@ -73,6 +74,7 @@ This process is performed in the context of a supplied Scope-Stack.
 + Every Array found as elements inside the Step Array is normalized in the context of the current scope-stack.
 + Once there are no more elements to process, the scope-stack is truncated back to the length it had at the beginning of this process (i.e. any scopes that were not explicitly closed are now implicitly closed).
 + The Array is frozen using `Object.freeze()`.
++ The Step is now Normalized.
 
 ### Step Normalization: Re-Used Steps
 Part of Step Normalization is that some steps should be replaced with a Re-Used Step, meaning that two equivalent steps are not just Arrays with equivalent contents, but actually identical objects, after normalization.
