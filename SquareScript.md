@@ -43,7 +43,7 @@ A SquareScript document is **normalized** when the following is true:
     + Otherwise, throw a syntax error.
 + Create a Scope-Stack containing a single, empty Scope.
 + Perform the Step Normalization process on the Document Root, in the context of this Scope-Stack.
-+ The Document is now Normalized.
++ The result of this process is the Normalized Document Root, and the Document is now normalized.
 
 ## Step Normalization
 
