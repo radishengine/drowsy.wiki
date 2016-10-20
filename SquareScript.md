@@ -43,9 +43,11 @@ A SquareScript step is **normalized** when the following is true:
   + Otherwise, ensure that all further elements are one of the following:
     + A string/number/boolean/`null` literal
     + A normalized SquareScript step
-  + If the first String is one of the Scope Steps (`< >`, `<^>`, `<v>`, `<:>`, `</>`) then the scope-stack must be consulted and/or updated, and there must be no syntax errors.
+  + If the first String is one of the Scope Steps (`< >`, `<^>`, `<v>`, `<:>`, `</>`) then the scope-stack must be consulted and/or updated, and there must be no scope-related syntax errors.
   + If there is only one element, it is a String, and this String is the name of a scoped value in the current scope, then this Step should be replaced with an identical Step that is re-used for every other equivalent reference to the same scoped value.  
 Meaning that, in a context where "a" is a scoped value, when a step like `['add', ['a'], ['a']]` is normalized, its two parameters will not just be equivalent Arrays, but literally ***the same*** Array.
+    + `'<this>'` is an implicitly created value in every scope, representing the scope object itself.
+  + If the Step Name is `.[]`, its first parameter is a common object, and its second parameter is a literal of type string, boolean or `null`, this is itself replaced with a common object. The optional third parameter of `.[]` (default `null`) must be consulted too. Any more than three parameters is a syntax error.
 + Otherwise, if the first element of the Array is not a String, then it and every following element must be a SquareScript step, normalized in the context of the current scope-stack.
 + Once the end of the Step is reached, the scope-stack is truncated back to the length it had at the beginning of this process (i.e. any scopes that were not explicitly closed are implicitly closed).
 + The Array must be **frozen** using `Object.freeze()`.
