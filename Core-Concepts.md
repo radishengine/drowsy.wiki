@@ -66,6 +66,8 @@ Specific functionality relies on there being a [[Data Type Handler|Core Concepts
 ## Splitting a Data Segment
 **Splitting** is an operation that turns one Data Segment into a stream of component Data Segments.
 
+You can optionally specify a [[Data Type Filter|Core Concepts#data-type-filter]] to specify what you are interested in getting out of the split. The Data Type Handler has access to this filter object, and can make decisions based on it. For example, it might skip over whole parts of the file if it can tell there's nothing there that would be accepted by the filter.
+
 This is a **multi-purpose** operation, that covers several distinct use-cases:
 
 ### Chunk Stream Splitting
@@ -80,8 +82,32 @@ If this Data Segment represents a compressed, encrypted or otherwise-encoded dat
 Unless the original data type is unknown, an encoded Segment should include the Type Descriptor String for the original data in a parameter called `encoded`.
 
 ### Splitting to Normalize
-For data that is not technically compressed but is tightly-packed (e.g. bitplanes), provide an expanded, byte-aligned alternate version that is easier to deal with
+For data that is not technically compressed but is tightly-packed (e.g. bitplanes), provide an expanded, byte-aligned alternate version that is easier to deal with.
 
 For example: In a 16-color image where each palette entry's RGB values are packed as 5:6:5 bits, and the pixel data packs 2 pixels into every byte, provide alternate versions of the palette and pixel data where each RGB component and every pixel gets its own byte.
 
-For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form
+For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form.
+
+# Volume
+A **Volume** is a data structure that maintains a collated list of Volume Paths, and associates values to them (typically a [[Data Segment|Core Concepts#data-segment]], and some additional metadata values like a timestamp).
+
+## Volume Collation
+Every Volume must have a **Collation Function** that is specified when the Volume is created, and must not change once the Volume is initialized.
+
+The Collation Function is a string comparison function that takes two string arguments `a` and `b`, and returns:
++ a **negative number** if `a < b`
++ a **positive number** if `a > b`
++ **zero** if `a === b`
+
+The default Collation Function is based on comparing strings using the standard JavaScript comparison operators. This means that by default a Volume uses **case-sensitive** paths. To create a Collation Function that is case-insensitive, it is recommended to look at [String.prototype.localeCompare()](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare) (which also optionally provides number-aware string sorting, so for example `'2' < '10'`).
+
+## Volume Path
+A Volume Path is an Array of **Path Parts**. Each Part is a non-empty String value, except for the final Part, which might instead be the Boolean value `true`.
+
+### Volume Path Encoding
+Every Volume provides methods to encode its paths into Strings. By default, this is done by encoding each Part, and then joining the encoded Parts with `/` forward slashes.
+
+### Volume Path Part Encoding
+The default encoding for a Path Part is:
++ if it is a String value, percent-encode it using `encodeURIComponent()`
++ if it is the Boolean value `true`, use the `?` question mark character
