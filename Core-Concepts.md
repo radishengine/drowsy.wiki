@@ -43,7 +43,7 @@ A **Data Type Handler** is an object associated with a specific [[Data Type Name
 The main operations are:
 + get a Data Type Capabilities Object for this Data Type
 + get a Data Type Capabilities Object for a full Data Descriptor (i.e. with parameters), where the Data Type Name must be the same as the one associated with this Data Type Handler
-+ for one of the entries listed on a Capabilities Object, perform that data operation on a given [[Data Segment|Core Concepts#data-segment]]
++ for one of the entries listed on a Capabilities Object, perform that data operation on a given [[Data Segment|Core Concepts#data-segment]] (that has the right data type)
 
 # Data Segment
 A **Data Segment** is an object that represents a stream of bytes. Each Data Segment has an assigned [[Data Type|Core Components#data-types]], a minimum length (which may be zero) and a maximum length (which may be infinite).
