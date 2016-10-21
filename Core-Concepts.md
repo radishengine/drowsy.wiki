@@ -60,7 +60,7 @@ The main operations:
 + create a new Data Segment from part of this Data Segment (assigning it its own Data Type)
 
 ## Specific Data Segment Functionality
-Specific functionality relies on there being a [[Data Type Handler|Core Concepts#data-type-handler]] registered for this Segment's assigned Data Type, and also requires that this Data Type Handler must state (via a Data Type Capabilities object) that the given operation is supported.
+Specific functionality relies on there being a [[Data Type Handler|Core Concepts#data-type-handler]] registered for this Segment's assigned Data Type, and also requires that this Data Type Handler must state (via a Data Type Capabilities object) that *this* particular operation is supported.
 + [[splitting|Core Concepts#splitting-a-data-segment]] the Data Segment
 
 ## Splitting a Data Segment
