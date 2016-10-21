@@ -1,4 +1,6 @@
-This page is an attempt to summarize the core concepts used by this project. (It may not always be completely up-to-date.)
+This page is an attempt to summarize the core concepts used by this project.
+
+This is intended as a starting-point for all the documentation, so maintainers should aim to keep it up-to-date.
 
 # Data Type
 
