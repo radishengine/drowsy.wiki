@@ -72,12 +72,12 @@ This is a **multi-purpose** operation, that covers several distinct use-cases:
 Retrieve each chunk of a "chunk stream"-based format.
 
 ### Splitting to Disambiguate
-Disambiguate a file or piece of data that could be one of a number of things. Or even several of them, at once: you might get multiple "overlapping" DataSegments that cover the same raw data, interpreted in different ways.
+Disambiguate a file or piece of data that could be one of a number of things. (Or even several of them, at once: you might get multiple "overlapping" Data Segments that cover the same raw data, interpreted in different ways.)
 
 ### Splitting to Decode
 If this Data Segment represents a compressed, encrypted or otherwise-encoded data stream, splitting it should yield the original, decoded data.
 
-The Data Type should include the Data Type Descriptor of the encoded data, if known, as a Type Parameter of the form `encoded="category/type; param1=value1"`.
+Unless the original data type is unknown, an encoded Segment should include the Type Descriptor String for the original data in a parameter called `encoded`.
 
 ### Splitting to Normalize
 For data that is not technically compressed but is tightly-packed (e.g. bitplanes), provide an expanded, byte-aligned alternate version that is easier to deal with
