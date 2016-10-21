@@ -89,7 +89,7 @@ For example: In a 16-color image where each palette entry's RGB values are packe
 For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form.
 
 # Volume
-A **Volume** is a data structure that maintains a collated list of Volume Paths, and associates values to them (typically a [[Data Segment|Core Concepts#data-segment]], and some additional metadata values like a timestamp).
+A **Volume** is a data structure that maintains a collated list of Volume Paths, and associates values to them (typically a [[Data Segment|Core Concepts#data-segment]], and some additional metadata values, like a timestamp).
 
 ## Volume Collation
 Every Volume must have a **Collation Function** that is specified when the Volume is created, and must not change once the Volume is initialized.
