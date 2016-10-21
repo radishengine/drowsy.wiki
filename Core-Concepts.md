@@ -37,35 +37,47 @@ A **Data Type Dispatch** is a mapping from some external data type identifier to
 ## Data Type Capabilities Object
 A Data Type Capabilities Object is a plain object associated with a Data Type. Each assigned property maps the name of a data-processing operation to value `true` if this operation is possible for that Data Type, and `false` if not. The object also might simply have no property at all for a particular operation, this should be treated the same as if it was set `false`.
 
-# Data Type Handler
+## Data Type Handler
 A **Data Type Handler** is an object associated with a specific [[Data Type Name|Core Concepts#data-type-name]] (note: Data Type _Name_, not the full Descriptor) that defines custom data operations associated with that type.
 
 The main operations are:
 + get a Data Type Capabilities Object for this Data Type
 + get a Data Type Capabilities Object for a full Data Descriptor (i.e. with parameters), where the Data Type Name must be the same as the one associated with this Data Type Handler
-+ for one of the entries listed on a Capabilities Object, perform that data operation on a given [[Data Segment|Core Concepts#data-segment]] (that has the right data type)
++ for one of the entries listed on a Capabilities Object, perform that data operation on a given [[Data Segment|Core Concepts#data-segment]] that has an appropriate data type
 
 # Data Segment
 A **Data Segment** is an object that represents a stream of bytes. Each Data Segment has an assigned [[Data Type|Core Components#data-types]], a minimum length (which may be zero) and a maximum length (which may be infinite).
 
-There are two kinds of Data Segment functionality, "generic" and "specific" functionality.
+There are two kinds of Data Segment functionality: **generic** and **specific**.
 
-The "generic" functionality:
-+ get the actual bytes, in [ArrayBuffer](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)-based form
-+ create a new Data Segment from part of this Data Segment, assigning it its own Data Type
+## Generic Data Segment Functionality
+The main operations:
++ get actual bytes from the stream, in [ArrayBuffer](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)-based form
++ create a new Data Segment from part of this Data Segment (assigning it its own Data Type)
 
-The "specific" functionality relies on the [[Data Type Handler|Core Concepts#data-type-handler]] for this Segment's Data Type:
-+ [[splitting|Core Concepts#splitting-a-data-segment]] the DataSegment
+## Specific Data Segment Functionality
+Specific functionality relies on there being a [[Data Type Handler|Core Concepts#data-type-handler]] registered for this Segment's assigned Data Type, and also requires that this Data Type Handler must state (via a Data Type Capabilities object) that the given operation is supported.
++ [[splitting|Core Concepts#splitting-a-data-segment]] the Data Segment
 
 ## Splitting a Data Segment
-**Splitting** is an operation that turns one DataSegment into a stream of component DataSegments.
+**Splitting** is an operation that turns one Data Segment into a stream of component Data Segments.
 
-This is a **multi-purpose** operation, that covers several distinct use-cases:
-+ Retrieve each chunk of a "chunk stream"-based format
-+ Disambiguate a file or piece of data that could be one of a number of things  
-(Or even several of them, at once: you might get multiple "overlapping" DataSegments that cover the same raw data, interpreted in different ways.)
-+ Get a DataSegment representing the original data from a compressed, encrypted or otherwise encoded DataSegment  
-**Note:** At the time that you receive a decoded DataSegment object, the actual decoding process may not have completed (or even started) yet. That's why it is said to be a DataSegment *representing* (and not *containing*) the original data. If you want to get something that definitely *contains* the entire original data, decoded as quickly as possible, the best way is probably to use `.getBlob().then(...)`
-+ For data that is not technically compressed but is tightly-packed (e.g. bitplanes), provide an expanded, byte-aligned alternate version that is easier to deal with  
+This is a **multi-purpose** operation, that covers several distinct use-cases.
+
+### Chunk Stream Splitting
+Retrieve each chunk of a "chunk stream"-based format.
+
+### Splitting to Disambiguate
+Disambiguate a file or piece of data that could be one of a number of things. Or even several of them, at once: you might get multiple "overlapping" DataSegments that cover the same raw data, interpreted in different ways.
+
+### Splitting to Decode
+If this Data Segment represents a compressed, encrypted or otherwise-encoded data stream, splitting it should yield the original, decoded data.
+
+The Data Type should include the Data Type Descriptor of the encoded data, if known, as a Type Parameter of the form `encoded="category/type; param1=value1"`.
+
+### Splitting to Normalize
+For data that is not technically compressed but is tightly-packed (e.g. bitplanes), provide an expanded, byte-aligned alternate version that is easier to deal with
+
 For example: In a 16-color image where each palette entry's RGB values are packed as 5:6:5 bits, and the pixel data packs 2 pixels into every byte, provide alternate versions of the palette and pixel data where each RGB component and every pixel gets its own byte.
-+ For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form
+
+For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form
