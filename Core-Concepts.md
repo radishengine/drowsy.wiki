@@ -46,7 +46,11 @@ The main operations are:
 + for one of the entries listed on a Capabilities Object, perform that data operation on a given [[Data Segment|Core Concepts#data-segment]] that has an appropriate data type
 
 # Data Segment
-A **Data Segment** is an object that represents a stream of bytes. Each Data Segment has an assigned [[Data Type|Core Components#data-types]], a minimum length (which may be zero) and a maximum length (which may be infinite).
+A **Data Segment** is an object that represents a stream of bytes.
+
+Each Data Segment has an assigned [[Data Type|Core Concepts#data-type]], a minimum length (which may be zero) and a maximum length (which may be infinite).
+
+The default Data Type is `application/octet-stream`.
 
 There are two kinds of Data Segment functionality: **generic** and **specific**.
 
@@ -62,7 +66,7 @@ Specific functionality relies on there being a [[Data Type Handler|Core Concepts
 ## Splitting a Data Segment
 **Splitting** is an operation that turns one Data Segment into a stream of component Data Segments.
 
-This is a **multi-purpose** operation, that covers several distinct use-cases.
+This is a **multi-purpose** operation, that covers several distinct use-cases:
 
 ### Chunk Stream Splitting
 Retrieve each chunk of a "chunk stream"-based format.
