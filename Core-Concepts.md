@@ -91,16 +91,6 @@ For data that directly represents certain basic kinds of media (e.g. a static im
 # Volume
 A **Volume** is a data structure that maintains a collated list of Volume Paths, and associates values to them (typically a [[Data Segment|Core Concepts#data-segment]], and some additional metadata values, like a timestamp).
 
-## Volume Collation
-Every Volume must have a **Collation Function** that is specified when the Volume is created, and must not change once the Volume is initialized.
-
-The Collation Function is a string comparison function that takes two string arguments `a` and `b`, and returns:
-+ a **negative number** if `a < b`
-+ a **positive number** if `a > b`
-+ **zero** if `a === b`
-
-The default Collation Function is based on comparing strings using the standard JavaScript comparison operators. This means that by default a Volume uses **case-sensitive** paths. To create a Collation Function that is case-insensitive, it is recommended to look at [String.prototype.localeCompare()](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare) (which also optionally provides number-aware string sorting, so for example `'2' < '10'`).
-
 ## Volume Path
 A Volume Path is an Array of **Path Parts**. Each Part is a non-empty String value, except for the final Part, which might instead be the Boolean value `true`.
 
@@ -111,3 +101,13 @@ Every Volume provides methods to encode its paths into Strings. By default, this
 The default encoding for a Path Part is:
 + if it is a String value, percent-encode it using `encodeURIComponent()`
 + if it is the Boolean value `true`, use the `?` question mark character
+
+### Volume Path Part Collation
+Every Volume must have a **Collation Function** that is specified when the Volume is created, and must not change once the Volume is initialized.
+
+The Collation Function is a string comparison function that takes two string arguments `a` and `b`, and returns:
++ a **negative number** if `a < b`
++ a **positive number** if `a > b`
++ **zero** if `a === b`
+
+The default Collation Function is based on comparing strings using the standard JavaScript comparison operators. This means that by default a Volume uses **case-sensitive** paths. To create a Collation Function that is case-insensitive, it is recommended to look at [String.prototype.localeCompare()](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare) (which also optionally provides number-aware string sorting, so for example `'2' < '10'`).
