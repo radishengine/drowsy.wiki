@@ -7,7 +7,7 @@ A **Data Type Descriptor String** is a string of the form:
 + `category/subtype`
 + `category/subtype; param=value`
 + `category/subtype; param="quoted value"`
-+ `category/subtype; param1=value1; param2=value2; param3=value3` _...and so on_
++ `category/subtype; param1=value1; param2=value2; param3=value3` _(...and so on)_
 
 Data Type Descriptor Strings must be all lower-case 7-bit ASCII characters, with no new-line characters and no control-code characters. To encode any characters that do not fit within these restrictions, **percent-encoding** must be used. This encoding should only be applied to the parameters, **not** the `category/subtype` part, which should always be plain unescaped lower-case 7-bit ASCII.
 
