@@ -1,6 +1,6 @@
 This page is an attempt to summarize the core concepts used by this project.
 
-_Intended as a starting-point for understanding the project on a technical level, maintainers should aim to keep this page up-to-date, and avoid a level of detail here that would be better suited to a dedicated page._
+_Intended as a starting-point for understanding the project on a technical level, maintainers should aim to keep this page up-to-date, and also to avoid a level of detail here that would be better suited to a dedicated page._
 
 # Data Type
 
