@@ -105,31 +105,10 @@ The normalized form of a Volume Path is an Array of one or more **Path Parts**.
 Any non-zero-length String value is a valid Path Part.
 
 ### Volume Path Set
-A **Volume Path Set** represents a set of possible paths.
-
-Each Path Set is an Array that contains:
-+ _optional:_ a series of **Path Parts**, indicating the **root subfolder** that the set is contained in
-+ the **Name Interval String**, which is either:
-  + a Path Part that is "less than" the corresponding part of any path in the set
-  + the _empty string_ `''`, which is not a valid Path Part, and is automatically considered "less than" every valid Path Part
-+ the **Minimum Depth**: number of additional levels of subdirectory that **must** be present for paths in the set.  
-This number must be at least `1`, and cannot be `Infinity` or `NaN`.
-+ the **Maximum Depth**: number of additional levels of subdirectory that are allowed.  
-This number may be `Infinity`, and if it is `0` then this is an empty set. The number should not be negative or `NaN`.
-
-Path Set Examples:
-+ `['', 1, Infinity]`: the set of all possible paths
-+ `['', 1, 0]`: the empty set
-+ `['', 1, 1]`: the set of paths at the root level only, no subdirectories
-+ `['j', 1, 1]`: the set of paths at the root level which have a name that is "greater-than" `j`. For example, ignoring paths that don't begin with a lower-case letter:
-  + no paths that begin with letter `a` through letter `i`
-  + all paths that begin with `j` **except** the case of a single `'j'` on its own
-  + all paths that begin with letter `k` through letter `z`
-+ `['subdir', '', 1, Infinity]`: the set of all paths within `subdir/`
-
-You can differentiate between a valid path and a valid path set with:
-
-   (typeof pathOrSet[pathOrSet.length-1] === 'number')
+A **Volume Path Set** represents a set of possible paths that:
++ are contained within a certain subdirectory (if not the root directory)
++ _(optionally)_ would come "after" a reference-point within that directory, according to the Volume Collation rules
++ are within a minimum and maximum number of additional subdirectory levels
 
 ### Volume Path Encoding
 Every Volume provides methods to encode its paths into Strings. By default, this is done by encoding each Part, and then joining the encoded Parts with `/` forward slashes.
