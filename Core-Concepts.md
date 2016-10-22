@@ -15,7 +15,7 @@ A **Format Descriptor String** is a string of the form:
 Descriptor strings must be all lower-case, 7-bit ASCII characters, with no new-line characters and no unprintable characters. To encode any characters that do not fit within these restrictions, **percent-encoding** must be used. This encoding should only be applied to the parameters, **not** the `category/subtype` part, which should always be plain unescaped lower-case 7-bit ASCII.
 
 ## Format Name
-The **Format Name** is the first part of a [[Format Descriptor String|Core Concepts#format-descriptor-string]] of the form `'category/subtype'`, without any of the semicolon-separated parameters that may come after it in the full descriptor.
+The **Format Name** is the first part of a [[descriptor string|Core Concepts#format-descriptor-string]], of the form `'category/subtype'`, without any of the semicolon-separated parameters that may come after it in the full descriptor.
 
 ## Format Descriptor Object
 A **Format Descriptor Object** is an object that represents a [[Format Descriptor String|Core Concepts#format-descriptor-string]], providing automatic handling of parameter encoding, etc.
