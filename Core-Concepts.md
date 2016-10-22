@@ -101,6 +101,7 @@ The default format is `application/octet-stream`, which means a generic stream o
 
 The main operations:
 + get actual bytes from the stream, in [ArrayBuffer](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)-based form
++ get a URI for the data (which may be a `data:` or `blob:` scheme URI)
 + create a new segment from part of this one, assigning it its own format
 + with the help of a [[format handler|Core Concepts#format-handler]] defined for this segment's format, perform a [[format operations|Core Concepts#format-operation]] on this segment's data
 
