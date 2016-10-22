@@ -44,8 +44,6 @@ A **Format Operation** describes a kind of data-processing functionality that ha
 ### Format Operation: Split
 **Splitting** is an operation that turns one block of data into a stream of component blocks of data.
 
-You can optionally specify a [[Data Type Filter|Core Concepts#data-type-filter]] to specify what you are interested in getting out of the split. The Data Type Handler has access to this filter object, and can make decisions based on it. For example, it might skip over whole parts of the file if it can tell there's nothing there that would be accepted by the filter.
-
 This is a **multi-purpose** operation, that covers several distinct use-cases:
 
 + Retrieve each chunk of a "chunk stream"-based format.
@@ -55,6 +53,8 @@ Unless the original data type is unknown, an encoded Segment should include the 
 + For data that is not technically compressed but is tightly-packed (e.g. bitplanes), provide an expanded, byte-aligned alternate version that is easier to deal with.  
 For example: In a 16-color image where each palette entry's RGB values are packed as 5:6:5 bits, and the pixel data packs 2 pixels into every byte, provide alternate versions of the palette and pixel data where each RGB component and every pixel gets its own byte.  
 For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form.
+
+You can optionally specify a [[Data Type Filter|Core Concepts#data-type-filter]] to specify what you are interested in getting out of the split. The Data Type Handler has access to this filter object, and can make decisions based on it. For example, it might skip over whole parts of the file if it can tell there's nothing there that would be accepted by the filter.
 
 ## Format Capabilities Object
 A **Format Capabilities Object** is an object associated with a format that describes which operations are available for that format, and details about them.
