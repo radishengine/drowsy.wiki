@@ -21,10 +21,10 @@ The **Format Name** is the first part of a [[Format Descriptor String|Core Conce
 A **Format Descriptor Object** is an object that represents a [[Format Descriptor String|Core Concepts#format-descriptor-string]], providing automatic handling of parameter encoding, etc.
 
 The main operations are:
-+ to parse a descriptor object from a format descriptor string
-+ to parse a descriptor object from a format name and a parameters Object
-+ to turn a descriptor object into a format descriptor string
-+ to easily extract the descriptor's component parts: category, subtype, parameter(s)
++ to parse a descriptor object from a descriptor string
++ to construct a descriptor object from a format name and a parameters object
++ to turn a descriptor object into a descriptor string
++ to extract the component parts: category, subtype, parameter(s)
 
 ## Format Filter
 A **Format Filter** is an object that represents a **range** of format descriptors. For example, a filter might represent any format in a particular category.
