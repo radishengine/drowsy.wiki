@@ -99,29 +99,37 @@ The main operations are:
 + **list** paths
 
 ## Volume Path
-The normalized form of a Volume Path is always a JavaScript Array.
+The normalized form of a Volume Path is an Array of one or more **Path Parts**.
 
-There are two kinds of Volume Path: **fixed** and **open-range**.
+### Volume Path Part
+Any non-zero-length String value is a valid Path Part.
 
-### Fixed Volume Path
-A Fixed Volume Path is an Array of one or more **Path Parts**, which are non-zero-length JavaScript Strings.
+### Volume Path Set
+A **Volume Path Set** represents a set of possible paths.
 
-### Open-Range Volume Path
-An Open-Range Volume Path is one that represents **the set of all possible paths** that come "after" a reference path.
+Each Path Set is an Array that contains:
++ _optional:_ a series of **Path Parts**, indicating the **root subfolder** that the set is contained in
++ the **Name Interval String**, which is either:
+  + a Path Part that is "less than" the corresponding part of any path in the set
+  + the _empty string_ `''`, which is not a valid Path Part, and is automatically considered "less than" every valid Path Part
++ the **Minimum Depth**: number of additional levels of subdirectory that **must** be present for paths in the set.  
+This number must be at least `1`, and cannot be `Infinity` or `NaN`.
++ the **Maximum Depth**: number of additional levels of subdirectory that are allowed.  
+This number may be `Infinity`, and if it is `0` then this is an empty set. The number should not be negative or `NaN`.
 
-An Open-Range Volume Path contains:
-+ optionally: a series of Path Parts, like in a Fixed Volume Path
-+ the **Indexer**: a String that may be zero-length
-+ the Boolean value `true` (put there to differentiate this as an Open-Range Path)
+Path Set Examples:
++ `['', 1, Infinity]`: the set of all possible paths
++ `['', 1, 0]`: the empty set
++ `['', 1, 1]`: the set of paths at the root level only, no subdirectories
++ `['j', 1, 1]`: the set of paths at the root level which have a name that is "greater-than" `j`. For example, ignoring paths that don't begin with a lower-case letter:
+  + no paths that begin with letter `a` through letter `i`
+  + all paths that begin with `j` **except** the case of a single `'j'` on its own
+  + all paths that begin with letter `k` through letter `z`
++ `['subdir', '', 1, Infinity]`: the set of all paths within `subdir/`
 
-To tell whether a Fixed Path is part of the set:
-+ if the length of the Fixed Path, plus one, is less than the length of the Open-Range Path:
-  + it is **not** part of the set.
-+ if any of the Path Parts before the Indexer in the Open-Range Path are not **collation-equal-to** the corresponding fixed path part:
-  + it is **not** part of the set.
-+ if the Indexer is not **collation-less-than** the corresponding fixed path part:
-  + it is **not** part of the set.
-+ otherwise: it **is** part of the set.
+You can differentiate between a valid path and a valid path set with:
+
+   (typeof pathOrSet[pathOrSet.length-1] === 'number')
 
 ### Volume Path Encoding
 Every Volume provides methods to encode its paths into Strings. By default, this is done by encoding each Part, and then joining the encoded Parts with `/` forward slashes.
