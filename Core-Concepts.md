@@ -89,10 +89,28 @@ For example: In a 16-color image where each palette entry's RGB values are packe
 For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form.
 
 # Volume
-A **Volume** is a data structure that maintains a collated list of Volume Paths, and associates values to them (typically a [[Data Segment|Core Concepts#data-segment]], and some additional metadata values, like a timestamp).
+A **Volume** is a data structure that maintains a collated list of Volume Paths, and associates values to them (typically a [[Data Segment|Core Concepts#data-segment]] first and foremost, and then maybe some additional metadata values, like a timestamp).
 
 ## Volume Path
-A Volume Path is an Array of **Path Parts**. Each Part is a non-empty String value, except for the final Part, which might instead be the Boolean value `true`.
+The normalized form of a Volume Path is always a JavaScript Array.
+
+There are two kinds of Volume Path: **fixed** and **open-range**.
+
+### Fixed Volume Path
+A Fixed Volume Path is an Array of one or more **Path Parts**, which are non-zero-length JavaScript Strings.
+
+### Open-Range Volume Path
+An Open-Range Volume Path is one that represents **the set of all possible paths** that come "after" a reference path.
+
+An Open-Range Volume Path contains:
++ optionally: a series of Path Parts, like in a Fixed Volume Path
++ the **Indexer**: a String that may be zero-length
++ the Boolean value `true` (put there to differentiate this as an Open-Range Path)
+
+To tell whether a Fixed Path is part of the set:
++ if the number of Path Parts in the Fixed Path is less than the number of Path Parts (including the Indexer) in the Open-Range Path, then the Path is not part of the set.
++ compare each Path Part (not including the Indexer) in turn: if any are not collation-equal, the Path is not part of the set.
++ the Path is part of the set if the Indexer is collation-less-than the next part.
 
 ### Volume Path Encoding
 Every Volume provides methods to encode its paths into Strings. By default, this is done by encoding each Part, and then joining the encoded Parts with `/` forward slashes.
