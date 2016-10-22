@@ -89,7 +89,14 @@ For example: In a 16-color image where each palette entry's RGB values are packe
 For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form.
 
 # Volume
-A **Volume** is a data structure that maintains a collated list of Volume Paths, and associates values to them (typically a [[Data Segment|Core Concepts#data-segment]] first and foremost, and then maybe some additional metadata values, like a timestamp).
+A **Volume** is a data structure that maintains a collated list of Volume Paths, and associates values with them.
+
+The main operations are:
++ **put** a [[Data Segment|Core Concepts#data-segment]] at a given path
++ **set** a metadata value (e.g. a timestamp) on a given path
++ **get** a [[Data Segment]] at a given path
++ **get** a metadata value for a given path
++ **list** paths
 
 ## Volume Path
 The normalized form of a Volume Path is always a JavaScript Array.
