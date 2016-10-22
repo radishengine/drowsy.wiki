@@ -12,19 +12,30 @@ A **Format Descriptor String** is a string of the form:
 + `'category/subtype; param="quoted value"'`
 + `'category/subtype; param1=value1; param2=value2; param3=value3'` _(...and so on)_
 
-Descriptor strings must be all lower-case, 7-bit ASCII characters, with no new-line characters and no unprintable characters. To encode any characters that do not fit within these restrictions, **percent-encoding** must be used. This encoding should only be applied to the parameters, **not** the `category/subtype` part, which should always be plain unescaped lower-case 7-bit ASCII.
+Descriptor strings must be all lower-case, 7-bit ASCII characters, with no new-line characters and no unprintable characters.
 
 ## Format Name
 The **Format Name** is the first part of a [[descriptor string|Core Concepts#format-descriptor-string]], of the form `'category/subtype'`, without any of the semicolon-separated parameters that may come after it in the full descriptor.
+
+Format names must be all lower-case, 7-bit ASCII characters, with no new-line characters and no unprintable characters.
+
+## Format Parameters
+The **Format Parameters** are the semicolon-separated list of `key=value` pairs that come after the [[format name|Core Concepts#format-name]] in a [[format descriptor string|Core Concepts#format-descriptor]].
+
+Parameter values may be:
++ quoted, to allow for the `;` semicolon character to appear in a value
++ URI-encoded, to allow for all other characters (including upper-case letters)
+
+Parameter names may also be URI-encoded, but not quoted.
 
 ## Format Descriptor Object
 A **Format Descriptor Object** is an object that represents a [[Format Descriptor String|Core Concepts#format-descriptor-string]], providing automatic handling of parameter encoding, etc.
 
 The main operations are:
-+ to parse a descriptor object from a descriptor string
-+ to construct a descriptor object from a format name and a parameters object
-+ to turn a descriptor object into a descriptor string
-+ to extract the component parts: category, subtype, parameter(s)
++ to parse a descriptor object from a full [[descriptor string|Core Concepts#format-descriptor-string]]
++ to construct a descriptor object from a [[format name|Core Concepts#format-name]] and a parameters object
++ to turn a descriptor object into a full descriptor string
++ to extract the component parts, as strings: category, subtype, parameter(s)
 
 ## Format Filter
 A **Format Filter** is an object that represents a **range** of [[format descriptor|Core Concepts#format-descriptor]]s. For example, a filter might represent any format in a particular category.
