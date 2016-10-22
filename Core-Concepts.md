@@ -23,8 +23,8 @@ Format names must be all lower-case, 7-bit ASCII characters, with no new-line ch
 The **Format Parameters** are the semicolon-separated list of `key=value` pairs that come after the [[format name|Core Concepts#format-name]] in a [[format descriptor string|Core Concepts#format-descriptor]].
 
 Parameter values may be:
-+ quoted, to allow for the `;` semicolon character to appear in a value
-+ percent-encoded, to allow for all other characters (including upper-case letters)
++ enclosed in double-quotes `"`: to allow for the `;` semicolon character to appear in the value, and prevent leading and trailing whitespace from being trimmed
++ percent-encoded, to allow for all other characters (including upper-case letters, and double-quotes)
 
 Parameter names may also be percent-encoded, but not quoted.
 
