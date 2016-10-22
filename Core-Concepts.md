@@ -85,11 +85,21 @@ You can optionally specify a [[Format Filter|Core Concepts#format-filter]] to sp
 
 The new volume will always be returned immediately, but it will usually not be populated yet. Use [[volume listeners|Core Concepts#volume-listener]] to keep tabs on this process.
 
+### Format Operation: Scriptify
+This operation generates a [[SquareScript|Core Concepts#SquareScript]] document from the data.
+
 ## Format Capabilities Object
 A **Format Capabilities Object** is an object associated with a format that describes which [[operations|Core Concepts#format-operations]] are available for that format.
 
-For each available operation there will be either a simple `true` value, or something more descriptive:
-+ [[Split|Core Concepts#format-operation-split]] Operation: A [[format filter|Core Concepts#format-filter]] describing every format that might be provided by the split.
+For each available operation there will be either a simple `true` value, or something more descriptive.
++ [[Split|Core Concepts#format-operation-split]]:
+  + A [[format filter|Core Concepts#format-filter]] describing every format that might be provided by the split.
++ [[Mount|Core Concepts#format-operation-mount]] Operation:
+  + Path restriction information:
+    + Whether the volume will be a flat list only, no subdirectories
+    + Which characters are not allowed in a path part
+    + Maximum length of a path part
+  + The volume's collation mode (including whether it's case-sensitive or not)
 
 ## Format Handler
 A **Format Handler** is an object associated with a specific [[format name|Core Concepts#format-name]] (_not_ full descriptor) that defines custom data operations associated with that format.
@@ -160,3 +170,8 @@ A Volume (or part of a Volume, specified by a Path Set) can be **sealed** to ind
 A Volume can be **attached** to another at a given path. This means that accesses on the containing volume that begin with this path will be transparently handled by the attached volume instead, which will only see the part of the path after the prefix part is removed.
 
 Attaching will fail if there are any existing paths that would be "hidden" by this.
+
+# SquareScript
+SquareScript is a simplistic mini-language, intended as a target for transforming "alien" code into a manageable common format, that can then (hopefully) be run via a SquareScript interpreter.
+
+SquareScript syntax is based on JavaScript Arrays. It is designed to be JSON-compatible.
