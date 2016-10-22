@@ -27,7 +27,7 @@ The main operations are:
 + to extract the component parts: category, subtype, parameter(s)
 
 ## Format Filter
-A **Format Filter** is an object that represents a **range** of format descriptors. For example, a filter might represent any format in a particular category.
+A **Format Filter** is an object that represents a **range** of [[format descriptor|Core Concepts#format-descriptor]]s. For example, a filter might represent any format in a particular category.
 
 The main functionality of a filter is to test whether a given descriptor (as a [[string|Core Concepts#format-descriptor-string]] or an [[object|Core Concepts#format-descriptor-object]]) is within that range.
 
