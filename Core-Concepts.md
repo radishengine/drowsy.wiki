@@ -108,9 +108,13 @@ An Open-Range Volume Path contains:
 + the Boolean value `true` (put there to differentiate this as an Open-Range Path)
 
 To tell whether a Fixed Path is part of the set:
-+ if the number of Path Parts in the Fixed Path is less than the number of Path Parts (including the Indexer) in the Open-Range Path, then the Path is not part of the set.
-+ compare each Path Part (not including the Indexer) in turn: if any are not collation-equal, the Path is not part of the set.
-+ the Path is part of the set if the Indexer is collation-less-than the next part.
++ if the length of the Fixed Path, plus one, is less than the length of the Open-Range Path:
+  + it is **not** part of the set.
++ if any of the Path Parts before the Indexer in the Open-Range Path are not **collation-equal-to** the corresponding fixed path part:
+  + it is **not** part of the set.
++ if the Indexer is not **collation-less-than** the corresponding fixed path part:
+  + it is **not** part of the set.
++ otherwise: it **is** part of the set.
 
 ### Volume Path Encoding
 Every Volume provides methods to encode its paths into Strings. By default, this is done by encoding each Part, and then joining the encoded Parts with `/` forward slashes.
