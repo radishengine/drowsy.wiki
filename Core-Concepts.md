@@ -24,9 +24,9 @@ The **Format Parameters** are the semicolon-separated list of `key=value` pairs 
 
 Parameter values may be:
 + quoted, to allow for the `;` semicolon character to appear in a value
-+ URI-encoded, to allow for all other characters (including upper-case letters)
++ percent-encoded, to allow for all other characters (including upper-case letters)
 
-Parameter names may also be URI-encoded, but not quoted.
+Parameter names may also be percent-encoded, but not quoted.
 
 ## Format Descriptor Object
 A **Format Descriptor Object** is an object that represents a [[Format Descriptor String|Core Concepts#format-descriptor-string]], providing automatic handling of parameter encoding, etc.
