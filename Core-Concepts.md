@@ -89,14 +89,14 @@ For example: In a 16-color image where each palette entry's RGB values are packe
 For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form.
 
 # Volume
-A **Volume** is a data structure that maintains a collated list of Volume Paths, and associates values with them.
+A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
 
-The main operations are:
-+ **put** a [[Data Segment|Core Concepts#data-segment]] at a given path
-+ **set** a metadata value (e.g. a timestamp) on a given path
-+ **get** a [[Data Segment]] at a given path
-+ **get** a metadata value for a given path
-+ **list** paths
+## Volume Listener
+A **Volume Listener** is a notification mechanism that lets code hook into future events on the Volume.
+
+Listeners are most often used to:
++ wait for a specific file that is expected to be eventually exist at a certain path, but may not be there yet
++ list all current and future files, either across the entire volume or within a certain subdirectory
 
 ## Volume Path
 The normalized form of a Volume Path is an Array of one or more **Path Parts**.
