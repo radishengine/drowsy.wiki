@@ -42,7 +42,7 @@ A **Format Filter** is an object that represents a **range** of [[format descrip
 
 The main functionality of a filter is to test whether a given descriptor (as a [[string|Core Concepts#format-descriptor-string]] or an [[object|Core Concepts#format-descriptor-object]]) is within that range.
 
-In addition, filters can also generate these lists, if possible (i.e. where the list would not be infinitely long):
+Filters can also generate these lists, if possible (i.e. where the list would not be infinitely long):
 + list of each [[format descriptor|Core Concepts#format-descriptor]] covered by the filter
 + list of each [[format name|Core Concepts#format-name]] covered by the filter
 + list of each format category covered by the filter
