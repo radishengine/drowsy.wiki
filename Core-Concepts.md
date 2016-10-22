@@ -92,7 +92,7 @@ For data that directly represents certain basic kinds of media (e.g. a static im
 A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
 
 ## Volume Listener
-A **Volume Listener** is a notification mechanism that lets code hook into future events on the Volume.
+A **Volume Listener** is a notification mechanism that lets code hook into future events on a certain Volume.
 
 Listeners are most often used to:
 + wait for a specific file that is expected to be eventually exist at a certain path, but may not be there yet
