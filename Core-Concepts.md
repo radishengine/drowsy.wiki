@@ -9,7 +9,7 @@ A **Format** describes a way to interpret a stream of bytes, giving structure an
 A **Format Descriptor String** is a string of the form:
 + `'category/subtype'`
 + `'category/subtype; param=value'`
-+ `'category/subtype; param="quoted value"'`
++ `'category/subtype; param="quoted value"'` _(the quotes are not included in the value)_
 + `'category/subtype; param1=value1; param2=value2; param3=value3'` _(...and so on)_
 
 Descriptor strings must be all lower-case, 7-bit ASCII characters, with no new-line characters and no unprintable characters.
