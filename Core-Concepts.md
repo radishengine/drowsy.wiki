@@ -36,7 +36,7 @@ Every format descriptor object is also automatically a kind of filter, one that 
 ## Format Dispatch
 A **Format Dispatch** is a mapping from some external format identifier to a [[format descriptor|Core Concepts#data-type-descriptor]].
 
-The obvious example is a mapping for filename extensions (`.txt`, `.gif` etc.) but it should not be assumed that this is the only one.
+The obvious example is a case-insensitive mapping for filename extensions (`.txt`, `.gif` etc.) but it should not be assumed that this is the only one.
 
 ## Format Operation
 A **Format Operation** describes a kind of data-processing functionality that has a common interface across every format where it makes sense to perform this kind of functionality, but every format that does so needs to have its own custom-written implementation.
