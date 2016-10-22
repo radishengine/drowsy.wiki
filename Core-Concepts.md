@@ -105,7 +105,8 @@ The main operations:
 + get actual bytes from the stream, in [ArrayBuffer](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)-based form
 + get a URI for the data (which may be a `data:` or `blob:` scheme URI)
 + create a new segment from part of this one, assigning it its own format
-+ with the help of a [[format handler|Core Concepts#format-handler]] defined for this segment's format, perform a [[format operations|Core Concepts#format-operation]] on this segment's data
++ _with the help of a [[format handler|Core Concepts#format-handler]] for this segment's assigned format:_
+  + perform a [[format operation|Core Concepts#format-operation]] on this segment's data
 
 # Volume
 A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
