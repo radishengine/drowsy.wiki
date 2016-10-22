@@ -76,13 +76,15 @@ For example: In a 16-color image where each palette entry's RGB values are packe
 You can optionally specify a [[Format Filter|Core Concepts#format-filter]] to specify which format(s) you are interested in getting out of the split. The Format Handler has access to this filter object, and can make decisions based on it. For example, it might skip over whole parts of the file if it can tell there's nothing there that would be accepted by the filter, or skip automatic conversions.
 
 ### Format Operation: Mount
-**Mounting** is a format operation that creates a new [[Volume|Core Concepts#volume]] object from the data.
+**Mounting** is a format operation that creates a new [[Volume|Core Concepts#volume]] object from the data, and begins populating it.
+
+The new volume will always be returned immediately, but it will usually not be populated yet. Use [[volume listeners|Core Concepts#volume-listeners]] to keep tabs on this process.
 
 ## Format Capabilities Object
 A **Format Capabilities Object** is an object associated with a format that describes which [[operations|Core Concepts#format-operations]] are available for that format.
 
 For each available operation there will be either a simple `true` value, or something more descriptive:
-+ `split`: A [[format filter|Core Concepts#format-filter]] describing every format that might be provided by the split.
++ [[Split|Core Concepts#format-operation-split]] Operation: A [[format filter|Core Concepts#format-filter]] describing every format that might be provided by the split.
 
 ## Format Handler
 A **Format Handler** is an object associated with a specific [[format name|Core Concepts#format-name]] (_not_ full descriptor) that defines custom data operations associated with that format.
