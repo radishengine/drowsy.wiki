@@ -38,11 +38,11 @@ The main operations are:
 + to extract the component parts, as strings: category, subtype, parameter(s)
 
 ## Format Filter
-A **Format Filter** is an object that represents a **range** of [[format descriptor|Core Concepts#format-descriptor]]s. For example, a filter might represent any format in a particular category.
+A **Format Filter** is an object that represents a **range** of [[format descriptors|Core Concepts#format-descriptor]]. For example, a filter might represent any format in a particular category.
 
 The main functionality of a filter is to test whether a given descriptor (as a [[string|Core Concepts#format-descriptor-string]] or an [[object|Core Concepts#format-descriptor-object]]) is within that range.
 
-Every format descriptor object is also automatically a kind of filter, one that happens to represent a range of one format.
+Every [[descriptor object|Core Concepts#format-descriptor-object]] is also automatically a filter object too: it's a filter that happens to represent a range of exactly one format.
 
 ### Browser-Ready Format Filter
 The **Browser-Ready Format Filter** is a filter that should include every format that can be directly used in one of the following contexts:
