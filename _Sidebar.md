@@ -1,5 +1,7 @@
 **[[Home]]** _([[Dependencies|Home#dependencies]])_
 
+[[Core Concepts]]
+
 **File/Data Formats:**
 [[GZ|Gzip]],
 [[OGG|Ogg]],
