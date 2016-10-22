@@ -129,7 +129,7 @@ The Collation Function is a string comparison function that takes two string arg
 The default Collation Function is based on comparing strings using the standard JavaScript comparison operators. This means that by default a Volume uses **case-sensitive** paths. To create a Collation Function that is case-insensitive, it is recommended to look at [String.prototype.localeCompare()](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare) (which also optionally provides number-aware string sorting, so for example `'2' < '10'`).
 
 ## Sealing a Volume
-A Volume, or part of a Volume, can be **sealed** to indicate that all entries have now been added and there's definitely no more coming. This is important to do so that any pending listeners that are waiting for a certain file to arrive can be sat down and told the bad news.
+A Volume (or part of a Volume, specified by a Path Set) can be **sealed** to indicate that all entries have now been added and there's definitely no more coming. This is important to do so that any pending listeners that are waiting for a certain file to arrive can be sat down and told the bad news.
 
 ## Attaching a Volume to a Volume
 A Volume can be **attached** to another at a given path. This means that accesses on the containing volume that begin with this path will be transparently handled by the attached volume instead, which will only see the part of the path after the prefix part is removed.
