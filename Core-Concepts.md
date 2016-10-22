@@ -33,6 +33,14 @@ The main functionality of a filter is to test whether a given descriptor (as a [
 
 Every format descriptor object is also automatically a kind of filter, one that happens to represent a range of one format.
 
+### Browser-Ready Format Filter
+The **Browser-Ready Format Filter** is a filter that should include every format that can be directly used in one of the following contexts:
++ the `src` of an `<img>`, `<audio>` or `<video>` element
++ the [`.data` property of an `ImageData` object](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data)
++ the [`.copyToChannel()`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/copyToChannel)/[`.copyFromChannel()`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/copyFromChannel) methods of [`AudioBuffer`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer)
+
+The filter will be different depending on the current browser's advertised support for various known formats in the `<audio>` and `<video>` elements, using the `.canPlayType()` method.
+
 ## Format Dispatch
 A **Format Dispatch** is a mapping from some external format identifier to a [[format descriptor|Core Concepts#data-type-descriptor]].
 
@@ -42,48 +50,48 @@ The obvious example is a case-insensitive mapping for filename extensions (`.txt
 A **Format Operation** describes a kind of data-processing functionality that has a common interface across every format where it makes sense to perform this kind of functionality, but every format that does so needs to provide its own custom-written implementation.
 
 ### Format Operation: Split
-**Splitting** is an operation that turns one block of data into a stream of component blocks of data.
+**Splitting** is a format operation that turns one [[data segment|Core Concepts#data-segment]] into a stream of component data segments.
 
 This is a **multi-purpose** operation, that covers several distinct use-cases:
-
 + Retrieve each chunk of a "chunk stream"-based format.
-+ Disambiguate a file or piece of data that could be one of a number of things. (Or even several of them, at once: you might get multiple "overlapping" Data Segments that cover the same raw data, interpreted in different ways.)
-+ If this Data Segment represents a compressed, encrypted or otherwise-encoded data stream, splitting it should yield the original, decoded data.  
-Unless the original data type is unknown, an encoded Segment should include the Type Descriptor String for the original data in a parameter called `encoded`.
-+ For data that is not technically compressed but is tightly-packed (e.g. bitplanes), provide an expanded, byte-aligned alternate version that is easier to deal with.  
-For example: In a 16-color image where each palette entry's RGB values are packed as 5:6:5 bits, and the pixel data packs 2 pixels into every byte, provide alternate versions of the palette and pixel data where each RGB component and every pixel gets its own byte.  
-For data that directly represents certain basic kinds of media (e.g. a static image, a sound, a text document), a converted **"browser-ready"** version should be provided wherever possible (see [[Browser-Ready Types]]), as well as the "raw" original form.
++ Disambiguate data that could be any one of a number of things.  
+_(Or even several of them, at once: you might get multiple "overlapping" results that cover the same raw data, interpreted in different ways.)_
++ If this is a compressed, encrypted or otherwise-encoded data stream, splitting it should yield the original, decoded data.  
+_(Unless the original data type is unknown, the encoded format descriptor should include the original data's format descriptor, as a parameter called_ `encoded`_.)_
++ For data that is not technically compressed, but is tightly-packed (e.g. bitplanes), provide an expanded, byte-aligned alternate version that is easier to deal with.  
+For example: In a 16-color image where each palette entry's RGB values are packed as 5:6:5 bits, and the pixel data packs 2 pixels into every byte, provide alternate versions of the palette and pixel data where each RGB component and every pixel gets its own byte.
++ For data that is not already in one of the formats listed in [[the browser-ready format filter|Core Concepts#browser-ready-format-filter]], but _can_ be automatically converted to one of those formats, perform the automatic conversion and include the converted version as well as the original data.
 
-You can optionally specify a [[Data Type Filter|Core Concepts#data-type-filter]] to specify what you are interested in getting out of the split. The Data Type Handler has access to this filter object, and can make decisions based on it. For example, it might skip over whole parts of the file if it can tell there's nothing there that would be accepted by the filter.
+You can optionally specify a [[Format Filter|Core Concepts#format-filter]] to specify which format(s) you are interested in getting out of the split. The Format Handler has access to this filter object, and can make decisions based on it. For example, it might skip over whole parts of the file if it can tell there's nothing there that would be accepted by the filter, or skip automatic conversions.
+
+### Format Operation: Mount
+**Mounting** is a format operation that creates a new [[Volume|Core Concepts#volume]] object from the data.
 
 ## Format Capabilities Object
-A **Format Capabilities Object** is an object associated with a format that describes which operations are available for that format, and details about them.
+A **Format Capabilities Object** is an object associated with a format that describes which [[operations|Core Concepts#format-operations]] are available for that format.
 
-## Data Type Handler
-A **Data Type Handler** is an object associated with a specific [[Data Type Name|Core Concepts#data-type-name]] (note: Data Type _Name_, not the full Descriptor) that defines custom data operations associated with that type.
+For each available operation there will be either a simple `true` value, or something more descriptive:
++ `split`: A [[format filter|Core Concepts#format-filter]] describing every format that might be provided by the split.
+
+## Format Handler
+A **Format Handler** is an object associated with a specific [[format name|Core Concepts#format-name]] (_not_ full descriptor) that defines custom data operations associated with that format.
 
 The main operations are:
-+ get a Data Type Capabilities Object for this Data Type
-+ get a Data Type Capabilities Object for a full Data Descriptor (i.e. with parameters), where the Data Type Name must be the same as the one associated with this Data Type Handler
-+ for one of the entries listed on a Capabilities Object, perform that data operation on a given [[Data Segment|Core Concepts#data-segment]] that has an appropriate data type
++ get a [[capabilities object|Core Concepts#format-capabilities-object]] for this handler's format
++ get a [[capabilities object|Core Concepts#format-capabilities-object]] for a given full descriptor that has the same [[format name|Core Concepts#format-name]] as this handler (for where capabilities are different based on the parameters)
++ perform a [[format operation|Core Concepts#format-operation]] on a given [[data segment|Core Concepts#data-segment]]
 
 # Data Segment
 A **Data Segment** is an object that represents a stream of bytes.
 
-Each Data Segment has an assigned [[Data Type|Core Concepts#data-type]], a minimum length (which may be zero) and a maximum length (which may be infinite).
+Each Data Segment has an assigned [[format|Core Concepts#format]], a minimum length (which may be zero) and a maximum length (which may be infinite).
 
-The default Data Type is `application/octet-stream`.
+The default format is `application/octet-stream`, which means a generic stream of bytes.
 
-There are two kinds of Data Segment functionality: **generic** and **specific**.
-
-## Generic Data Segment Functionality
 The main operations:
 + get actual bytes from the stream, in [ArrayBuffer](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)-based form
-+ create a new Data Segment from part of this Data Segment (assigning it its own Data Type)
-
-## Specific Data Segment Functionality
-Specific functionality relies on there being a [[Data Type Handler|Core Concepts#data-type-handler]] registered for this Segment's assigned Data Type, and also requires that this Data Type Handler must state (via a Data Type Capabilities object) that *this* particular operation is supported.
-+ [[splitting|Core Concepts#splitting-a-data-segment]] the Data Segment
++ create a new segment from part of this one, assigning it its own format
++ with the help of a [[format handler|Core Concepts#format-handler]] defined for this segment's format, perform a [[format operations|Core Concepts#format-operation]] on this segment's data
 
 # Volume
 A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
