@@ -86,7 +86,7 @@ You can optionally specify a [[Format Filter|Core Concepts#format-filter]] to sp
 The new volume will always be returned immediately, but it will usually not be populated yet. Use [[volume listeners|Core Concepts#volume-listener]] to keep tabs on this process.
 
 ### Format Operation: Scriptify
-This operation generates a [[SquareScript|Core Concepts#SquareScript]] document from the data.
+This operation generates a [[SquareScript|Core Concepts#squarescript]] document from the data.
 
 ## Format Capabilities Object
 A **Format Capabilities Object** is an object associated with a format that describes which [[operations|Core Concepts#format-operations]] are available for that format.
