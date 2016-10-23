@@ -141,9 +141,15 @@ Any non-zero-length String value is a valid Path Part.
 
 ### Volume Path Set
 A **Volume Path Set** represents a set of possible paths that:
-+ are contained within a certain subdirectory (if not the root directory)
-+ _(optionally)_ would come "after" a reference-point within that directory, according to the Volume Collation rules
-+ are within a minimum and maximum number of additional subdirectory levels
++ _(optionally)_ are contained within a "parent folder" reference path
++ _(optionally)_ are either:
+  + **greater-than** a "lower-bound" reference path, according to collation rules
+  + **greater-than/equal-to** a "lower-bound" reference path, according to collation rules
++ _(optionally)_ are either:
+  + **less-than** a "higher-bound" reference path, according to collation rules
+  + **less-than/equal-to** a "higher-bound" reference path, according to collation rules
++ _(optionally)_ have a minimum number of subdirectory levels
++ _(optionally)_ have a maximum number of subdirectory levels
 
 ### Volume Path Encoding
 Every Volume provides methods to encode its paths into Strings. By default, this is done by encoding each Part, and then joining the encoded Parts with `/` forward slashes.
