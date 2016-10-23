@@ -170,12 +170,27 @@ The Collation Function is a string comparison function that takes two string arg
 The default Collation Function is based on comparing strings using the standard JavaScript comparison operators. This means that by default a Volume uses **case-sensitive** paths. To create a Collation Function that is case-insensitive, it is recommended to look at [String.prototype.localeCompare()](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare) (which also optionally provides number-aware string sorting, so for example `'2' < '10'`).
 
 ## Sealing a Volume
-A Volume (or part of a Volume, specified by a Path Set) can be **sealed** to indicate that all entries have now been added and there's definitely no more coming. This is important to do so that any pending listeners that are waiting for a certain file to arrive can be sat down and told the bad news.
+**Sealing** a volume means declaring that no new paths are going to be added to it.
 
-## Attaching a Volume to a Volume
-A Volume can be **attached** to another at a given path. This means that accesses on the containing volume that begin with this path will be transparently handled by the attached volume instead, which will only see the part of the path after the prefix part is removed.
+Sealing can be done across the whole volume, or just part of it (specified by a [[path set|Core Concepts#volume-path-set]]).
 
-Attaching will fail if there are any existing paths that would be "hidden" by this.
+Note that while no new paths can be added, this does not mean that the data and metadata associated with a path cannot be changed. It's also valid for paths to be removed, but if they are they may not be re-added. The only guarantee is no new paths.
+
+Sealing is important to do, in case there are any listeners that are waiting to do something when it is confirmed that there is no more .
+
+## Freezing a Volume
+**Freezing** a volume means that the data and metadata associated with the volume's paths are in their final state, cannot change again.
+
+Freezing can be done across the whole volume, or just part of it (specified by a [[path set|Core Concepts#volume-path-set]]).
+
+Freezing a volume also means that no new paths can be added (so freezing a volume also automatically [[seals|Core Concepts#sealing-a-volume]] the volume as well) and also paths cannot be deleted either.
+
+## Volume Access Transformation
+**Volume Access Transformation** means setting up a volume in such a way that some or all of the operations that you do on it are transparently translated into operations on a different volume.
+
+One way to use this is to set up a folder in one volume, volume A, where all the files that seem to be inside it are actually held in another volume, volume B. Changing files in volume B means the files in the folder on volume A are being changed too, and vice-versa.
+
+Another way to use it is to simulate systems where there can be two data streams associated with the same path: a primary data stream and secondary data stream. Using two volumes where one contains the primary data for each path and another contains the secondary data, it is possible to set up an access transformation so that the secondary data stream appears as a metadata value for paths on the primary volume.
 
 # SquareScript
 SquareScript is a simplistic mini-language, intended as a target for transforming "alien" code into a manageable common format, that can then (hopefully) be run via a SquareScript interpreter.
