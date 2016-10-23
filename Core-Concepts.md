@@ -188,9 +188,17 @@ Freezing a volume also means that no new paths can be added (so freezing a volum
 ## Volume Access Transformation
 **Volume Access Transformation** means setting up a volume in such a way that some or all of the operations that you do on it are transparently translated into operations on a different volume.
 
-One way to use this is to set up a folder in one volume, volume A, where all the files that seem to be inside it are actually held in another volume, volume B. Changing files in volume B means the files in the folder on volume A are being changed too, and vice-versa.
+### Access Transform Pattern: Mount as Subfolder
+A volume access transformation that affects accesses in one folder of one volume, where all the files that seem to be inside it are actually held in another volume.
 
-Another way to use it is to simulate systems where there can be two data streams associated with the same path: a primary data stream and secondary data stream. Using two volumes where one contains the primary data for each path and another contains the secondary data, it is possible to set up an access transformation so that the secondary data stream appears as a metadata value for paths on the primary volume.
+### Access Transform Pattern: Secondary Data Stream
+A volume access transformation to simulate systems where there can be two data streams associated with the same path, primary and secondary. The data stream from the secondary volume appears as a metadata value for paths on the primary volume.
+
+### Access Transform Pattern: Lazy Copy
+A volume access transformation which just mirrors another volume directly, until you try to add or change something: the modifications are only added to the proxy volume, not the original one.
+
+### Access Transform Pattern: Current Working Directory
+A volume that maps onto a subdirectory path on another volume, and the path can then be changed, similar to `cd`/`chdir` at commmand prompt.
 
 # SquareScript
 SquareScript is a simplistic mini-language, intended as a target for transforming "alien" code into a manageable common format, that can then (hopefully) be run via a SquareScript interpreter.
