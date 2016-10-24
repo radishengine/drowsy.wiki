@@ -264,7 +264,7 @@ Freezing can be done across the whole volume, or just part of it (specified by a
 Freezing a volume also means that no new paths can be added (so freezing a volume also automatically [[seals|Core Concepts#sealing-a-volume]] the volume as well) and also paths cannot be deleted either.
 
 ## Volume Access Transform
-Giving a volume an **Access Transform** means setting it up in such a way that some or all of the operations that you do on it are transparently translated into operations on a different volume.
+Giving a volume an **Access Transform** means setting it up in such a way that some or all operations on it are transparently translated into operations on a different volume.
 
 ### Access Transform Pattern: Mount as Subfolder
 All accesses and listeners within a certain subfolder on one volume are mapped onto accesses/listeners on another volume (starting from the root, instead of the original subfolder path).
