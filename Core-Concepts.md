@@ -92,7 +92,7 @@ For example, the volume may be set up to reflect:
 + custom path encoding: with the path name restrictions in place, percent-encoding may be unnecessary, and there may be a custom path name separator character (e.g. `\` instead of `/`)
 
 ### Format Operation: Populate Volume
-This operation takes a volume (usually an empty volume created previously via the [[Create Volume operation|Core Concepts#format-operation-create-volume]] on the same format) that starts adding paths and associates them with data and metadata.
+This operation takes a volume (usually an empty volume, created previously via the [[Create Volume operation|Core Concepts#format-operation-create-volume]] on the same format) and begins the process of adding paths to the volume, and associating them with data and metadata.
 
 This operation completes when the volume is fully populated, but you can also use [[volume listeners|Core Concepts#volume-listener]] to keep tabs on the process while it is still ongoing.
 
