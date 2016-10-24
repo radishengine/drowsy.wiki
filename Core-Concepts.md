@@ -29,7 +29,7 @@ Parameter values may be:
 Parameter names may also be percent-encoded, but not quoted.
 
 ## Octet-Stream Format
-The **Octet-Stream Format** is a format with descriptor string `'application/octet-stream'`. It describes data for which there is no known structure or context, and should be treated as nothing other than a series of bytes.
+The **Octet-Stream Format** is the format specified by descriptor string `'application/octet-stream'`. It describes data for which there is no known structure or context, and should be treated as nothing other than a series of bytes.
 
 ## Format Descriptor Object
 A **Format Descriptor Object** is an object that represents a [[Format Descriptor String|Core Concepts#format-descriptor-string]], providing automatic handling of parameter encoding, etc.
