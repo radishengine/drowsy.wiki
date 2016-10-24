@@ -288,7 +288,7 @@ SquareScript syntax is based on JavaScript Arrays. It is designed to be JSON-com
 ## SquareScript Document
 A SquareScript document may be an Array, a JSON-encoded Array, or an object with a `.toJSON()` method that returns an Array.
 
-The root of a SquareScript document is a [[step|Core Concepts#squarescript-step]] (usually a [[block|Core Concepts#squarescript-block]]).
+The root of a SquareScript document is a [[step|Core Concepts#squarescript-step]], often a [[block|Core Concepts#squarescript-block]].
 
 ### SquareScript Step
 All commands and structures in a SquareScript document are based on **steps**. A step is an Array containing:
