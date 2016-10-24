@@ -308,10 +308,30 @@ A **Block** is a special kind of SquareScript [[step|Core Concepts#squarescript-
 + There is **no** step name (it is the only kind of step without one)
 + Every parameter **must** be a step, not a literal value
 
-## SquareScript Import
+A block always resolves to `null`.
+
+### SquareScript Import
 SquareScript documents can specify external entities to **import**, using the [[Import to Scope|SquareScript Standard Steps#import-to-scope]] step.
 
-### SquareScript Import Resolution
+## SquareScript Flavor
+A SquareScript **Flavor** is a specialization of SquareScript created to suit a particular domain.
+
+A flavor can:
++ define its own [[step handler|Core Concepts#squarescript-step-handler]], in addition to the [[standard ones|SquareScript Standard Steps]]
++ define its own [[macro handler|Core Conceps#squarescript-macro-handler]], in addition to the [[standard ones|SquareScript Standard Macros]]
++ add values to its own global scope, for documents to import
+
+### SquareScript Step Handler
+A **Step Handler** is a normal JavaScript function. It should assume that it will be called with an undefined `this` context. There is no general restriction on the kind of value it can return, or the values it might get as parameters.
+
+If a Step Definition has the property `.isPure` set to `true`, this means the function always returns the same results for the same input parameters, and it should have no side-effects (e.g. logging).
+
+### SquareScript Macro Handler
+A **Macro Handler** is a function that takes a step as an input parameter, and returns a new step to replace it with.
+
+Both steps should always be Arrays. The first element of the input step will be the name of the macro. Care needs to be taken not to accidentally return the input step unchanged, or for two macros to return each other, or this will lead to an infinite loop.
+
+## SquareScript Import Resolution
 Until its imports are **resolved**, attempting to run a SquareScript document in a SquareScript interpreter may throw up errors.
 
 You can get a list of the unresolved imports for a SquareScript document using `SquareScript.getUnresolvedImports(script)` and can resolve them by setting each import name as a property name on an object and then calling `SquareScript.resolveImports(script, importsObject)`.
