@@ -157,7 +157,7 @@ Main functionality:
 **Standard Path Encoding** is a string representation of a path that is consistent across all kinds of path-based system.
 
 Encoding rules:
-+ zero-length path (the [[root|Core Concepts#root-path]]): `[<-]`
++ zero-length path (the [[root|Core Concepts#root-path]]): `'<root>'`
 + [[path name|Core Concepts#path-name]]: use **percent-encoding**, with the same rules as [`encodeURIComponent()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)
 + [[path index|Core Concepts#path-index]]: enclose the number in `[` square brackets `]`
 + series of path names and indexes: join together with `/` forward slashes `/`
