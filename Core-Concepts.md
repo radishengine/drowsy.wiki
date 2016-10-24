@@ -123,6 +123,45 @@ The main operations:
 + _with the help of a [[format handler|Core Concepts#format-handler]] for this segment's assigned format:_
   + perform a [[format operation|Core Concepts#format-operation]] on this segment's data
 
+# Path
+A **Path** is a series of [[path names|Core Concepts#path-name]] and/or [[path indexes|Core Concepts#path-index]] intended to express a location in a hierarchical/subfolder-based system.
+
+A flat system can also express locations using paths, where each path would be a series of exactly one name/index.
+
+## Path Name
+A **Path Name** is part of a path used to differentiate it from other paths that may exist at the same depth-level in the hierarchy.
+
+Any string value can be a valid path name, except the empty string `''`.
+
+## Path Index
+A **Path Index** is part of a path used to differentiate it from other paths that may exist at the same depth-level in the hierarchy.
+
+A path index is a finite integer.
+
+Path index `0` means the first path. `1` means the second, and so on.
+
+For negative indexes, path index `-1` means the final path found, `-2` means the second-to-last, and so on.
+
+## Root Path
+The **Root Path** is a Path that is zero names long, intended to refer to the containing system itself.
+
+## Path Object
+A **Path Object** is an object that represents a Path.
+
+It is an Array, or Array-like object, where the property `p.length` is a finite non-negative integer and numeric properties `p[0]` through `p[p.length-1]` are valid path names or indexes.
+
+Main functionality:
++ get a stringified version of the path, in [[standard encoding|Core Concepts#standard-path-encoding]]
+
+## Standard Path Encoding
+**Standard Path Encoding** is a string representation of a path that is consistent across all kinds of path-based system.
+
+Encoding rules:
++ zero-length path (the [[root|Core Concepts#root-path]]): `[<-]`
++ [[path name|Core Concepts#path-name]]: **percent-encoding** of the path name, using the same rules as `encodeURIComponent()`
++ [[path index|Core Concepts#path-index]] is represented as the number enclosed in `[` square brackets `]`.
++ series of path names and indexes: encoded individually then joined together with `/` forward slashes
+
 # Volume
 A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
 
