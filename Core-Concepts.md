@@ -57,7 +57,7 @@ The **Browser-Ready Format Filter** is a filter that should include every format
 + the `srcdoc` of an `<iframe>` element
 + the `textContent` of a `<pre>` element
 
-The filter will be different depending on the current browser's advertised support for various known formats in the `<audio>` and `<video>` elements, using the `.canPlayType()` method.
+The filter will be different depending on the current browser's advertised support for various known formats in the `<audio>` and `<video>` elements, using their `.canPlayType()` methods.
 
 ## Format Dispatch
 A **Format Dispatch** is a mapping from some external format identifier to a [[format descriptor|Core Concepts#data-type-descriptor]].
