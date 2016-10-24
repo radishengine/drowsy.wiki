@@ -124,31 +124,31 @@ The main operations:
   + perform a [[format operation|Core Concepts#format-operation]] on this segment's data
 
 # Path
-A **Path** is a series of [[path names|Core Concepts#path-name]] and/or [[path indexes|Core Concepts#path-index]] intended to express a location in a hierarchical/subfolder-based system.
+A **Path** is a series of [[path names|Core Concepts#path-name]] and/or [[path ordinals|Core Concepts#path-index]] intended to express a location in a hierarchical/subfolder-based system.
 
-A flat system can also express locations using paths, where each path would be a series of exactly one name/index.
+(A flat system can also express locations using paths. In this case, valid paths would always be a series of exactly one name/ordinal.)
+
+## Root Path
+The **Root Path** is a path of length zero, intended to refer to the containing system itself.
 
 ## Path Name
-A **Path Name** is part of a path used to differentiate it from other paths that may exist at the same depth-level in the hierarchy.
+A **Path Name** is part of a path used to differentiate the path's location from other locations that may exist at the same depth-level in the system hierarchy.
 
 Any string value can be a valid path name, except the empty string `''`.
 
-## Path Index
-A **Path Index** is part of a path used to differentiate it from other paths that may exist at the same depth-level in the hierarchy.
+## Path Ordinal
+A **Path Ordinal** is part of a path used to differentiate the path's location from other locations that may exist at the same depth-level in the system hierarchy.
 
-A path index is a finite integer.
+A path ordinal is always a finite integer. It must a number value (i.e. `(typeof po === 'number')` must be true where `po` is a path ordinal), and in particular, not a string representation of a number. (Otherwise, it would not be possible to differentiate it from a [[path name|Core Concepts#path]].)
 
-Path index `0` means the first path. `1` means the second, and so on.
+Path ordinal `0` means the first path. `1` means the second, and so on. (The actual ordering method -- what it is makes a path "first" or "second" etc. -- is unspecified. It needs to be determined by the specific system that this path is being used for.)
 
-For negative indexes, path index `-1` means the final path found, `-2` means the second-to-last, and so on.
-
-## Root Path
-The **Root Path** is a Path that is zero names long, intended to refer to the containing system itself.
+For negative ordinals, `-1` means the final path, `-2` means the second-to-last, and so on.
 
 ## Path Object
-A **Path Object** is an object that represents a Path.
+A **Path Object** is an object that represents a [[path|Core Concepts#path]].
 
-It is an Array, or Array-like object, where the property `p.length` is a finite non-negative integer and numeric properties `p[0]` through `p[p.length-1]` are valid path names or indexes.
+It is an Array, or Array-like object, where the property `p.length` is a finite non-negative integer and numeric properties `p[0]` through `p[p.length-1]` are valid [[path names|Core Concepts#path-name]] or [[path ordinals|Core Concepts#path-ordinal]].
 
 Main functionality:
 + get a stringified version of the path, in [[standard encoding|Core Concepts#standard-path-encoding]]
@@ -159,8 +159,8 @@ Main functionality:
 Encoding rules:
 + zero-length path (the [[root|Core Concepts#root-path]]): `'<root>'`
 + [[path name|Core Concepts#path-name]]: use **percent-encoding**, with the same rules as [`encodeURIComponent()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)
-+ [[path index|Core Concepts#path-index]]: enclose the number in `[` square brackets `]`
-+ series of path names and indexes: join together with `/` forward slashes `/`
++ [[path ordinal|Core Concepts#path-ordinal]]: enclose the ordinal number in `[` square brackets `]`
++ series of path names & ordinals: encode individually, then join together with `/` forward slashes `/`
 
 # Volume
 A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
