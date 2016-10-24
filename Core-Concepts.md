@@ -201,7 +201,7 @@ Default: `+Infinity`
 
 Taken together, the defaults for each property specify a range that covers every possible path.
 
-There are several ways to make a range that cannot include any paths, but the easiest is to set `.maxDepthLevel` to `-1`.
+The standard way to create an empty path range is to set `.maxDepthLevel` to a negative number.
 
 Note that the path range interface is compatible with the [[path object|Core Concepts#path-object]] interface, so an object could be both. For example, to turn a path object into a path range that includes only itself:
 
