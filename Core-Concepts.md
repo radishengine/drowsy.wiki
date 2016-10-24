@@ -82,10 +82,27 @@ For example: In a 16-color image where each palette entry's RGB values are packe
 
 You can optionally specify a [[Format Filter|Core Concepts#format-filter]] to specify which format(s) you are interested in getting out of the split. The Format Handler has access to this filter object, and can make decisions based on it. For example, it might skip over whole parts of the file if it can tell there's nothing there that would be accepted by the filter, or skip automatic conversions.
 
-### Format Operation: Mount
-**Mounting** is a format operation that creates a new [[Volume|Core Concepts#volume]] object from the data, and begins populating it.
+### Format Operation: Create Volume
+This operation creates a new empty [[volume|Core Concepts#volume]] that is configured according to the requirements and restrictions of the format.
 
-The new volume will always be returned immediately, but it will usually not be populated yet. Use [[volume listeners|Core Concepts#volume-listener]] to keep tabs on this process.
+For example, the volume may be set up to reflect:
++ whether the format only supports a single flat collection, or a full hierarchy with folders and subfolders
++ whether path names are case-sensitive
++ path name restrictions, like disallowing certain characters, or restricting them to a maximum length
++ custom path encoding: with the path name restrictions in place, percent-encoding may be unnecessary, and there may be a custom path name separator character (e.g. `\` instead of `/`)
+
+### Format Operation: Populate Volume
+This operation takes a volume (usually an empty volume created previously via the [[Create Volume operation|Core Concepts#format-operation-create-volume]] on the same format) that starts adding paths and associates them with data and metadata.
+
+This operation completes when the volume is fully populated, but you can also use [[volume listeners|Core Concepts#volume-listener]] to keep tabs on the process while it is still ongoing.
+
+The parameters for the populate operation are:
++ a [[path range|Core Concepts#path-range-object]] to specify which paths to add  
+_Default:_ a range that covers every path
++ **finishing move**: what to do when the volume (or part of the volume) is now known to be fully populated
+  + `'nothing'`.
+  + `'seal'`: [[seal it|Core Concepts#sealing-a-volume]]
+  + `'freeze'`: [[freeze it|Core Concepts#freezing-a-volume]] _(default)_
 
 ### Format Operation: Scriptify
 This operation generates a [[SquareScript|Core Concepts#squarescript]] document from the data.
@@ -96,12 +113,6 @@ A **Format Capabilities Object** is an object associated with a format that desc
 For each available operation there will be either a simple `true` value, or something more descriptive.
 + [[Split|Core Concepts#format-operation-split]]:
   + A [[format filter|Core Concepts#format-filter]] describing every format that might be provided by the split.
-+ [[Mount|Core Concepts#format-operation-mount]] Operation:
-  + Path restriction information:
-    + Whether the volume will be a flat list only, no subdirectories
-    + Which characters are not allowed in a path part
-    + Maximum length of a path part
-  + The volume's collation mode (including whether it's case-sensitive or not)
 
 ## Format Handler
 A **Format Handler** is an object associated with a specific [[format name|Core Concepts#format-name]] (_not_ full descriptor) that defines custom data operations associated with that format.
@@ -168,10 +179,14 @@ Encoding rules:
 A **Path Range Object** is an object that describes a linear set of paths found between two reference point paths.
 
 A range object has the following properties:
-+ `.firstPath`: no paths in the range can come "before" this [[path object|Core Concepts#path-object]], and if `.excludeFirstPath` is true, they cannot be equal to it, either
-+ `.excludeFirstPath`: boolean flag set to indicate that the `.firstPath` is an exclusive bound, not an inclusive bound
-+ `.lastPath`: no paths in the range can come "after" this [[path object|Core Concepts#path-object]], and if `.excludeLastPath` is true, they cannot be equal to it, either
-+ `.excludeLastPath`: boolean flag set to indicate that the `.lastPath` is an exclusive bound, not an inclusive bound
++ `.firstPath`: no paths in the range can come "before" this [[path object|Core Concepts#path-object]], and if `.excludeFirstPath` is true, they cannot be equal to it, either  
+Default: `[]`
++ `.excludeFirstPath`: boolean flag set to indicate that the `.firstPath` is an exclusive bound, not an inclusive bound  
+Default: `false`
++ `.lastPath`: no paths in the range can come "after" this [[path object|Core Concepts#path-object]], and if `.excludeLastPath` is true, they cannot be equal to it, either  
+Default: `[-1]`
++ `.excludeLastPath`: boolean flag set to indicate that the `.lastPath` is an exclusive bound, not an inclusive bound  
+Default: `false`
 + `.minDepthLevel`: the minimum number of names or ordinals a path in the range must have  
 Default: `0`
 + `.maxDepthLevel`: the maximum number of names or ordinals a path in the range must have  
