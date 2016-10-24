@@ -299,9 +299,9 @@ All commands and structures in SquareScript are based on **steps**. A step is an
 
 For JSON compatibility, number literal parameters may not be `Infinity`, `-Infinity` or `NaN`.
 
-A step always evaluates to a value (`null` is used where no obvious evaluation exists), unless it is a [[Comment|SquareScript-Steps#comment]] step.
+A step always evaluates to a value (`null` is used where no obvious evaluation exists), unless it is a [[Comment|SquareScript Standard Steps#comment]] step.
 
-Step parameters are always evaluated in order from first to last, unless it is an [[Orderless|SquareScript-Steps#orderless]] step.
+Step parameters are always evaluated in order from first to last, unless it is an [[Orderless|SquareScript Standard Steps#orderless]] step.
 
 ### SquareScript Block
 A **Block** is a special kind of SquareScript [[step|Core Concepts#squarescript-step]] where:
