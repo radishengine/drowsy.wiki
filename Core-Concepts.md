@@ -165,7 +165,7 @@ Encoding rules:
 + series: join encoded components together with `/` forward slashes `/`
 
 ## Path Range Object
-A **Path Range Object** is an object that describes a linear set of paths.
+A **Path Range Object** is an object that describes a linear set of paths found between two reference point paths.
 
 A range object has the following properties:
 + `.firstPath`: a reference point [[path object|Core Concepts#path-object]], indicating paths in the range must not come before this path, and if `.excludeFirstPath` is true, must not be equal to it either
@@ -177,13 +177,27 @@ A range object has the following properties:
 
 For a range that includes every possible path:
 + `.firstPath`: `[0]`
-+ `.lowerBoundOperator`: `'>='`
-+ `.upperBoundPath`: `[-1]`
-+ `.upperBoundOperator`: `'<='`
++ `.excludeFirstPath`: `false`
++ `.lastPath`: `[-1]`
++ `.excludeLastPath`: `false`
 + `.minDepthLevel`: `1`
 + `.maxDepthLevel`: `+Infinity`
 
 There are several ways to make a range that cannot include any paths, but the easiest is to set `.maxDepthLevel` to `-1`.
+
+Note that the path range interface is not incompatible with the [[path object|Core Concepts#path-object]] interface, so an object could be both: a path object, and a path range, that includes only itself:
+
+    path.firstPath = path.lastPath = path;
+    path.excludeFirstPath = path.excludeLastPath = false;
+    path.minDepthLevel = path.maxDepthLevel = path.length;
+
+...or alternatively, a path object could also be a range that includes all of its descendant paths:
+
+    path.firstPath = path.concat([0]);
+    path.lastPath = path.concat([-1]);
+    path.excludeFirstPath = path.excludeLastPath = false;
+    path.minDepthLevel = path.length;
+    path.maxDepthLevel = +Infinity;
 
 # Volume
 A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
