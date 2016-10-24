@@ -123,6 +123,12 @@ The external import identifier is almost always a string, with one exception: if
     ['</>'],
     ['output', ['a']], // output: 10
 
+## Try to Import to Scope
+**Step Name:** `'<^?>'`
+**Evaluates to:** the imported value, or `null` if it wasn't found
+
+Alternate version of [[Import to Scope|SquareScript Standard Steps#import-to-scope]] that does not make the import an absolute requirement before continuing, but instead returns `null` if the import was not possible.
+
 ## Export from Scope
 **Step Name:** `'<v>'`  
 **Evaluates to:** `null`
