@@ -144,7 +144,7 @@ The main operations:
   + perform a [[format operation|Core Concepts#format-operation]] on this segment's data
 
 # Path
-A **Path** is a series of [[path names|Core Concepts#path-name]] and/or [[path ordinals|Core Concepts#path-index]] intended to express a location in a hierarchical/subfolder-based system.
+A **Path** is a series of [[path names|Core Concepts#path-name]] and/or [[path ordinals|Core Concepts#path-index]] intended to express a location in a hierarchical (subfolder-based) system.
 
 (A flat system can also express locations using paths. In this case, valid paths would always be a series of exactly one name/ordinal.)
 
