@@ -47,7 +47,7 @@ The main functionality of a filter is to test whether a given descriptor (as a [
 
 Every [[descriptor object|Core Concepts#format-descriptor-object]] is also automatically a filter object, too: a filter that happens to represent a range of exactly one format, itself.
 
-## Format Filter Lists
+### Filter Format List
 Format filters can generate the following lists, where possible (i.e. where the list would not be infinitely long):
 + list of each [[format descriptor|Core Concepts#format-descriptor]] included by the filter
 + list of each [[format descriptor|Core Concepts#format-descriptor]] excluded by the filter
