@@ -199,13 +199,7 @@ Default: `0`
 + `.maxDepthLevel`: the maximum number of names or ordinals a path in the range must have  
 Default: `+Infinity`
 
-For a range that includes every possible path:
-+ `.firstPath`: `[0]`
-+ `.excludeFirstPath`: `false`
-+ `.lastPath`: `[-1]`
-+ `.excludeLastPath`: `false`
-+ `.minDepthLevel`: `1`
-+ `.maxDepthLevel`: `+Infinity`
+Taken together, the defaults for each property specify a range that covers every possible path.
 
 There are several ways to make a range that cannot include any paths, but the easiest is to set `.maxDepthLevel` to `-1`.
 
