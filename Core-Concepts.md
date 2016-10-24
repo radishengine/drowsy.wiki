@@ -131,7 +131,7 @@ A **Path** is a series of [[path names|Core Concepts#path-name]] and/or [[path o
 (A flat system can also express locations using paths. In this case, valid paths would always be a series of exactly one name/ordinal.)
 
 ## Root Path
-The **Root Path** is a path of length zero, intended to refer to the containing system itself.
+The **Root Path** is a path of length zero, intended to refer to the system's root container.
 
 ## Path Name
 A **Path Name** is part of a path used to differentiate the path's location from other locations that may exist at the same depth-level in the system hierarchy.
