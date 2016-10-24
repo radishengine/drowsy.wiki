@@ -102,7 +102,7 @@ This operation completes when the volume is fully populated, but you can also us
 The parameters for the populate operation are:
 + a [[path range|Core Concepts#path-range-object]] to specify which paths to add  
 _Default:_ a range that covers every path
-+ **finishing move**: what to do when the volume (or part of the volume) once it is known to be fully populated
++ **finishing move**: what to do with the volume (or part of the volume) once it is known to be fully populated
   + `'nothing'`.
   + `'seal'`: [[seal it|Core Concepts#sealing-a-volume]].
   + `'freeze'`: [[freeze it|Core Concepts#freezing-a-volume]]. _(default)_
