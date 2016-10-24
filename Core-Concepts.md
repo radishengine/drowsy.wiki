@@ -263,17 +263,19 @@ Freezing can be done across the whole volume, or just part of it (specified by a
 
 Freezing a volume also means that no new paths can be added (so freezing a volume also automatically [[seals|Core Concepts#sealing-a-volume]] the volume as well) and also paths cannot be deleted either.
 
-## Volume Access Transformation
-**Volume Access Transformation** means setting up a volume in such a way that some or all of the operations that you do on it are transparently translated into operations on a different volume.
+## Volume Access Transform
+Giving a volume an **Access Transform** means setting it up in such a way that some or all of the operations that you do on it are transparently translated into operations on a different volume.
 
 ### Access Transform Pattern: Mount as Subfolder
-A volume access transformation that affects accesses in one folder of one volume, where all the files that seem to be inside it are actually held in another volume.
+All accesses and listeners within a certain subfolder on one volume are mapped onto accesses/listeners on another volume (starting from the root, instead of the original subfolder path).
 
 ### Access Transform Pattern: Secondary Data Stream
 A volume access transformation to simulate systems where there can be two data streams associated with the same path, primary and secondary. The data stream from the secondary volume appears as a metadata value for paths on the primary volume.
 
-### Access Transform Pattern: Lazy Copy
-A volume access transformation which just mirrors another volume directly, until you try to add or change something: the modifications are only added to the proxy volume, not the original one.
+### Access Transform Pattern: Lazy Clone
+A volume access transformation which just mirrors another volume directly, until you try to add or change something: these modifications are only added to the proxy volume, not the original one.
+
+_**TODO:** Decide whether deleting a path on the proxy should restore the cloned version, or set a special "deleted" version?_
 
 ### Access Transform Pattern: Current Working Directory
 A volume that maps onto a subdirectory path on another volume, and the path can then be changed, similar to `cd`/`chdir` at commmand prompt.
