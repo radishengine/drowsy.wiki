@@ -291,7 +291,7 @@ A SquareScript document may be an Array, a JSON-encoded Array, or an object with
 The root of a SquareScript document is a [[step|Core Concepts#squarescript-step]] (usually a [[block|Core Concepts#squarescript-block]]).
 
 ### SquareScript Step
-All commands and structures in SquareScript are based on **steps**. A step is an Array containing:
+All commands and structures in a SquareScript document are based on **steps**. A step is an Array containing:
 + The **step name** as a string, unless this step is a [[Block|Core Concepts#squarescript-block]]
 + Any number of **step parameters**, each of which are either:
   + A string/number/boolean/`null` literal
