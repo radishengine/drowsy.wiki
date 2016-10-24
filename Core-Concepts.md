@@ -69,7 +69,7 @@ The filter will be different depending on the current browser's advertised suppo
 ## Format Dispatch
 A **Format Dispatch** is a mapping from some external format identifier to a [[format descriptor|Core Concepts#data-type-descriptor]].
 
-The obvious example is a case-insensitive mapping for filename extensions (`.txt`, `.gif` etc.) but it should not be assumed that this is the only one.
+The obvious example is a case-insensitive mapping for filename extensions (`.txt`, `.gif` etc.) but it should not be assumed that this is the only one in practice.
 
 ## Format Operation
 A **Format Operation** refers to any kind of functionality that should have a common interface across every format where it makes sense to perform this kind of functionality, but every format that does provide it needs its own, custom-written implementation.
