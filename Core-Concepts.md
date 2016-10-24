@@ -224,7 +224,7 @@ Note that the path range interface is compatible with the [[path object|Core Con
     path.maxDepthLevel = +Infinity;
 
 # Volume
-A **Volume** is a data structure that maintains a list of paths, and associates named values with them: typically a [[Data Segment|Core Concepts#data-segment]] named `data`, and then maybe some additional metadata values, like a [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) named `timestamp`.
+A **Volume** is a data structure that maintains a list of paths, and associates named values with them: typically a [[Data Segment|Core Concepts#data-segment]] named `data`, and then maybe some additional metadata values, like a [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) value, named `timestamp`.
 
 ## Volume Listener
 A **Volume Listener** is a notification mechanism that lets you hook into future events on a certain [[volume|Core Concepts#volume]].
