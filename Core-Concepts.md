@@ -73,7 +73,7 @@ This is a **multi-purpose** operation, that covers several distinct use-cases:
 + Disambiguate data that could be any one of a number of things.  
 _(Or even several of them, at once: you might get multiple "overlapping" results that cover the same raw data, interpreted in different ways.)_
 + If this is a compressed, encrypted or otherwise-encoded data stream, splitting it should yield the original, decoded data.  
-_(Unless the original data type is unknown, the encoded format descriptor should include the original data's format descriptor, as a parameter called_ `encoded`_.)_
+_(Unless it is unknown, the original data's format descriptor should be included within the encoded data's format descriptor, as a parameter called_ `encoded`_.)_
 + For data that is not technically compressed, but is tightly-packed (e.g. bitplanes), provide an expanded, byte-aligned alternate version that is easier to deal with.  
 For example: In a 16-color image where each palette entry's RGB values are packed as 5:6:5 bits, and the pixel data packs 2 pixels into every byte, provide alternate versions of the palette and pixel data where each RGB component and every pixel gets its own byte.
 + For data that is not already in one of the formats listed in [[the browser-ready format filter|Core Concepts#browser-ready-format-filter]], but _can_ be automatically converted to one of those formats, perform the automatic conversion and include the converted version as well as the original data.
