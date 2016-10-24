@@ -45,12 +45,16 @@ A **Format Filter** is an object that represents a **range** of [[format descrip
 
 The main functionality of a filter is to test whether a given descriptor (as a [[string|Core Concepts#format-descriptor-string]] or an [[object|Core Concepts#format-descriptor-object]]) is within that range.
 
-Filters can also generate these lists, if possible (i.e. where the list would not be infinitely long):
-+ list of each [[format descriptor|Core Concepts#format-descriptor]] covered by the filter
-+ list of each [[format name|Core Concepts#format-name]] covered by the filter
-+ list of each format category covered by the filter
+Every [[descriptor object|Core Concepts#format-descriptor-object]] is also automatically a filter object, too: a filter that happens to represent a range of exactly one format, itself.
 
-Every [[descriptor object|Core Concepts#format-descriptor-object]] is also automatically a filter object too: it's a filter that happens to represent a range of exactly one format.
+## Format Filter Lists
+Format filters can generate the following lists, where possible (i.e. where the list would not be infinitely long):
++ list of each [[format descriptor|Core Concepts#format-descriptor]] included by the filter
++ list of each [[format descriptor|Core Concepts#format-descriptor]] excluded by the filter
++ list of each [[format name|Core Concepts#format-name]] included by the filter
++ list of each [[format name|Core Concepts#format-name]] excluded by the filter
++ list of each format category included by the filter
++ list of each format category excluded by the filter
 
 ### Browser-Ready Format Filter
 The **Browser-Ready Format Filter** is a filter that should include every format that can be directly used in one of the following contexts:
