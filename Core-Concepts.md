@@ -309,7 +309,7 @@ A **Block** is a special kind of SquareScript [[step|Core Concepts#squarescript-
 + Every parameter **must** be a step, not a literal value
 
 ## SquareScript Import
-SquareScript documents can specify imports (using the [[Import to Scope|Standard SquareScript Steps#import-to-scope]] step).
+SquareScript documents can specify imports (using the [[Import to Scope|SquareScript Standard Steps#import-to-scope]] step).
 
 ### SquareScript Import Resolution
 Until its imports are **resolved**, attempting to run a SquareScript document in a SquareScript interpreter may throw up errors.
