@@ -162,7 +162,28 @@ Encoding rules:
 + zero-length path (the [[root|Core Concepts#root-path]]): `'<root>'`
 + [[path name|Core Concepts#path-name]]: use **percent-encoding**, with the same rules as [`encodeURIComponent()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)
 + [[path ordinal|Core Concepts#path-ordinal]]: enclose the ordinal number in `[` square brackets `]`
-+ series of path names & ordinals: encode individually, then join together with `/` forward slashes `/`
++ series: join encoded components together with `/` forward slashes `/`
+
+## Path Range Object
+A **Path Range Object** is an object that describes a linear set of paths.
+
+A range object has the following properties:
++ `.firstPath`: a reference point [[path object|Core Concepts#path-object]], indicating paths in the range must not come before this path, and if `.excludeFirstPath` is true, must not be equal to it either
++ `.excludeFirstPath`: boolean flag set to indicate that the `.firstPath` is an exclusive bound, not an inclusive bound
++ `.lastPath`: a reference point [[path object|Core Concepts#path-object]], indicating paths in the range must not come after this path, and if `.excludeFirstPath` is true, must not be equal to it either
++ `.excludeLastPath`: boolean flag set to indicate that the `.lastPath` is an exclusive bound, not an inclusive bound
++ `.minDepthLevel`: integer indicating the minimum number of names or ordinals a path in the range must have
++ `.maxDepthLevel`: integer indicating the maximum number of names or ordinals a path in the range must have, or `+Infinite` for any number
+
+For a range that includes every possible path:
++ `.firstPath`: `[0]`
++ `.lowerBoundOperator`: `'>='`
++ `.upperBoundPath`: `[-1]`
++ `.upperBoundOperator`: `'<='`
++ `.minDepthLevel`: `1`
++ `.maxDepthLevel`: `+Infinity`
+
+There are several ways to make a range that cannot include any paths, but the easiest is to set `.maxDepthLevel` to `-1`.
 
 # Volume
 A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
