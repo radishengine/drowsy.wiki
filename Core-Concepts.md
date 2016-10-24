@@ -101,8 +101,8 @@ The parameters for the populate operation are:
 _Default:_ a range that covers every path
 + **finishing move**: what to do when the volume (or part of the volume) is now known to be fully populated
   + `'nothing'`.
-  + `'seal'`: [[seal it|Core Concepts#sealing-a-volume]]
-  + `'freeze'`: [[freeze it|Core Concepts#freezing-a-volume]] _(default)_
+  + `'seal'`: [[seal it|Core Concepts#sealing-a-volume]].
+  + `'freeze'`: [[freeze it|Core Concepts#freezing-a-volume]]. _(default)_
 
 ### Format Operation: Scriptify
 This operation generates a [[SquareScript|Core Concepts#squarescript]] document from the data.
