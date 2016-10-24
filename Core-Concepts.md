@@ -227,11 +227,18 @@ Note that the path range interface is compatible with the [[path object|Core Con
 A **Volume** is a data structure that maintains an ordered list of [[paths|Core Concepts#path]], and associates named values with them: typically a [[Data Segment|Core Concepts#data-segment]] named `data`, and then maybe some additional metadata values, like a [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) value, named `timestamp`.
 
 ## Volume Listener
-A **Volume Listener** is a notification mechanism that lets you hook into future events on a certain [[volume|Core Concepts#volume]].
+**Volume Listeners** are a notification mechanism that lets you hook into current or future state on a [[volume|Core Concepts#volume]].
 
-Volume listeners are most often used to:
-+ wait for a specific file that is expected to be eventually exist at a certain path, but may not be there yet
-+ list all current and future files, either across the entire volume or within a certain subdirectory
+### Single-Path Listener
+Types of volume listener for a specific path:
++ named value is set
++ named value is deleted
++ all named values frozen
+
+### Multi-Path Listener
+Types of volume listener for a [[path range|Core Concepts#path-range]] (may be every path across the volume):
++ all paths sealed
++ all paths frozen
 
 ## Volume Path Encoding
 By default, a volume will use [[standard path encoding|Core Concepts#standard-path-encoding]]. This can be overridden, to allow for more "natural" path encoding for a particular kind of volume.
