@@ -318,7 +318,7 @@ A SquareScript **Flavor** is a specialization of SquareScript created to suit a 
 
 A flavor can:
 + define its own [[step handler|Core Concepts#squarescript-step-handler]], in addition to the [[standard ones|SquareScript Standard Steps]]
-+ define its own [[macro handler|Core Conceps#squarescript-macro-handler]], in addition to the [[standard ones|SquareScript Standard Macros]]
++ define its own [[macro handler|Core Concepts#squarescript-macro-handler]], in addition to the [[standard ones|SquareScript Standard Macros]]
 + add values to its own global scope, for documents to import
 
 ### SquareScript Step Handler
