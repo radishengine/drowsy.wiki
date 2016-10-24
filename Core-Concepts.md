@@ -316,10 +316,10 @@ SquareScript documents can specify external entities to **import**, using the [[
 ## SquareScript Flavor
 A SquareScript **Flavor** is a specialization of SquareScript created to suit a particular domain.
 
-A flavor can:
-+ define its own [[step handlers|Core Concepts#squarescript-step-handler]], in addition to the [[standard ones|SquareScript Standard Steps]]
-+ define its own [[macro handlers|Core Concepts#squarescript-macro-handler]], in addition to the [[standard ones|SquareScript Standard Macros]]
-+ add values to its own global scope, for documents to import
+Each flavor has:
++ its own set of [[step handlers|Core Concepts#squarescript-step-handler]], extended from the [[standard ones|SquareScript Standard Steps]]
++ its own set of [[macro handlers|Core Concepts#squarescript-macro-handler]], extended from the [[standard ones|SquareScript Standard Macros]]
++ its own **global scope**, for documents to import value(s) from and export value(s) to
 
 ### SquareScript Step Handler
 A **Step Handler** is a normal JavaScript function. It should assume that it will be called with an undefined `this` context. There is no general restriction on the kind of value it can return, or the values it might get as parameters.
