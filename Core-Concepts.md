@@ -158,9 +158,9 @@ Main functionality:
 
 Encoding rules:
 + zero-length path (the [[root|Core Concepts#root-path]]): `[<-]`
-+ [[path name|Core Concepts#path-name]]: **percent-encoding** of the path name, using the same rules as `encodeURIComponent()`
-+ [[path index|Core Concepts#path-index]] is represented as the number enclosed in `[` square brackets `]`.
-+ series of path names and indexes: encoded individually then joined together with `/` forward slashes
++ [[path name|Core Concepts#path-name]]: use **percent-encoding**, with the same rules as [`encodeURIComponent()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)
++ [[path index|Core Concepts#path-index]]: enclose the number in `[` square brackets `]`
++ series of path names and indexes: join together with `/` forward slashes `/`
 
 # Volume
 A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
