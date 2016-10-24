@@ -168,12 +168,14 @@ Encoding rules:
 A **Path Range Object** is an object that describes a linear set of paths found between two reference point paths.
 
 A range object has the following properties:
-+ `.firstPath`: a reference point [[path object|Core Concepts#path-object]], indicating paths in the range must not come before this path, and if `.excludeFirstPath` is true, must not be equal to it either
++ `.firstPath`: no paths in the range can come "before" this [[path object|Core Concepts#path-object]], and if `.excludeFirstPath` is true, they cannot be equal to it, either
 + `.excludeFirstPath`: boolean flag set to indicate that the `.firstPath` is an exclusive bound, not an inclusive bound
-+ `.lastPath`: a reference point [[path object|Core Concepts#path-object]], indicating paths in the range must not come after this path, and if `.excludeFirstPath` is true, must not be equal to it either
++ `.lastPath`: no paths in the range can come "after" this [[path object|Core Concepts#path-object]], and if `.excludeLastPath` is true, they cannot be equal to it, either
 + `.excludeLastPath`: boolean flag set to indicate that the `.lastPath` is an exclusive bound, not an inclusive bound
-+ `.minDepthLevel`: integer indicating the minimum number of names or ordinals a path in the range must have
-+ `.maxDepthLevel`: integer indicating the maximum number of names or ordinals a path in the range must have, or `+Infinite` for any number
++ `.minDepthLevel`: the minimum number of names or ordinals a path in the range must have  
+Default: `0`
++ `.maxDepthLevel`: the maximum number of names or ordinals a path in the range must have  
+Default: `+Infinity`
 
 For a range that includes every possible path:
 + `.firstPath`: `[0]`
@@ -185,13 +187,13 @@ For a range that includes every possible path:
 
 There are several ways to make a range that cannot include any paths, but the easiest is to set `.maxDepthLevel` to `-1`.
 
-Note that the path range interface is not incompatible with the [[path object|Core Concepts#path-object]] interface, so an object could be both: a path object, and a path range, that includes only itself:
+Note that the path range interface is compatible with the [[path object|Core Concepts#path-object]] interface, so an object could be both. For example, to turn a path object into a path range that includes only itself:
 
     path.firstPath = path.lastPath = path;
     path.excludeFirstPath = path.excludeLastPath = false;
     path.minDepthLevel = path.maxDepthLevel = path.length;
 
-...or alternatively, a path object could also be a range that includes all of its descendant paths:
+...or alternatively, a path object could also be a range that includes all of its *descendant* paths, instead of itself:
 
     path.firstPath = path.concat([0]);
     path.lastPath = path.concat([-1]);
