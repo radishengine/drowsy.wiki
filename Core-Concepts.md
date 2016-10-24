@@ -317,8 +317,8 @@ SquareScript documents can specify external entities to **import**, using the [[
 A SquareScript **Flavor** is a specialization of SquareScript created to suit a particular domain.
 
 A flavor can:
-+ define its own [[step handler|Core Concepts#squarescript-step-handler]], in addition to the [[standard ones|SquareScript Standard Steps]]
-+ define its own [[macro handler|Core Concepts#squarescript-macro-handler]], in addition to the [[standard ones|SquareScript Standard Macros]]
++ define its own [[step handlers|Core Concepts#squarescript-step-handler]], in addition to the [[standard ones|SquareScript Standard Steps]]
++ define its own [[macro handlers|Core Concepts#squarescript-macro-handler]], in addition to the [[standard ones|SquareScript Standard Macros]]
 + add values to its own global scope, for documents to import
 
 ### SquareScript Step Handler
@@ -330,6 +330,9 @@ If a Step Definition has the property `.isPure` set to `true`, this means the fu
 A **Macro Handler** is a function that takes a step as an input parameter, and returns a new step to replace it with.
 
 Both steps should always be Arrays. The first element of the input step will be the name of the macro. Care needs to be taken not to accidentally return the input step unchanged, or for two macros to return each other, or this will lead to an infinite loop.
+
+### SquareScript Global Scope
+The SquareScript **Global Scope** is the object used by the [[Import to Scope|SquareScript Standard Steps#import-to-scope]] and [[Export from Scope|SquareScript Standard Steps#export-from-scope]] steps.
 
 ## SquareScript Import Resolution
 Until its imports are **resolved**, attempting to run a SquareScript document in a SquareScript interpreter may throw up errors.
