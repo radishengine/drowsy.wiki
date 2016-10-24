@@ -54,6 +54,8 @@ The **Browser-Ready Format Filter** is a filter that should include every format
 + the `src` of an `<img>`, `<audio>` or `<video>` element
 + the [`.data` property of an `ImageData` object](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data)
 + the [`.copyToChannel()`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/copyToChannel)/[`.copyFromChannel()`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/copyFromChannel) methods of [`AudioBuffer`](https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer)
++ the `.textContent` property of a `<pre>` element
++ the `.srcdoc` property of an `<iframe>` element
 
 The filter will be different depending on the current browser's advertised support for various known formats in the `<audio>` and `<video>` elements, using the `.canPlayType()` method.
 
