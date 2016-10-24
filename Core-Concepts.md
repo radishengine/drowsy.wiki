@@ -267,7 +267,7 @@ The default Collation Function is based on comparing strings using the standard 
 
 Sealing can be done across the whole volume, or just part of it (specified by a [[path set|Core Concepts#volume-path-set]]).
 
-Note that while no new paths can be added, this does not mean that the data and metadata associated with a path cannot be changed. It's also valid for paths to be removed, but if they are they may not be re-added. The only guarantee is no new paths.
+Note that, while no new paths can be added, this does not mean that the data and metadata associated with an existing path cannot be changed. It's also valid for paths to be removed, but if they are, they cannot be re-added. The only guarantee is no new paths.
 
 Sealing is important to do, in case there are any listeners that are waiting to do something when it is confirmed that there is no more .
 
