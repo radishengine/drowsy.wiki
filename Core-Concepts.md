@@ -285,7 +285,33 @@ SquareScript is a simplistic mini-language, intended as a target for transformin
 
 SquareScript syntax is based on JavaScript Arrays. It is designed to be JSON-compatible.
 
-## SquareScript Import Resolution
-SquareScript documents can specify imports (using the `<^>` "Import to Scope" step). Until these imports are **resolved**, attempting to run the script in a SquareScript interpreter may throw up errors.
+## SquareScript Document
+A SquareScript document may be an Array, a JSON-encoded Array, or an object with a `.toJSON()` method that returns an Array.
+
+The root of a SquareScript document is a [[step|Core Concepts#squarescript-step]] (usually a [[block|Core Concepts#squarescript-block]]).
+
+### SquareScript Step
+All commands and structures in SquareScript are based on **steps**. A step is an Array containing:
++ The **step name** as a string, unless this step is a [[Block|Core Concepts#squarescript-block]]
++ Any number of **step parameters**, each of which are either:
+  + A string/number/boolean/`null` literal
+  + A step
+
+For JSON compatibility, number literal parameters may not be `Infinity`, `-Infinity` or `NaN`.
+
+A step always evaluates to a value (`null` is used where no obvious evaluation exists), unless it is a [[Comment|SquareScript Steps#comment]] step.
+
+Step parameters are always evaluated in order from first to last, unless it is an [[Orderless|SquareScript Steps#orderless]] step.
+
+### SquareScript Block
+A **Block** is a special kind of SquareScript [[step|Core Concepts#squarescript-step]] where:
++ There is **no** step name (it is the only kind of step without one)
++ Every parameter **must** be a step, not a literal value
+
+## SquareScript Import
+SquareScript documents can specify imports (using the `<^>` "Import to Scope" step).
+
+### SquareScript Import Resolution
+Until its imports are **resolved**, attempting to run a SquareScript document in a SquareScript interpreter may throw up errors.
 
 You can get a list of the unresolved imports for a SquareScript document using `SquareScript.getUnresolvedImports(script)` and can resolve them by setting each import name as a property name on an object and then calling `SquareScript.resolveImports(script, importsObject)`.
