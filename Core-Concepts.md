@@ -284,6 +284,6 @@ SquareScript is a simplistic mini-language, intended as a target for transformin
 SquareScript syntax is based on JavaScript Arrays. It is designed to be JSON-compatible.
 
 ## SquareScript Import Resolution
-SquareScript documents can specify imports, using the `<^>` "Import to Scope" step. Until these imports are **resolved**, attempting to run the script in a SquareScript interpreter may throw up errors.
+SquareScript documents can specify imports (using the `<^>` "Import to Scope" step). Until these imports are **resolved**, attempting to run the script in a SquareScript interpreter may throw up errors.
 
 You can get a list of the unresolved imports for a SquareScript document using `SquareScript.getUnresolvedImports(script)` and can resolve them by setting each import name as a property name on an object and then calling `SquareScript.resolveImports(script, importsObject)`.
