@@ -224,42 +224,19 @@ Note that the path range interface is compatible with the [[path object|Core Con
     path.maxDepthLevel = +Infinity;
 
 # Volume
-A **Volume** is a data structure that maintains a collated list of paths, and associates values with them (typically a Data Segment, and then maybe some additional metadata values, like a timestamp).
+A **Volume** is a data structure that maintains a list of paths, and associates named values with them: typically a [[Data Segment|Core Concepts#data-segment]] named `data`, and then maybe some additional metadata values, like a [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) named `timestamp`.
 
 ## Volume Listener
-A **Volume Listener** is a notification mechanism that lets code hook into future events on a certain Volume.
+A **Volume Listener** is a notification mechanism that lets you hook into future events on a certain [[volume|Core Concepts#volume]].
 
-Listeners are most often used to:
+Volume listeners are most often used to:
 + wait for a specific file that is expected to be eventually exist at a certain path, but may not be there yet
 + list all current and future files, either across the entire volume or within a certain subdirectory
 
-## Volume Path
-The normalized form of a Volume Path is an Array of one or more **Path Parts**.
+## Volume Path Encoding
+By default, a volume will use [[standard path encoding|Core Concepts#standard-path-encoding]]. This can be overridden, to allow for more "natural" path encoding for a particular kind of volume.
 
-### Volume Path Part
-Any non-zero-length String value is a valid Path Part.
-
-### Volume Path Set
-A **Volume Path Set** represents a set of possible paths that:
-+ _(optionally)_ are contained within a "parent folder" reference path
-+ _(optionally)_ are either:
-  + **greater-than** a "lower-bound" reference path, according to collation rules
-  + **greater-than/equal-to** a "lower-bound" reference path, according to collation rules
-+ _(optionally)_ are either:
-  + **less-than** a "higher-bound" reference path, according to collation rules
-  + **less-than/equal-to** a "higher-bound" reference path, according to collation rules
-+ _(optionally)_ have a minimum number of subdirectory levels
-+ _(optionally)_ have a maximum number of subdirectory levels
-
-### Volume Path Encoding
-Every Volume provides methods to encode its paths into Strings. By default, this is done by encoding each Part, and then joining the encoded Parts with `/` forward slashes.
-
-### Volume Path Part Encoding
-The default encoding for a Path Part is:
-+ if it is a String value, percent-encode it using `encodeURIComponent()`
-+ if it is the Boolean value `true`, use the `?` question mark character
-
-### Volume Path Part Collation
+## Volume Path Name Collation
 Every Volume must have a **Collation Function** that is specified when the Volume is created, and must not change once the Volume is initialized.
 
 The Collation Function is a string comparison function that takes two string arguments `a` and `b`, and returns:
