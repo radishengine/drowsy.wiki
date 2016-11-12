@@ -143,6 +143,14 @@ The main operations:
 + _with the help of a [[format handler|Core Concepts#format-handler]] for this segment's assigned format:_
   + perform a [[format operation|Core Concepts#format-operation]] on this segment's data
 
+# Data Record
+
+A **Data Record** is a type of object where the only named properties should use getter/setter methods to internally map these value accesses onto an ArrayBuffer (via method calls on a DataView or typed array created for this buffer).
+
+## Data Record Constructor
+
+A Data Record object constructor function should always take the same parameters as the `DataView` constructor: an ArrayBuffer, a byte offset, and the length in bytes.
+
 # Path
 A **Path** is a series of [[path names|Core Concepts#path-name]] and/or [[path ordinals|Core Concepts#path-index]] intended to express a location in a hierarchical (subfolder-based) system.
 
